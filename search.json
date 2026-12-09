@@ -564,7 +564,7 @@
     "href": "session_2/session_2.html#preferring-two-dimensional-output",
     "title": "Session 2: dplyr",
     "section": "Preferring two-dimensional output",
-    "text": "Preferring two-dimensional output\n\nthe tidyverse approach insists on two-dimensional output\n\n\n\nMore specifically, the tidyverse users prefer a two-dimensional object class known as a tibble."
+    "text": "Preferring two-dimensional output\n\nthe tidyverse approach prefers two-dimensional output\n\n\n\nMore specifically, the tidyverse users prefer a two-dimensional object class known as a tibble."
   },
   {
     "objectID": "session_2/session_2.html#preferring-two-dimensional-output-1",
@@ -578,7 +578,7 @@
     "href": "session_2/session_2.html#preferring-two-dimensional-output-2",
     "title": "Session 2: dplyr",
     "section": "Preferring two-dimensional output",
-    "text": "Preferring two-dimensional output\n\ntidyverse users would do this instead:\n\n\nminidata |&gt; summarize(mean = mean(bpxosy1, na.rm = TRUE))\n#|   mean\n#| 1  124\n\n\nthe result is a data frame, not a single number:\n\n\nminidata |&gt; \n  summarize(mean(bpxosy1, na.rm = TRUE)) |&gt;\n  class()\n#| [1] \"data.frame\""
+    "text": "Preferring two-dimensional output\n\nmany tidyverse users would do this instead:\n\n\nminidata |&gt; summarize(mean = mean(bpxosy1, na.rm = TRUE))\n#|   mean\n#| 1  124\n\n\nthe result is a data frame, not a single number:\n\n\nminidata |&gt; \n  summarize(mean(bpxosy1, na.rm = TRUE)) |&gt;\n  class()\n#| [1] \"data.frame\""
   },
   {
     "objectID": "session_2/session_2.html#why-should-i-use-the-tidyverse",
