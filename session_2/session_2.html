@@ -244,10 +244,13 @@ Yea-Hung Chen, PhD, MS
 <ul>
 <li>piping everything</li>
 <li>using tidyverse functions</li>
-<li>insisting on two-dimensional output</li>
+<li>preferring two-dimensional output</li>
 </ul></li>
 </ul>
-</section>
+
+<aside><div>
+<p>I’m not claiming that this is an “official” tidyverse approach or rule book. I’m simply saying that the above tends to be true of people who heavily use tidyverse.</p>
+</div></aside></section>
 <section id="setup-for-some-coming-examples" class="slide level2">
 <h2>Setup for some coming examples</h2>
 <ul>
@@ -322,8 +325,8 @@ Yea-Hung Chen, PhD, MS
 <span id="cb6-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6 130386       34     110      72</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="insisting-on-two-dimensional-output" class="slide level2">
-<h2>Insisting on two-dimensional output</h2>
+<section id="preferring-two-dimensional-output" class="slide level2">
+<h2>Preferring two-dimensional output</h2>
 <ul>
 <li>the tidyverse approach insists on <strong>two-dimensional output</strong></li>
 </ul>
@@ -331,8 +334,8 @@ Yea-Hung Chen, PhD, MS
 <aside><div>
 <p>More specifically, the tidyverse users prefer a two-dimensional object class known as a <strong>tibble</strong>.</p>
 </div></aside></section>
-<section id="insisting-on-two-dimensional-output-1" class="slide level2">
-<h2>Insisting on two-dimensional output</h2>
+<section id="preferring-two-dimensional-output-1" class="slide level2">
+<h2>Preferring two-dimensional output</h2>
 <ul>
 <li>for example, to find the mean level of systolic blood pressure using base R:</li>
 </ul>
@@ -348,8 +351,8 @@ Yea-Hung Chen, PhD, MS
 <span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| [1] 122.5617</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="insisting-on-two-dimensional-output-2" class="slide level2">
-<h2>Insisting on two-dimensional output</h2>
+<section id="preferring-two-dimensional-output-2" class="slide level2">
+<h2>Preferring two-dimensional output</h2>
 <ul>
 <li>tidyverse users would do this instead:</li>
 </ul>
@@ -373,12 +376,12 @@ Yea-Hung Chen, PhD, MS
 <ul>
 <li>the tidyverse is <strong>enormously popular</strong></li>
 <li>the tidyverse include functions and approaches that people argue are <strong>easier to understand</strong> or easier to read than base-R equivalents</li>
-<li>tidyverse can lead to more <strong>predictable output</strong></li>
+<li>the tidyverse leads to more <strong>predictable output</strong></li>
 <li>in some cases, tidyverse functions can be <strong>faster</strong> than base-R equivalents</li>
 </ul>
 </section>
-<section id="why-might-i-not-lean-on-the-tidyverse" class="slide level2">
-<h2>Why might I not lean on the tidyverse?</h2>
+<section id="should-i-fully-switch-to-the-tidyverse" class="slide level2">
+<h2>Should I fully switch to the tidyverse?</h2>
 <ul>
 <li>my opinion: the tidyverse is <strong>bloated</strong>, with a lot of functions, including functions that reproduce base-R functions or features</li>
 <li>my opinion: the tidyverse approach is <strong>very strict</strong></li>
@@ -1032,32 +1035,9 @@ Yea-Hung Chen, PhD, MS
 <h2>Options</h2>
 <ul>
 <li>many tidyverse purists avoid base-R features</li>
-<li>I personally think it’s OK, though, to combine tidyverse and base R within a script</li>
-<li>I do not, however, suggest simultaneously using both <code>baseverse</code> and tidyverse for a project, since I intend <code>baseverse</code> to be lightweight tidyverse substitute</li>
+<li>I personally think <strong>it’s OK to mix base R with tidyverse</strong> within a single script</li>
+<li>I do not, however, suggest using both <code>baseverse</code> and tidyverse for a project, since I intend <code>baseverse</code> to be lightweight tidyverse substitute</li>
 </ul>
-</section>
-<section id="package-minimalism-and-transparency" class="slide level2">
-<h2>Package minimalism and transparency</h2>
-<div class="callout callout-tip callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Tip</strong></p>
-</div>
-<div class="callout-content">
-<p>Only load the packages that you need.</p>
-</div>
-</div>
-</div>
-<ul>
-<li>I am a big proponent of <strong>package minimalism</strong></li>
-<li>I suggest including comments in your script explaining why each package is included</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr) <span class="co"># for select() </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 
 
 </section></section>
