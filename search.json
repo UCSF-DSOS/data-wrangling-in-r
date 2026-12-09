@@ -592,7 +592,7 @@
     "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse",
     "title": "Session 2: dplyr",
     "section": "Should I fully switch to the tidyverse?",
-    "text": "Should I fully switch to the tidyverse?\n\nmany tidyverse purists avoid base-R features\nI think it’s OK to mix base R with tidyverse within a single project\nI suggest that you do what makes sense to you, and let your style evolve over time\n\n\n\nI am in a small minority of R users that avoids the tidyverse. 🤫"
+    "text": "Should I fully switch to the tidyverse?\n\nmany tidyverse purists avoid base-R features\nI think it’s OK to mix base R with tidyverse within a single project\nI suggest that you do what makes sense to you for the task at hand, and let your approach evolve over time\n\n\n\nI am in a small minority of R users that avoids the tidyverse. 🤫"
   },
   {
     "objectID": "session_2/session_2.html#why-should-i-learn-dplyr",
@@ -865,6 +865,6 @@
     "href": "session_2/session_2.html#options-1",
     "title": "Session 2: dplyr",
     "section": "Options",
-    "text": "Options\n\nas I said earlier:\n\n\nit’s OK to mix base R with tidyverse within a single project\n\n\nI do not, however, suggest using both baseverse and tidyverse for a project, since I intend baseverse to be lightweight tidyverse substitute"
+    "text": "Options\n\nand, as I said earlier:\n\n\nit’s OK to mix base R with tidyverse within a single project\n\n\nI do not, however, suggest using both baseverse and tidyverse for a project, since I intend baseverse to be lightweight tidyverse substitute"
   }
 ]
