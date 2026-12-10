@@ -240,16 +240,16 @@ Yea-Hung Chen, PhD, MS
 <section id="so-what-is-the-tidyverse-approach" class="slide level2">
 <h2>So what is the tidyverse approach?</h2>
 <ul>
-<li>the tidyverse approach involves:
+<li>the tidyverse approach typically involves:
 <ul>
 <li>piping everything</li>
-<li>using tidyverse functions</li>
+<li>preferring tidyverse functions</li>
 <li>preferring two-dimensional output</li>
 </ul></li>
 </ul>
 
 <aside><div>
-<p>I’m not claiming that this is an “official” tidyverse approach or rule book. I’m simply saying that the above tends to be true of people who heavily use tidyverse.</p>
+<p>This is not an “official” tidyverse approach or rule book; it is simply what many tidyverse users do.</p>
 </div></aside></section>
 <section id="setup-for-some-coming-examples" class="slide level2">
 <h2>Setup for some coming examples</h2>
@@ -296,7 +296,7 @@ Yea-Hung Chen, PhD, MS
 <section id="piping-everything-1" class="slide level2">
 <h2>Piping everything</h2>
 <ul>
-<li>tidyverse users would tend to always use piping:</li>
+<li>tidyverse purists would tend to always use piping:</li>
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
@@ -309,8 +309,8 @@ Yea-Hung Chen, PhD, MS
 <span id="cb5-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6 130386       34     110      72</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="using-tidyverse-functions" class="slide level2">
-<h2>Using tidyverse functions</h2>
+<section id="preferring-tidyverse-functions" class="slide level2">
+<h2>Preferring tidyverse functions</h2>
 <ul>
 <li>tidyverse purists would probably use <code>slice_head()</code> from <code>dplyr</code>:</li>
 </ul>
@@ -328,7 +328,7 @@ Yea-Hung Chen, PhD, MS
 <section id="preferring-two-dimensional-output" class="slide level2">
 <h2>Preferring two-dimensional output</h2>
 <ul>
-<li>the tidyverse approach prefers <strong>two-dimensional output</strong></li>
+<li>tidyverse purists prefer <strong>two-dimensional output</strong></li>
 </ul>
 
 <aside><div>
@@ -354,7 +354,7 @@ Yea-Hung Chen, PhD, MS
 <section id="preferring-two-dimensional-output-2" class="slide level2">
 <h2>Preferring two-dimensional output</h2>
 <ul>
-<li>many tidyverse users would do this instead:</li>
+<li>tidyverse purists might do this instead:</li>
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="sc">|&gt;</span> <span class="fu">summarize</span>(<span class="at">mean =</span> <span class="fu">mean</span>(bpxosy1, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
@@ -1045,6 +1045,30 @@ Yea-Hung Chen, PhD, MS
 </blockquote>
 <ul>
 <li>I do not, however, suggest using both <code>baseverse</code> and tidyverse for a project, since I intend <code>baseverse</code> to be lightweight tidyverse substitute</li>
+</ul>
+</section>
+<section id="package-minimalism" class="slide level2">
+<h2>Package minimalism</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Tip</strong></p>
+</div>
+<div class="callout-content">
+<p>Only load the packages you need.</p>
+</div>
+</div>
+</div>
+<ul>
+<li>I suggest including comments that explain why each package is loaded</li>
+<li>I am a big proponent of <strong>package minimalism</strong>:
+<ul>
+<li>some packages frequently change</li>
+<li>I’ve sometimes worked on secure servers, without the ability to install packages without administrator approval</li>
+</ul></li>
 </ul>
 
 

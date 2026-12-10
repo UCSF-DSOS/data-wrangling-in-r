@@ -522,7 +522,7 @@
     "href": "session_2/session_2.html#so-what-is-the-tidyverse-approach",
     "title": "Session 2: dplyr",
     "section": "So what is the tidyverse approach?",
-    "text": "So what is the tidyverse approach?\n\nthe tidyverse approach involves:\n\npiping everything\nusing tidyverse functions\npreferring two-dimensional output\n\n\n\n\nI’m not claiming that this is an “official” tidyverse approach or rule book. I’m simply saying that the above tends to be true of people who heavily use tidyverse."
+    "text": "So what is the tidyverse approach?\n\nthe tidyverse approach typically involves:\n\npiping everything\npreferring tidyverse functions\npreferring two-dimensional output\n\n\n\n\nThis is not an “official” tidyverse approach or rule book; it is simply what many tidyverse users do."
   },
   {
     "objectID": "session_2/session_2.html#setup-for-some-coming-examples",
@@ -550,21 +550,21 @@
     "href": "session_2/session_2.html#piping-everything-1",
     "title": "Session 2: dplyr",
     "section": "Piping everything",
-    "text": "Piping everything\n\ntidyverse users would tend to always use piping:\n\n\nminidata |&gt; head()\n#|     seqn ridageyr bpxosy1 bpxodi1\n#| 1 130378       43     135      98\n#| 2 130379       66     121      84\n#| 3 130380       44     111      79\n#| 4 130384       43      NA      NA\n#| 5 130385       65      NA      NA\n#| 6 130386       34     110      72"
+    "text": "Piping everything\n\ntidyverse purists would tend to always use piping:\n\n\nminidata |&gt; head()\n#|     seqn ridageyr bpxosy1 bpxodi1\n#| 1 130378       43     135      98\n#| 2 130379       66     121      84\n#| 3 130380       44     111      79\n#| 4 130384       43      NA      NA\n#| 5 130385       65      NA      NA\n#| 6 130386       34     110      72"
   },
   {
-    "objectID": "session_2/session_2.html#using-tidyverse-functions",
-    "href": "session_2/session_2.html#using-tidyverse-functions",
+    "objectID": "session_2/session_2.html#preferring-tidyverse-functions",
+    "href": "session_2/session_2.html#preferring-tidyverse-functions",
     "title": "Session 2: dplyr",
-    "section": "Using tidyverse functions",
-    "text": "Using tidyverse functions\n\ntidyverse purists would probably use slice_head() from dplyr:\n\n\nminidata |&gt; slice_head(n = 6)\n#|     seqn ridageyr bpxosy1 bpxodi1\n#| 1 130378       43     135      98\n#| 2 130379       66     121      84\n#| 3 130380       44     111      79\n#| 4 130384       43      NA      NA\n#| 5 130385       65      NA      NA\n#| 6 130386       34     110      72"
+    "section": "Preferring tidyverse functions",
+    "text": "Preferring tidyverse functions\n\ntidyverse purists would probably use slice_head() from dplyr:\n\n\nminidata |&gt; slice_head(n = 6)\n#|     seqn ridageyr bpxosy1 bpxodi1\n#| 1 130378       43     135      98\n#| 2 130379       66     121      84\n#| 3 130380       44     111      79\n#| 4 130384       43      NA      NA\n#| 5 130385       65      NA      NA\n#| 6 130386       34     110      72"
   },
   {
     "objectID": "session_2/session_2.html#preferring-two-dimensional-output",
     "href": "session_2/session_2.html#preferring-two-dimensional-output",
     "title": "Session 2: dplyr",
     "section": "Preferring two-dimensional output",
-    "text": "Preferring two-dimensional output\n\nthe tidyverse approach prefers two-dimensional output\n\n\n\nMore specifically, the tidyverse users prefer a two-dimensional object class known as a tibble."
+    "text": "Preferring two-dimensional output\n\ntidyverse purists prefer two-dimensional output\n\n\n\nMore specifically, the tidyverse users prefer a two-dimensional object class known as a tibble."
   },
   {
     "objectID": "session_2/session_2.html#preferring-two-dimensional-output-1",
@@ -578,7 +578,7 @@
     "href": "session_2/session_2.html#preferring-two-dimensional-output-2",
     "title": "Session 2: dplyr",
     "section": "Preferring two-dimensional output",
-    "text": "Preferring two-dimensional output\n\nmany tidyverse users would do this instead:\n\n\nminidata |&gt; summarize(mean = mean(bpxosy1, na.rm = TRUE))\n#|   mean\n#| 1  124\n\n\nthe result is a data frame, not a single number:\n\n\nminidata |&gt; \n  summarize(mean(bpxosy1, na.rm = TRUE)) |&gt;\n  class()\n#| [1] \"data.frame\""
+    "text": "Preferring two-dimensional output\n\ntidyverse purists might do this instead:\n\n\nminidata |&gt; summarize(mean = mean(bpxosy1, na.rm = TRUE))\n#|   mean\n#| 1  124\n\n\nthe result is a data frame, not a single number:\n\n\nminidata |&gt; \n  summarize(mean(bpxosy1, na.rm = TRUE)) |&gt;\n  class()\n#| [1] \"data.frame\""
   },
   {
     "objectID": "session_2/session_2.html#why-should-i-use-the-tidyverse",
@@ -866,5 +866,12 @@
     "title": "Session 2: dplyr",
     "section": "Options",
     "text": "Options\n\nand, as I said earlier:\n\n\nit’s OK to mix base R with tidyverse within a single project\n\n\nI do not, however, suggest using both baseverse and tidyverse for a project, since I intend baseverse to be lightweight tidyverse substitute"
+  },
+  {
+    "objectID": "session_2/session_2.html#package-minimalism",
+    "href": "session_2/session_2.html#package-minimalism",
+    "title": "Session 2: dplyr",
+    "section": "Package minimalism",
+    "text": "Package minimalism\n\n\n\n\n\n\nTip\n\n\nOnly load the packages you need.\n\n\n\n\nI suggest including comments that explain why each package is loaded\nI am a big proponent of package minimalism:\n\nsome packages frequently change\nI’ve sometimes worked on secure servers, without the ability to install packages without administrator approval"
   }
 ]
