@@ -49,18 +49,74 @@
     "text": "What are best practices?\n\n\n\n\n\n\nWarning\n\n\nDo not arbitrarily define missing values."
   },
   {
+    "objectID": "session_3/session_3.html#data-collection-for-categorical-variables",
+    "href": "session_3/session_3.html#data-collection-for-categorical-variables",
+    "title": "Session 3: Replacing values",
+    "section": "Data collection for categorical variables",
+    "text": "Data collection for categorical variables\n\n\n\n\n\n\nTip\n\n\nWhen collecting data on categorical variables, you should restrict the allowable values.\n\n\n\n\nunfortunately, sometimes this doesn’t happen 🤦"
+  },
+  {
     "objectID": "session_3/session_3.html#state-of-residence",
     "href": "session_3/session_3.html#state-of-residence",
     "title": "Session 3: Replacing values",
     "section": "State of residence",
-    "text": "State of residence\n\nfake_data &lt;- data.frame(\n  id = 501:510,\n  state = c('California', 'Califonria', 'Massachussetts', 'Mass', \n            'Massachusetts', 'Massaschusets', 'Califonia', 'New York', \n            'New Jersey', 'New Jersee')\n)"
+    "text": "State of residence\n\nfakedata &lt;- data.frame(\n  id = 501:510,\n  state = c('California', 'Califonia', 'Calif', 'Cali', 'CA',\n            'Califonia', 'Calif', 'California', \n            'Califonia', 'CA')\n)"
   },
   {
     "objectID": "session_3/session_3.html#state-of-residence-1",
     "href": "session_3/session_3.html#state-of-residence-1",
     "title": "Session 3: Replacing values",
     "section": "State of residence",
-    "text": "State of residence\n\nfake_data looks like this:\n\n\nfake_data\n#|     id          state\n#| 1  501     California\n#| 2  502     Califonria\n#| 3  503 Massachussetts\n#| 4  504           Mass\n#| 5  505  Massachusetts\n#| 6  506  Massaschusets\n#| 7  507      Califonia\n#| 8  508       New York\n#| 9  509     New Jersey\n#| 10 510     New Jersee"
+    "text": "State of residence\n\nfakedata looks like this:\n\n\nfakedata\n#|     id      state\n#| 1  501 California\n#| 2  502  Califonia\n#| 3  503      Calif\n#| 4  504       Cali\n#| 5  505         CA\n#| 6  506  Califonia\n#| 7  507      Calif\n#| 8  508 California\n#| 9  509  Califonia\n#| 10 510         CA"
+  },
+  {
+    "objectID": "session_3/session_3.html#two-approaches",
+    "href": "session_3/session_3.html#two-approaches",
+    "title": "Session 3: Replacing values",
+    "section": "Two approaches",
+    "text": "Two approaches\n\n\n\n\n\nflowchart TD\n  classDef start color:black;\n  classDef option fill:lightblue,color:black;\n  data(Messy data):::start\n  approach_1(&lt;strong&gt;Approach 1&lt;/strong&gt;&lt;br/&gt;Replace specific errors.):::option\n  approach_2(&lt;strong&gt;Approach 2&lt;/strong&gt;&lt;br/&gt;Replace using patterns.):::option\n  data--&gt;approach_1\n  data--&gt;approach_2\n\n\n\n\n\n\n\nApproach 1 is tedious 😴\nApproach 2 is tricky because we don’t want to cast too wide or narrow of a net 🪍"
+  },
+  {
+    "objectID": "session_3/session_3.html#examine-the-typos",
+    "href": "session_3/session_3.html#examine-the-typos",
+    "title": "Session 3: Replacing values",
+    "section": "Examine the typos",
+    "text": "Examine the typos\n\nregardless of which approach you use, it’s useful to begin by understanding the errors:\n\n\nunique(fakedata$state) \n#| [1] \"California\" \"Califonia\"  \"Calif\"      \"Cali\"       \"CA\"\n\n\nor, using baseverse:\n\n\nfakedata |&gt; dollar(state) |&gt; unique()\n#| [1] \"California\" \"Califonia\"  \"Calif\"      \"Cali\"       \"CA\"\n\n\neverything except California is a typo 😢"
+  },
+  {
+    "objectID": "session_3/session_3.html#approach-1-with",
+    "href": "session_3/session_3.html#approach-1-with",
+    "title": "Session 3: Replacing values",
+    "section": "Approach 1, with ==",
+    "text": "Approach 1, with ==\n\nusing replace():\n\n\nfakedata &lt;- fakedata |&gt; transform(\n  state = replace(state, state == 'Califonia' | state == 'Calif' | \n                    state == 'Cali' | state == 'CA', 'California')\n)\n\n\nchecking our work:\n\n\nunique(fakedata$state) \n#| [1] \"California\""
+  },
+  {
+    "objectID": "session_3/session_3.html#approach-1-with-is.element",
+    "href": "session_3/session_3.html#approach-1-with-is.element",
+    "title": "Session 3: Replacing values",
+    "section": "Approach 1, with is.element()",
+    "text": "Approach 1, with is.element()\n\nwe can alternatively use is.element()\nwe might first define the typos:\n\n\ncalifornia_typos &lt;- c('Califonia', 'Calif', 'Cali', 'CA')\n\n\nis.element() checks whether each value in the first argument is in the second argument:\n\n\nis.element(fakedata$state, california_typos)\n#|  [1] FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE\n\n\n\nIt’s not strictly necessary to first define the typos."
+  },
+  {
+    "objectID": "session_3/session_3.html#approach-1-with-is.element-1",
+    "href": "session_3/session_3.html#approach-1-with-is.element-1",
+    "title": "Session 3: Replacing values",
+    "section": "Approach 1 with is.element()",
+    "text": "Approach 1 with is.element()\n\nnow, using replace() and is.element():\n\n\nfakedata &lt;- fakedata |&gt; transform(\n  state = replace(state, is.element(state, california_typos), 'California')\n)\n\n\nchecking our work:\n\n\nunique(fakedata$state) \n#| [1] \"California\""
+  },
+  {
+    "objectID": "session_3/session_3.html#approach-1-with-in",
+    "href": "session_3/session_3.html#approach-1-with-in",
+    "title": "Session 3: Replacing values",
+    "section": "Approach 1: with %in%",
+    "text": "Approach 1: with %in%\n\n%in% is a shortcut to is.element():\n\n\nfakedata$state %in% california_typos\n#|  [1] FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE"
+  },
+  {
+    "objectID": "session_3/session_3.html#approach-1-with-in-1",
+    "href": "session_3/session_3.html#approach-1-with-in-1",
+    "title": "Session 3: Replacing values",
+    "section": "Approach 1: with %in%",
+    "text": "Approach 1: with %in%\n\nusing replace() and %in%:\n\n\nfakedata &lt;- fakedata |&gt; transform(\n  state = replace(state, state %in% california_typos, 'California')\n)\n\n\nchecking our work:\n\n\nunique(fakedata$state) \n#| [1] \"California\""
   },
   {
     "objectID": "session_1/session_1.html#example-sqrt",
@@ -74,14 +130,14 @@
     "href": "session_1/session_1.html#example-sqrt-1",
     "title": "Session 1: Piping",
     "section": "Example: sqrt()",
-    "text": "Example: sqrt()\n\nsqrt(64)\n#| [1] 8\n64 |&gt; sqrt()\n#| [1] 8\n\n\nanother way to think about this is that piping reverses the phrasing\nin the traditional use of functions, we write the verb and then the noun\nwith piping, we write the noun and then the verb"
+    "text": "Example: sqrt()\n\nsqrt(64)\n#| [1] 8\n64 |&gt; sqrt()\n#| [1] 8\n\n\nanother way to think about this is that piping reverses the phrasing 🔁\nin the traditional use of functions, we write the verb and then the noun\nwith piping, we write the noun and then the verb"
   },
   {
     "objectID": "session_1/session_1.html#why-would-i-do-this",
     "href": "session_1/session_1.html#why-would-i-do-this",
     "title": "Session 1: Piping",
     "section": "Why would I do this?",
-    "text": "Why would I do this?\n\nI’ll share illustrative examples, highlighting 3 reasons why piping can be useful\nI’ll explain the details later\nfor now, focus on what’s different in the piping examples"
+    "text": "Why would I do this?\n\nI’ll share illustrative examples, highlighting three reasons why piping can be useful\nI’ll explain the details later\nfor now, focus on what’s different in versions with piping"
   },
   {
     "objectID": "session_1/session_1.html#setup-for-some-coming-examples",
@@ -158,14 +214,14 @@
     "href": "session_1/session_1.html#havent-i-seen-something-like-this-somewhere-else",
     "title": "Session 1: Piping",
     "section": "Haven’t I seen something like this somewhere else?",
-    "text": "Haven’t I seen something like this somewhere else?\n\npossibly, yes!\npiping is a core feature of the tidyverse, in packages like dplyr\noriginally, the tidyverse used the character sequence %&gt;%"
+    "text": "Haven’t I seen something like this somewhere else?\n\npossibly, yes!\npiping is a core feature of the tidyverse, in packages like dplyr"
   },
   {
-    "objectID": "session_1/session_1.html#havent-i-seen-something-like-this-somewhere-else-1",
-    "href": "session_1/session_1.html#havent-i-seen-something-like-this-somewhere-else-1",
+    "objectID": "session_1/session_1.html#a-timeline-of-piping-in-r",
+    "href": "session_1/session_1.html#a-timeline-of-piping-in-r",
     "title": "Session 1: Piping",
-    "section": "Haven’t I seen something like this somewhere else?",
-    "text": "Haven’t I seen something like this somewhere else?\n\nin 2021, base R added support for piping, using the character sequence |&gt;\nthis sequence is known as the native pipe because it is part of base R\n\n\n\nWith the introduction of the native pipe, many tidyverse users are transitioning to |&gt;, but it’s still possible to use %&gt;% with tidyverse packages."
+    "section": "A timeline of piping in R",
+    "text": "A timeline of piping in R\n\n2014: the magrittr package introduces the pipe %&gt;%\n2014: the dplyr package adopts that pipe\n2021: base R introduces the pipe |&gt;, known as the native pipe\n2021 and onwards: many tidyverse users begin using |&gt; instead of %&gt;%"
   },
   {
     "objectID": "session_1/session_1.html#so-how-do-i-do-this",
@@ -308,6 +364,13 @@
     "text": "subset()’s select with piping\n\nto select just the asthma and smoking variables:\n\n\nminidata |&gt; subset(select = c(asthma, smoking))\n#|              asthma            smoking\n#| 1                No History of smoking\n#| 2                No History of smoking\n#| 3                No                 No\n#| 4                No                 No\n#| 5 History of asthma                 No\n#| 6                No History of smoking\n#| 7                No                 No\n#| 8                No History of smoking\n\n\nnotice the use of c() to list the variables"
   },
   {
+    "objectID": "session_1/session_1.html#keep",
+    "href": "session_1/session_1.html#keep",
+    "title": "Session 1: Piping",
+    "section": "keep()",
+    "text": "keep()\n\nminidata |&gt; subset(select = c(asthma, smoking))\n#|              asthma            smoking\n#| 1                No History of smoking\n#| 2                No History of smoking\n#| 3                No                 No\n#| 4                No                 No\n#| 5 History of asthma                 No\n#| 6                No History of smoking\n#| 7                No                 No\n#| 8                No History of smoking\n\n\nwhen you use subset() in this way, you must include the select argument name, since select is actually the third argument\nyou can avoid typing the argument name by using keep(), from my baseverse package:\n\n\nminidata |&gt; keep(c(asthma, smoking))\n#|              asthma            smoking\n#| 1                No History of smoking\n#| 2                No History of smoking\n#| 3                No                 No\n#| 4                No                 No\n#| 5 History of asthma                 No\n#| 6                No History of smoking\n#| 7                No                 No\n#| 8                No History of smoking"
+  },
+  {
     "objectID": "session_1/session_1.html#subsets-select-1",
     "href": "session_1/session_1.html#subsets-select-1",
     "title": "Session 1: Piping",
@@ -341,6 +404,13 @@
     "title": "Session 1: Piping",
     "section": "subset()’s select with piping",
     "text": "subset()’s select with piping\n\nminidata now looks like this:\n\n\nminidata |&gt; head()\n#|   bmxht\n#| 1 179.5\n#| 2 174.2\n#| 3 152.9\n#| 4    NA\n#| 5    NA\n#| 6 173.3"
+  },
+  {
+    "objectID": "session_1/session_1.html#keep-1",
+    "href": "session_1/session_1.html#keep-1",
+    "title": "Session 1: Piping",
+    "section": "keep()",
+    "text": "keep()\n\nminidata &lt;- minidata |&gt; subset(select = -c(ridageyr, smoking))\n\n\nyou can avoid typing the argument name by using keep(), from my baseverse package:\n\n\nminidata &lt;- minidata |&gt; keep(c(ridageyr, smoking))"
   },
   {
     "objectID": "session_1/session_1.html#exercise-3-1",
@@ -599,7 +669,7 @@
     "href": "session_2/session_2.html#why-should-i-learn-dplyr",
     "title": "Session 2: dplyr",
     "section": "Why should I learn dplyr?",
-    "text": "Why should I learn dplyr?\n\nputting aside the argument for now…\nit’s helpful to understand at least a little bit of dplyr—even if you don’t plan on using it—because it’s so popular"
+    "text": "Why should I learn dplyr?\n\nputting aside the should-I-switch question for now…\nit’s helpful to understand at least a little bit of dplyr—even if you don’t plan on fully committing to it—because it’s so popular"
   },
   {
     "objectID": "session_2/session_2.html#setup-for-some-coming-examples-2",
@@ -760,7 +830,7 @@
     "href": "session_2/session_2.html#starts_with",
     "title": "Session 2: dplyr",
     "section": "starts_with()",
-    "text": "starts_with()\n\nto select variables beginning with a pattern:\n\n\nnhanes |&gt; select(starts_with('bpxosy'))\n\n\n\nThe starts_with() function is technically part of the tidyselect package, which dplyr automatically loads. tidyselect has similar functions, like ends_with()."
+    "text": "starts_with()\n\nto select variables beginning with a pattern:\n\n\nnhanes |&gt; select(starts_with('bpxosy'))\n\n\n\nThe starts_with() function is technically part of the tidyselect package, which dplyr automatically loads. Other, similar functions are listed gere."
   },
   {
     "objectID": "session_2/session_2.html#starts_with-equivalents-in-base-r",
@@ -830,48 +900,55 @@
     "href": "session_2/session_2.html#base-r-versus-dplyr-1",
     "title": "Session 2: dplyr",
     "section": "Base R versus dplyr",
-    "text": "Base R versus dplyr\n\nmany key functions in dplyr reproduce base-R functions, as I deliberately highlighted on the prior slide\nthat being said, the dplyr equivalents may be faster or offer other perceived improvements"
+    "text": "Base R versus dplyr\n\nmany key functions in dplyr reproduce base-R functions, as I deliberately highlighted on the prior slide\nbut, it would not be fair to say that dplyr is pointless…"
   },
   {
-    "objectID": "session_2/session_2.html#base-r-versus-tidyverse",
-    "href": "session_2/session_2.html#base-r-versus-tidyverse",
+    "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-1",
+    "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-1",
     "title": "Session 2: dplyr",
-    "section": "Base R versus tidyverse",
-    "text": "Base R versus tidyverse\n\nan overall philosophical difference is:\n\ndplyr and tidyverse: a lot of functions, each with a very specific purpose\nbase R: several core functions and features, supporting very specific uses via function arguments or by combining things together"
+    "section": "Should I fully switch to the tidyverse?",
+    "text": "Should I fully switch to the tidyverse?\n\nan overall difference between base R and the tidyverse is:\n\nbase R: a smaller number of core features or functions, which can be combined to do specific things\nthe tidyverse: many, many, many functions, each with a very specific purpose"
   },
   {
-    "objectID": "session_2/session_2.html#base-r-versus-tidyverse-1",
-    "href": "session_2/session_2.html#base-r-versus-tidyverse-1",
+    "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-2",
+    "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-2",
     "title": "Session 2: dplyr",
-    "section": "Base R versus tidyverse",
-    "text": "Base R versus tidyverse\n\nfor example, to merge data:\n\ndplyr: left_join(), right_join(), inner_join(), and full_join()\nbase R: merge() with the by.x and by.y arguments"
+    "section": "Should I fully switch to the tidyverse?",
+    "text": "Should I fully switch to the tidyverse?\n\nfor example, to merge data:\n\nthe tidyverse: left_join(), right_join(), inner_join(), and full_join()\nbase R: merge() with the by.x and by.y arguments"
   },
   {
-    "objectID": "session_2/session_2.html#baseverse",
-    "href": "session_2/session_2.html#baseverse",
+    "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-3",
+    "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-3",
     "title": "Session 2: dplyr",
-    "section": "baseverse",
-    "text": "baseverse\n\nI wrote baseverse to try to implement some of what makes the tidyverse useful, while trying to avoid what I view as tidyverse’s bloat\nand, as I mentioned in A Slower Introduction to R, I wrote base_match() and base_when() to specifically address what I view to be weaknesses in case_match() and case_when()"
+    "section": "Should I fully switch to the tidyverse?",
+    "text": "Should I fully switch to the tidyverse?\n\na critique is that tidyverse has too many functions\nthe tidyverse is vast\nthis makes mastering the tidyverse a potentially daunting goal\na counterargument claim is that tidyverse functions are relatively easy to learn"
   },
   {
-    "objectID": "session_2/session_2.html#options",
-    "href": "session_2/session_2.html#options",
+    "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-4",
+    "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-4",
     "title": "Session 2: dplyr",
-    "section": "Options",
-    "text": "Options\n\noverall, I want to show you options\nI hope that those options don’t overwhelm you"
+    "section": "Should I fully switch to the tidyverse?",
+    "text": "Should I fully switch to the tidyverse?\n\npersonally, I think both base R and tidyverse can be confusing\neach has its share of strange design decisions 😆"
   },
   {
-    "objectID": "session_2/session_2.html#options-1",
-    "href": "session_2/session_2.html#options-1",
+    "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-5",
+    "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-5",
     "title": "Session 2: dplyr",
-    "section": "Options",
-    "text": "Options\n\nand, as I said earlier:\n\n\nit’s OK to mix base R with tidyverse within a single project\n\n\nI do not, however, suggest using both baseverse and tidyverse for a project, since I intend baseverse to be lightweight tidyverse substitute"
+    "section": "Should I fully switch to the tidyverse?",
+    "text": "Should I fully switch to the tidyverse?\n\noverall, I want to show you options\nI hope that those options don’t overwhelm you\nI hope that, especially with time, you develop your own strategies"
+  },
+  {
+    "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-6",
+    "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-6",
+    "title": "Session 2: dplyr",
+    "section": "Should I fully switch to the tidyverse?",
+    "text": "Should I fully switch to the tidyverse?\n\nand, as I said earlier:\n\n\nit’s OK to mix base R with tidyverse within a single project\n\n\nI do not, however, suggest using both baseverse and tidyverse for the same project, since I intend baseverse to be a lightweight tidyverse substitute"
   },
   {
     "objectID": "session_2/session_2.html#package-minimalism",
     "href": "session_2/session_2.html#package-minimalism",
     "title": "Session 2: dplyr",
     "section": "Package minimalism",
-    "text": "Package minimalism\n\n\n\n\n\n\nTip\n\n\nOnly load the packages you need.\n\n\n\n\nI suggest including comments that explain why each package is loaded\nI am a big proponent of package minimalism:\n\nsome packages frequently change\nI’ve sometimes worked on secure servers, without the ability to install packages without administrator approval"
+    "text": "Package minimalism\n\n\n\n\n\n\nTip\n\n\nOnly load the packages you need.\n\n\n\n\nI suggest including comments that explain why each package is loaded\nI am a big proponent of package minimalism:\n\nsome packages frequently change\non secure servers, you might not be able to install packages without administrator approval"
   }
 ]

@@ -101,7 +101,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-63f6b8a385caa5f1440b6973c0a10186.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-f0db90a84d6315ba4e4bd6208633279b.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -394,8 +394,8 @@ Yea-Hung Chen, PhD, MS
 <section id="why-should-i-learn-dplyr" class="slide level2">
 <h2>Why should I learn <code>dplyr</code>?</h2>
 <ul>
-<li>putting aside the argument for now…</li>
-<li><strong>it’s helpful to understand at least a little bit of <code>dplyr</code></strong>—even if you don’t plan on using it—because it’s so popular</li>
+<li>putting aside the should-I-switch question for now…</li>
+<li><strong>it’s helpful to understand at least a little bit of <code>dplyr</code></strong>—even if you don’t plan on fully committing to it—because it’s so popular</li>
 </ul>
 </section></section>
 <section>
@@ -776,7 +776,7 @@ Yea-Hung Chen, PhD, MS
 </div>
 
 <aside><div>
-<p>The <code>starts_with()</code> function is technically part of the <code>tidyselect</code> package, which <code>dplyr</code> automatically loads. <code>tidyselect</code> has <a href="https://tidyselect.r-lib.org/reference/starts_with.html">similar functions</a>, like <code>ends_with()</code>.</p>
+<p>The <code>starts_with()</code> function is technically part of the <code>tidyselect</code> package, which <code>dplyr</code> automatically loads. Other, similar functions are listed <a href="https://tidyselect.r-lib.org/reference/starts_with.html">gere</a>.</p>
 </div></aside></section>
 <section id="starts_with-equivalents-in-base-r" class="slide level2">
 <h2><code>starts_with()</code> equivalents in base R</h2>
@@ -998,45 +998,55 @@ Yea-Hung Chen, PhD, MS
 <h2>Base R versus <code>dplyr</code></h2>
 <ul>
 <li>many key functions in <code>dplyr</code> reproduce base-R functions, as I deliberately highlighted on the prior slide</li>
-<li>that being said, the <strong><code>dplyr</code> equivalents may be faster or offer other perceived improvements</strong></li>
+<li>but, it would not be fair to say that <code>dplyr</code> is pointless…</li>
 </ul>
 </section>
-<section id="base-r-versus-tidyverse" class="slide level2">
-<h2>Base R versus tidyverse</h2>
+<section id="should-i-fully-switch-to-the-tidyverse-1" class="slide level2">
+<h2>Should I fully switch to the tidyverse?</h2>
 <ul>
-<li>an overall <strong>philosophical difference</strong> is:
+<li>an overall difference between base R and the tidyverse is:
 <ul>
-<li><code>dplyr</code> and tidyverse: a lot of functions, each with a very specific purpose</li>
-<li>base R: several core functions and features, supporting very specific uses via function arguments or by combining things together</li>
+<li>base R: a smaller number of core features or functions, which can be <strong>combined to do specific things</strong></li>
+<li>the tidyverse: many, many, many functions, <strong>each with a very specific purpose</strong></li>
 </ul></li>
 </ul>
 </section>
-<section id="base-r-versus-tidyverse-1" class="slide level2">
-<h2>Base R versus tidyverse</h2>
+<section id="should-i-fully-switch-to-the-tidyverse-2" class="slide level2">
+<h2>Should I fully switch to the tidyverse?</h2>
 <ul>
 <li>for example, to <strong>merge data</strong>:
 <ul>
-<li><code>dplyr</code>: <code>left_join()</code>, <code>right_join()</code>, <code>inner_join()</code>, and <code>full_join()</code></li>
+<li>the tidyverse: <code>left_join()</code>, <code>right_join()</code>, <code>inner_join()</code>, and <code>full_join()</code></li>
 <li>base R: <code>merge()</code> with the <code>by.x</code> and <code>by.y</code> arguments</li>
 </ul></li>
 </ul>
 </section>
-<section id="baseverse" class="slide level2">
-<h2><code>baseverse</code></h2>
+<section id="should-i-fully-switch-to-the-tidyverse-3" class="slide level2">
+<h2>Should I fully switch to the tidyverse?</h2>
 <ul>
-<li>I wrote <code>baseverse</code> to try to implement some of what makes the tidyverse useful, while trying to avoid what I view as tidyverse’s bloat</li>
-<li>and, as I mentioned in <a href="https://ucsf-dsos.github.io/a-slower-introduction-to-r/"><em>A Slower Introduction to R</em></a>, I wrote <code>base_match()</code> and <code>base_when()</code> to specifically address what I view to be weaknesses in <code>case_match()</code> and <code>case_when()</code></li>
+<li>a critique is that tidyverse has too many functions</li>
+<li>the tidyverse is <strong>vast</strong></li>
+<li>this makes mastering the tidyverse a potentially daunting goal</li>
+<li>a counterargument claim is that tidyverse functions are relatively easy to learn</li>
 </ul>
 </section>
-<section id="options" class="slide level2">
-<h2>Options</h2>
+<section id="should-i-fully-switch-to-the-tidyverse-4" class="slide level2">
+<h2>Should I fully switch to the tidyverse?</h2>
+<ul>
+<li>personally, I think <strong>both base R and tidyverse can be confusing</strong></li>
+<li>each has its share of strange design decisions 😆</li>
+</ul>
+</section>
+<section id="should-i-fully-switch-to-the-tidyverse-5" class="slide level2">
+<h2>Should I fully switch to the tidyverse?</h2>
 <ul>
 <li>overall, <strong>I want to show you options</strong></li>
 <li>I hope that those options don’t overwhelm you</li>
+<li>I hope that, especially with time, you develop your own strategies</li>
 </ul>
 </section>
-<section id="options-1" class="slide level2">
-<h2>Options</h2>
+<section id="should-i-fully-switch-to-the-tidyverse-6" class="slide level2">
+<h2>Should I fully switch to the tidyverse?</h2>
 <ul>
 <li>and, as I said earlier:</li>
 </ul>
@@ -1044,7 +1054,7 @@ Yea-Hung Chen, PhD, MS
 <p><strong>it’s OK to mix base R with tidyverse</strong> within a single project</p>
 </blockquote>
 <ul>
-<li>I do not, however, suggest using both <code>baseverse</code> and tidyverse for a project, since I intend <code>baseverse</code> to be lightweight tidyverse substitute</li>
+<li>I do not, however, suggest using both <code>baseverse</code> and tidyverse for the same project, since I intend <code>baseverse</code> to be a lightweight tidyverse substitute</li>
 </ul>
 </section>
 <section id="package-minimalism" class="slide level2">
@@ -1067,7 +1077,7 @@ Yea-Hung Chen, PhD, MS
 <li>I am a big proponent of <strong>package minimalism</strong>:
 <ul>
 <li>some packages frequently change</li>
-<li>I’ve sometimes worked on secure servers, without the ability to install packages without administrator approval</li>
+<li>on secure servers, you might not be able to install packages without administrator approval</li>
 </ul></li>
 </ul>
 
