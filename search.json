@@ -900,32 +900,39 @@
     "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-1",
     "title": "Session 2: dplyr",
     "section": "Should I fully switch to the tidyverse?",
-    "text": "Should I fully switch to the tidyverse?\n\nan overall difference between base R and the tidyverse is:\n\nbase R: a smaller number of core features or functions, which can be combined to do specific things\nthe tidyverse: many, many, many functions, each with a very specific purpose\n\nfor example, to merge data:\n\nbase R: merge() with the by.x and by.y arguments\nthe tidyverse: left_join(), right_join(), inner_join(), and full_join()"
+    "text": "Should I fully switch to the tidyverse?\n\nan overall difference between base R and the tidyverse is:\n\nbase R: a smaller number of core features or functions, which can be combined to do specific things\nthe tidyverse: many, many, many functions, each with a very specific purpose"
   },
   {
     "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-2",
     "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-2",
     "title": "Session 2: dplyr",
     "section": "Should I fully switch to the tidyverse?",
-    "text": "Should I fully switch to the tidyverse?\n\na critique is that tidyverse has too many functions\nthe tidyverse is vast\nthis makes mastering the tidyverse a potentially daunting goal\na counterargument claim is that tidyverse functions are relatively easy to learn"
+    "text": "Should I fully switch to the tidyverse?\n\nfor example, to merge data:\n\nbase R: merge() with the by.x and by.y arguments\nthe tidyverse: left_join(), right_join(), inner_join(), and full_join()"
   },
   {
     "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-3",
     "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-3",
     "title": "Session 2: dplyr",
     "section": "Should I fully switch to the tidyverse?",
-    "text": "Should I fully switch to the tidyverse?\n\npersonally, I think both base R and tidyverse can be confusing\neach has its share of strange design decisions 😆"
+    "text": "Should I fully switch to the tidyverse?\n\na common critique of the tidyverse is that it has too many functions\nthe tidyverse is vast\nthis makes mastering the tidyverse a potentially daunting goal\na counterargument claim is that tidyverse functions are relatively easy to learn"
   },
   {
     "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-4",
     "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-4",
     "title": "Session 2: dplyr",
     "section": "Should I fully switch to the tidyverse?",
-    "text": "Should I fully switch to the tidyverse?\n\noverall, I want to show you options\nI hope that those options don’t overwhelm you\nI hope that, especially with time, you assess the options and develop your own strategies"
+    "text": "Should I fully switch to the tidyverse?\n\npersonally, I think both base R and tidyverse can be confusing\neach has its share of strange design decisions 😆"
   },
   {
     "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-5",
     "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-5",
+    "title": "Session 2: dplyr",
+    "section": "Should I fully switch to the tidyverse?",
+    "text": "Should I fully switch to the tidyverse?\n\noverall, I want to show you options\nI hope that those options don’t overwhelm you\nI hope that, especially with time, you assess the options and develop your own strategies"
+  },
+  {
+    "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-6",
+    "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-6",
     "title": "Session 2: dplyr",
     "section": "Should I fully switch to the tidyverse?",
     "text": "Should I fully switch to the tidyverse?\n\nand, as I said earlier:\n\n\nit’s OK to mix base R with tidyverse within a single project\n\n\nI do not, however, suggest using both baseverse and tidyverse for the same project, since I intend baseverse to be a lightweight tidyverse substitute"
