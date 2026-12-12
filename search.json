@@ -893,14 +893,7 @@
     "href": "session_2/session_2.html#base-r-versus-dplyr",
     "title": "Session 2: dplyr",
     "section": "Base R versus dplyr",
-    "text": "Base R versus dplyr\n\na summary of key dplyr functions and their base-R equivalents:\n\n\n\n\nbase R\nbaseverse\ndplyr\n\n\n\n\nsubset()\n\nfilter()\n\n\nsubset(select=)\nkeep()\nselect()\n\n\ntransform()\n\nmutate()"
-  },
-  {
-    "objectID": "session_2/session_2.html#base-r-versus-dplyr-1",
-    "href": "session_2/session_2.html#base-r-versus-dplyr-1",
-    "title": "Session 2: dplyr",
-    "section": "Base R versus dplyr",
-    "text": "Base R versus dplyr\n\nmany key functions in dplyr reproduce base-R functions, as I deliberately highlighted on the prior slide\nbut, it would not be fair to say that dplyr is pointless…"
+    "text": "Base R versus dplyr\n\na summary of key dplyr functions and their base-R equivalents:\n\n\n\n\nbase R\nbaseverse\ndplyr\n\n\n\n\nsubset()\n\nfilter()\n\n\nsubset(select=)\nkeep()\nselect()\n\n\ntransform()\n\nmutate()\n\n\n\n\nmany key functions in dplyr reproduce base-R functions\nthat does not necessarily mean that you should not use dplyr"
   },
   {
     "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-1",
