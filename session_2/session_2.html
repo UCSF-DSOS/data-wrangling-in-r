@@ -965,7 +965,7 @@ Yea-Hung Chen, PhD, MS
 <section id="base-r-versus-dplyr" class="slide level2">
 <h2>Base R versus <code>dplyr</code></h2>
 <ul>
-<li>a summary of key <code>dplyr</code> functions and their base-R equivalents:</li>
+<li>key <code>dplyr</code> functions and their base-R equivalents:</li>
 </ul>
 <table class="caption-top">
 <thead>
@@ -1006,19 +1006,14 @@ Yea-Hung Chen, PhD, MS
 <li>base R: a smaller number of core features or functions, which can be <strong>combined to do specific things</strong></li>
 <li>the tidyverse: many, many, many functions, <strong>each with a very specific purpose</strong></li>
 </ul></li>
-</ul>
-</section>
-<section id="should-i-fully-switch-to-the-tidyverse-2" class="slide level2">
-<h2>Should I fully switch to the tidyverse?</h2>
+<li>for example, to merge data:
 <ul>
-<li>for example, to <strong>merge data</strong>:
-<ul>
-<li>the tidyverse: <code>left_join()</code>, <code>right_join()</code>, <code>inner_join()</code>, and <code>full_join()</code></li>
 <li>base R: <code>merge()</code> with the <code>by.x</code> and <code>by.y</code> arguments</li>
+<li>the tidyverse: <code>left_join()</code>, <code>right_join()</code>, <code>inner_join()</code>, and <code>full_join()</code></li>
 </ul></li>
 </ul>
 </section>
-<section id="should-i-fully-switch-to-the-tidyverse-3" class="slide level2">
+<section id="should-i-fully-switch-to-the-tidyverse-2" class="slide level2">
 <h2>Should I fully switch to the tidyverse?</h2>
 <ul>
 <li>a critique is that tidyverse has too many functions</li>
@@ -1027,22 +1022,22 @@ Yea-Hung Chen, PhD, MS
 <li>a counterargument claim is that tidyverse functions are relatively easy to learn</li>
 </ul>
 </section>
-<section id="should-i-fully-switch-to-the-tidyverse-4" class="slide level2">
+<section id="should-i-fully-switch-to-the-tidyverse-3" class="slide level2">
 <h2>Should I fully switch to the tidyverse?</h2>
 <ul>
 <li>personally, I think <strong>both base R and tidyverse can be confusing</strong></li>
 <li>each has its share of strange design decisions 😆</li>
 </ul>
 </section>
-<section id="should-i-fully-switch-to-the-tidyverse-5" class="slide level2">
+<section id="should-i-fully-switch-to-the-tidyverse-4" class="slide level2">
 <h2>Should I fully switch to the tidyverse?</h2>
 <ul>
 <li>overall, <strong>I want to show you options</strong></li>
 <li>I hope that those options don’t overwhelm you</li>
-<li>I hope that, especially with time, you develop your own strategies</li>
+<li>I hope that, especially with time, you assess the options and develop your own strategies</li>
 </ul>
 </section>
-<section id="should-i-fully-switch-to-the-tidyverse-6" class="slide level2">
+<section id="should-i-fully-switch-to-the-tidyverse-5" class="slide level2">
 <h2>Should I fully switch to the tidyverse?</h2>
 <ul>
 <li>and, as I said earlier:</li>
@@ -1051,7 +1046,7 @@ Yea-Hung Chen, PhD, MS
 <p><strong>it’s OK to mix base R with tidyverse</strong> within a single project</p>
 </blockquote>
 <ul>
-<li>I do not, however, suggest using both <code>baseverse</code> and tidyverse for the same project, since I intend <code>baseverse</code> to be a lightweight tidyverse substitute</li>
+<li>I do not, however, suggest using both <code>baseverse</code> and tidyverse for the same project, since <strong>I intend <code>baseverse</code> to be a lightweight tidyverse substitute</strong></li>
 </ul>
 </section>
 <section id="package-minimalism" class="slide level2">
