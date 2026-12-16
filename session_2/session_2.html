@@ -215,7 +215,7 @@ Yea-Hung Chen, PhD, MS
     </div>
 </div>
 
-  <p class="date">Friday, January 22, 2027</p>
+  <p class="date">Friday, February 12, 2027</p>
 </section>
 <section>
 <section id="what-and-why" class="title-slide slide level1 center" data-stack-name="What and why">
@@ -229,16 +229,16 @@ Yea-Hung Chen, PhD, MS
 <li>it supports data wrangling</li>
 </ul>
 </section>
-<section id="what-is-the-tidyverse" class="slide level2">
-<h2>What is the tidyverse?</h2>
+<section id="the-tidyverse" class="slide level2">
+<h2>The tidyverse</h2>
 <ul>
 <li>the tidyverse is a collection of packages supporting a shared way of doing things, which I’ll call the <strong>tidyverse approach</strong></li>
 <li>there are 9 core tidyverse packages</li>
 <li>there are also numerous other packages that share the tidyverse approach</li>
 </ul>
 </section>
-<section id="so-what-is-the-tidyverse-approach" class="slide level2">
-<h2>So what is the tidyverse approach?</h2>
+<section id="the-tidyverse-approach" class="slide level2">
+<h2>The tidyverse approach</h2>
 <ul>
 <li>the tidyverse approach typically involves:
 <ul>
@@ -251,8 +251,8 @@ Yea-Hung Chen, PhD, MS
 <aside><div>
 <p>This is not an “official” tidyverse approach or rule book; it is simply what many tidyverse users do.</p>
 </div></aside></section>
-<section id="setup-for-some-coming-examples" class="slide level2">
-<h2>Setup for some coming examples</h2>
+<section id="setup-for-examples" class="slide level2">
+<h2>Setup for examples</h2>
 <ul>
 <li>load <code>dplyr</code>:</li>
 </ul>
@@ -266,13 +266,13 @@ Yea-Hung Chen, PhD, MS
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>nhanes <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">'nhanes_l.csv'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="setup-for-some-coming-examples-1" class="slide level2">
-<h2>Setup for some coming examples</h2>
+<section id="setup-for-examples-1" class="slide level2">
+<h2>Setup for examples</h2>
 <ul>
 <li>define a mini version of the NHANES data:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="ot">&lt;-</span> nhanes <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="ot">&lt;-</span> nhanes <span class="sc">|&gt;</span></span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(seqn, ridageyr, bpxosy1, bpxodi1) <span class="sc">|&gt;</span></span>
 <span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">7</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -280,10 +280,10 @@ Yea-Hung Chen, PhD, MS
 <section id="piping-everything" class="slide level2">
 <h2>Piping everything</h2>
 <ul>
-<li>using base R, we could view the first few rows of <code>minidata</code> like this:</li>
+<li>using base R, we could view the first few rows of <code>mini_data</code> like this:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(minidata)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(mini_data)</span>
 <span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|     seqn ridageyr bpxosy1 bpxodi1</span></span>
 <span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1 130378       43     135      98</span></span>
 <span id="cb4-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2 130379       66     121      84</span></span>
@@ -299,7 +299,7 @@ Yea-Hung Chen, PhD, MS
 <li>tidyverse purists would tend to always use piping:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
 <span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|     seqn ridageyr bpxosy1 bpxodi1</span></span>
 <span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1 130378       43     135      98</span></span>
 <span id="cb5-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2 130379       66     121      84</span></span>
@@ -315,7 +315,7 @@ Yea-Hung Chen, PhD, MS
 <li>tidyverse purists would probably use <code>slice_head()</code> from <code>dplyr</code>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="sc">|&gt;</span> <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">6</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="sc">|&gt;</span> <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">6</span>)</span>
 <span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|     seqn ridageyr bpxosy1 bpxodi1</span></span>
 <span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1 130378       43     135      98</span></span>
 <span id="cb6-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2 130379       66     121      84</span></span>
@@ -357,7 +357,7 @@ Yea-Hung Chen, PhD, MS
 <li>tidyverse purists might do this instead:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="sc">|&gt;</span> <span class="fu">summarize</span>(<span class="at">mean =</span> <span class="fu">mean</span>(bpxosy1, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="sc">|&gt;</span> <span class="fu">summarize</span>(<span class="at">mean =</span> <span class="fu">mean</span>(bpxosy1, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
 <span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   mean</span></span>
 <span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1  124</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -365,14 +365,14 @@ Yea-Hung Chen, PhD, MS
 <li>the result is a data frame, not a single number:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="sc">|&gt;</span> </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="sc">|&gt;</span> </span>
 <span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="fu">mean</span>(bpxosy1, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb10-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">class</span>()</span>
 <span id="cb10-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| [1] "data.frame"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="why-should-i-use-the-tidyverse" class="slide level2">
-<h2>Why should I use the tidyverse?</h2>
+<section id="why-might-i-use-dplyr" class="slide level2">
+<h2>🙋 Why might I use <code>dplyr</code>?</h2>
 <ul>
 <li>the tidyverse is <strong>enormously popular</strong></li>
 <li>the tidyverse include functions and approaches that people argue are <strong>easier to understand</strong> or easier to read than base-R equivalents</li>
@@ -381,7 +381,7 @@ Yea-Hung Chen, PhD, MS
 </ul>
 </section>
 <section id="should-i-fully-switch-to-the-tidyverse" class="slide level2">
-<h2>Should I fully switch to the tidyverse?</h2>
+<h2>🙋 Should I fully switch to the tidyverse?</h2>
 <ul>
 <li>many tidyverse purists avoid base-R features</li>
 <li>I think <strong>it’s OK to mix base R with tidyverse</strong> within a single project</li>
@@ -392,7 +392,7 @@ Yea-Hung Chen, PhD, MS
 <p>I am in a small minority of R users that avoids the tidyverse. 🤫</p>
 </div></aside></section>
 <section id="why-should-i-learn-dplyr" class="slide level2">
-<h2>Why should I learn <code>dplyr</code>?</h2>
+<h2>🙋 Why should I learn <code>dplyr</code>?</h2>
 <ul>
 <li>putting aside the should-I-switch question for now…</li>
 <li><strong>it’s helpful to understand at least a little bit of <code>dplyr</code></strong>—even if you don’t plan on fully committing to it—because it’s so popular</li>
@@ -403,8 +403,8 @@ Yea-Hung Chen, PhD, MS
 <h1>Subsetting data</h1>
 
 </section>
-<section id="setup-for-some-coming-examples-2" class="slide level2">
-<h2>Setup for some coming examples</h2>
+<section id="setup-for-examples-2" class="slide level2">
+<h2>Setup for examples</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -414,7 +414,7 @@ Yea-Hung Chen, PhD, MS
 <p><strong>Tip</strong></p>
 </div>
 <div class="callout-content">
-<p>Please focus on following along. I’m including the code for the setup in case you want to reproduce any of the examples on your own later.</p>
+<p>Please focus on observing rather than doing for now.</p>
 </div>
 </div>
 </div>
@@ -422,18 +422,18 @@ Yea-Hung Chen, PhD, MS
 <li>define a mini version of the NHANES data:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="ot">&lt;-</span> nhanes <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="ot">&lt;-</span> nhanes <span class="sc">|&gt;</span></span>
 <span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(ridageyr, asthma, smoking, bmxht) <span class="sc">|&gt;</span></span>
 <span id="cb11-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="setup-for-some-coming-examples-3" class="slide level2">
-<h2>Setup for some coming examples</h2>
+<section id="setup-for-examples-3" class="slide level2">
+<h2>Setup for examples</h2>
 <ul>
-<li>the first few rows of <code>minidata</code> are:</li>
+<li>the first few rows of <code>mini_data</code> are:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="sc">|&gt;</span> <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">6</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="sc">|&gt;</span> <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">6</span>)</span>
 <span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   ridageyr            asthma            smoking bmxht</span></span>
 <span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1       43                No History of smoking 179.5</span></span>
 <span id="cb12-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2       66                No History of smoking 174.2</span></span>
@@ -452,7 +452,7 @@ Yea-Hung Chen, PhD, MS
 <li>to subset to people with a history of smoking:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="sc">|&gt;</span> <span class="fu">filter</span>(smoking <span class="sc">==</span> <span class="st">'History of smoking'</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="sc">|&gt;</span> <span class="fu">filter</span>(smoking <span class="sc">==</span> <span class="st">'History of smoking'</span>)</span>
 <span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   ridageyr asthma            smoking bmxht</span></span>
 <span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1       43     No History of smoking 179.5</span></span>
 <span id="cb13-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2       66     No History of smoking 174.2</span></span>
@@ -490,7 +490,7 @@ Yea-Hung Chen, PhD, MS
 <li>to select just the <code>asthma</code> variable:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="sc">|&gt;</span> <span class="fu">select</span>(asthma)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="sc">|&gt;</span> <span class="fu">select</span>(asthma)</span>
 <span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|              asthma</span></span>
 <span id="cb14-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1                No</span></span>
 <span id="cb14-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2                No</span></span>
@@ -508,7 +508,7 @@ Yea-Hung Chen, PhD, MS
 <li>to select just the <code>asthma</code> and <code>smoking</code> variables:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="fu">c</span>(asthma, smoking))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="fu">c</span>(asthma, smoking))</span>
 <span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|              asthma            smoking</span></span>
 <span id="cb15-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1                No History of smoking</span></span>
 <span id="cb15-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2                No History of smoking</span></span>
@@ -534,7 +534,7 @@ Yea-Hung Chen, PhD, MS
 <li>to drop the <code>asthma</code> variable:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="ot">&lt;-</span> minidata <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">!</span>asthma)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="ot">&lt;-</span> mini_data <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">!</span>asthma)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>notice the exclamation point</li>
@@ -543,10 +543,10 @@ Yea-Hung Chen, PhD, MS
 <section id="select-3" class="slide level2">
 <h2><code>select()</code></h2>
 <ul>
-<li><code>minidata</code> now looks like this:</li>
+<li><code>mini_data</code> now looks like this:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
 <span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   ridageyr            smoking bmxht</span></span>
 <span id="cb17-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1       43 History of smoking 179.5</span></span>
 <span id="cb17-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2       66 History of smoking 174.2</span></span>
@@ -562,7 +562,7 @@ Yea-Hung Chen, PhD, MS
 <li>to drop the <code>ridageyr</code> and <code>smoking</code> variables:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="ot">&lt;-</span> minidata <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">!</span><span class="fu">c</span>(ridageyr, smoking))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="ot">&lt;-</span> mini_data <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">!</span><span class="fu">c</span>(ridageyr, smoking))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>notice the <strong>exclamation point</strong></li>
@@ -572,10 +572,10 @@ Yea-Hung Chen, PhD, MS
 <section id="select-5" class="slide level2">
 <h2><code>select()</code></h2>
 <ul>
-<li><code>minidata</code> now looks like this:</li>
+<li><code>mini_data</code> now looks like this:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
 <span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   bmxht</span></span>
 <span id="cb19-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1 179.5</span></span>
 <span id="cb19-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2 174.2</span></span>
@@ -609,14 +609,14 @@ Yea-Hung Chen, PhD, MS
 <li>to convert <code>bmxht</code> to inches:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="ot">&lt;-</span> minidata <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="ot">&lt;-</span> mini_data <span class="sc">|&gt;</span></span>
 <span id="cb20-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">height =</span> bmxht <span class="sc">*</span> <span class="fl">0.3937008</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><code>minidata</code> now looks like this:</li>
+<li><code>mini_data</code> now looks like this:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a>minidata <span class="sc">|&gt;</span> <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">5</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="sc">|&gt;</span> <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">5</span>)</span>
 <span id="cb21-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   bmxht   height</span></span>
 <span id="cb21-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1 179.5 70.66929</span></span>
 <span id="cb21-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2 174.2 68.58268</span></span>
@@ -848,8 +848,8 @@ Yea-Hung Chen, PhD, MS
 <span id="cb38-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| [1] 122.5617</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="setup-for-some-coming-examples-4" class="slide level2">
-<h2>Setup for some coming examples</h2>
+<section id="setup-for-examples-4" class="slide level2">
+<h2>Setup for examples</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -859,7 +859,7 @@ Yea-Hung Chen, PhD, MS
 <p><strong>Tip</strong></p>
 </div>
 <div class="callout-content">
-<p>Please focus on following along. I’m including the code for the setup in case you want to reproduce any of the examples on your own later.</p>
+<p>Please focus on observing rather than doing for now.</p>
 </div>
 </div>
 </div>
@@ -870,8 +870,8 @@ Yea-Hung Chen, PhD, MS
 <span id="cb39-4"><a aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="setup-for-some-coming-examples-5" class="slide level2">
-<h2>Setup for some coming examples</h2>
+<section id="setup-for-examples-5" class="slide level2">
+<h2>Setup for examples</h2>
 <ul>
 <li><code>fakedata</code> looks like this:</li>
 </ul>
@@ -999,7 +999,7 @@ Yea-Hung Chen, PhD, MS
 </ul>
 </section>
 <section id="should-i-fully-switch-to-the-tidyverse-1" class="slide level2">
-<h2>Should I fully switch to the tidyverse?</h2>
+<h2>🙋 Should I fully switch to the tidyverse?</h2>
 <ul>
 <li>an overall difference between base R and the tidyverse is:
 <ul>
@@ -1009,7 +1009,7 @@ Yea-Hung Chen, PhD, MS
 </ul>
 </section>
 <section id="should-i-fully-switch-to-the-tidyverse-2" class="slide level2">
-<h2>Should I fully switch to the tidyverse?</h2>
+<h2>🙋 Should I fully switch to the tidyverse?</h2>
 <ul>
 <li>for example, to merge data:
 <ul>
@@ -1019,7 +1019,7 @@ Yea-Hung Chen, PhD, MS
 </ul>
 </section>
 <section id="should-i-fully-switch-to-the-tidyverse-3" class="slide level2">
-<h2>Should I fully switch to the tidyverse?</h2>
+<h2>🙋 Should I fully switch to the tidyverse?</h2>
 <ul>
 <li>a common critique of the tidyverse is that it has too many functions</li>
 <li>the tidyverse is <strong>vast</strong></li>
@@ -1027,14 +1027,14 @@ Yea-Hung Chen, PhD, MS
 </ul>
 </section>
 <section id="should-i-fully-switch-to-the-tidyverse-4" class="slide level2">
-<h2>Should I fully switch to the tidyverse?</h2>
+<h2>🙋 Should I fully switch to the tidyverse?</h2>
 <ul>
 <li>personally, I think <strong>both base R and tidyverse can be confusing</strong></li>
 <li>each has its share of strange design decisions 😆</li>
 </ul>
 </section>
 <section id="should-i-fully-switch-to-the-tidyverse-5" class="slide level2">
-<h2>Should I fully switch to the tidyverse?</h2>
+<h2>🙋 Should I fully switch to the tidyverse?</h2>
 <ul>
 <li>overall, <strong>I want to show you options</strong></li>
 <li>I hope that those options don’t overwhelm you</li>
@@ -1042,7 +1042,7 @@ Yea-Hung Chen, PhD, MS
 </ul>
 </section>
 <section id="should-i-fully-switch-to-the-tidyverse-6" class="slide level2">
-<h2>Should I fully switch to the tidyverse?</h2>
+<h2>🙋 Should I fully switch to the tidyverse?</h2>
 <ul>
 <li>and, as I said earlier:</li>
 </ul>

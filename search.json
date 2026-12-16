@@ -1,5 +1,215 @@
 [
   {
+    "objectID": "session_5/session_5.html#wide-data",
+    "href": "session_5/session_5.html#wide-data",
+    "title": "Session 5: Reshaping data",
+    "section": "Wide data",
+    "text": "Wide data\n\nnhanes_wide |&gt; head()\n#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3\n#| 1 130378     135      98     131      96     132      94\n#| 2 130379     121      84     117      76     113      76\n#| 3 130380     111      79     112      80     104      76\n#| 4 130384      NA      NA      NA      NA      NA      NA\n#| 5 130385      NA      NA      NA      NA      NA      NA\n#| 6 130386     110      72     120      74     115      75\n\n\nthese data are in a wide format, meaning that:\n\neach row = one person\nrepeated measurements are recorded in additional columns, making the data wide"
+  },
+  {
+    "objectID": "session_5/session_5.html#tall-data",
+    "href": "session_5/session_5.html#tall-data",
+    "title": "Session 5: Reshaping data",
+    "section": "Tall data",
+    "text": "Tall data\n\nnhanes_tall |&gt; head()\n#|     seqn sequence bpxosy bpxodi\n#| 1 130378        1    135     98\n#| 2 130378        2    131     96\n#| 3 130378        3    132     94\n#| 4 130379        1    121     84\n#| 5 130379        2    117     76\n#| 6 130379        3    113     76\n\n\nthese data are in a tall format, meaning that:\n\neach row = one person-time\nrepeated measurements are recorded in additional rows, making the data tall"
+  },
+  {
+    "objectID": "session_5/session_5.html#tall-data-1",
+    "href": "session_5/session_5.html#tall-data-1",
+    "title": "Session 5: Reshaping data",
+    "section": "Tall data",
+    "text": "Tall data\n\n\n\n\n\n\nNote\n\n\nEverybody else uses the term long format."
+  },
+  {
+    "objectID": "session_5/session_5.html#which-will-i-encounter-which-should-i-use",
+    "href": "session_5/session_5.html#which-will-i-encounter-which-should-i-use",
+    "title": "Session 5: Reshaping data",
+    "section": "🙋 Which will I encounter? Which should I use?",
+    "text": "🙋 Which will I encounter? Which should I use?\n\nraw data are typically in wide format\nmany functions for analyzing longitudinal data expect a tall format\nfor these reasons, I’ll focus today on reshaping data from wide to tall"
+  },
+  {
+    "objectID": "session_5/session_5.html#reshape",
+    "href": "session_5/session_5.html#reshape",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nreshape() supports:\n\nreshaping from wide to tall\nreshaping from tall to wide"
+  },
+  {
+    "objectID": "session_5/session_5.html#nhanes_wide",
+    "href": "session_5/session_5.html#nhanes_wide",
+    "title": "Session 5: Reshaping data",
+    "section": "nhanes_wide",
+    "text": "nhanes_wide\n\na reminder of what nhanes_wide looks like:\n\n\nnhanes_wide |&gt; head()\n#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3\n#| 1 130378     135      98     131      96     132      94\n#| 2 130379     121      84     117      76     113      76\n#| 3 130380     111      79     112      80     104      76\n#| 4 130384      NA      NA      NA      NA      NA      NA\n#| 5 130385      NA      NA      NA      NA      NA      NA\n#| 6 130386     110      72     120      74     115      75"
+  },
+  {
+    "objectID": "session_5/session_5.html#reshape-1",
+    "href": "session_5/session_5.html#reshape-1",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )"
+  },
+  {
+    "objectID": "session_5/session_5.html#reshape-2",
+    "href": "session_5/session_5.html#reshape-2",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#|            seqn sequence bpxosy bpxodi\n#| 130378.1 130378        1    135     98\n#| 130379.1 130379        1    121     84\n#| 130380.1 130380        1    111     79\n#| 130384.1 130384        1     NA     NA\n#| 130385.1 130385        1     NA     NA\n#| 130386.1 130386        1    110     72"
+  },
+  {
+    "objectID": "session_5/session_5.html#reshape-3",
+    "href": "session_5/session_5.html#reshape-3",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\nnhanes_wide: the wide data"
+  },
+  {
+    "objectID": "session_5/session_5.html#reshape-4",
+    "href": "session_5/session_5.html#reshape-4",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\ndirection: the direction to reshape to (wide or long)"
+  },
+  {
+    "objectID": "session_5/session_5.html#reshape-5",
+    "href": "session_5/session_5.html#reshape-5",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\nvarying: a vector of the repeated-measurement variables\nhere, varying is the systolic and diastolic variables\nI’m using grep() to search for them"
+  },
+  {
+    "objectID": "session_5/session_5.html#reshape-6",
+    "href": "session_5/session_5.html#reshape-6",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\nI could have alternatively just typed out all 6 variables:\n\n\nvarying = c('bpxosy1', 'bpxosy2', 'bpxosy3',\n            'bpxodi1', 'bpxodi2', 'bpxodi3')"
+  },
+  {
+    "objectID": "session_5/session_5.html#reshape-7",
+    "href": "session_5/session_5.html#reshape-7",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\nsep: the character string that separates the name stubs from the numeric ending\nfor example, if the variable names were systolic_1, diastolic_1, and so forth, then sep would be '_'"
+  },
+  {
+    "objectID": "session_5/session_5.html#reshape-8",
+    "href": "session_5/session_5.html#reshape-8",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\ntimevar: the desired name for the time variable in the resulting tall data\nthis is optional and defaults to time"
+  },
+  {
+    "objectID": "session_5/session_5.html#reshape-9",
+    "href": "session_5/session_5.html#reshape-9",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\nidvar: the identifying variable or variables in the wide data\nthis is optional\nif idvar is not specified, reshape() will add an id variable"
+  },
+  {
+    "objectID": "session_5/session_5.html#reshape-10",
+    "href": "session_5/session_5.html#reshape-10",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#|            seqn sequence bpxosy bpxodi\n#| 130378.1 130378        1    135     98\n#| 130379.1 130379        1    121     84\n#| 130380.1 130380        1    111     79\n#| 130384.1 130384        1     NA     NA\n#| 130385.1 130385        1     NA     NA\n#| 130386.1 130386        1    110     72"
+  },
+  {
+    "objectID": "session_5/session_5.html#exercise-1-1",
+    "href": "session_5/session_5.html#exercise-1-1",
+    "title": "Session 5: Reshaping data",
+    "section": "Exercise 1",
+    "text": "Exercise 1\n\nDownload the vaccination data from the the series website, and load it into RStudio by selecting File &gt; Open or by selecting the open icon. Copy and paste the code to the top of a new script.\nExamine the data using View() or head() or names().\n\n\n\nThe data are from California Health and Human Services. Other versions of the data are available here. The version on the series website is a modified version of the 2019—2023 data."
+  },
+  {
+    "objectID": "session_5/session_5.html#exercise-1-2",
+    "href": "session_5/session_5.html#exercise-1-2",
+    "title": "Session 5: Reshaping data",
+    "section": "Exercise 1",
+    "text": "Exercise 1\n\nUse reshape() to reshape the data to tall (long) format. Use the following arguments: direction, varying, sep, timevar (optional), and idvar (optional).\nExamine the reshaped data using View() or head() or names()."
+  },
+  {
+    "objectID": "session_5/session_5.html#tidyr",
+    "href": "session_5/session_5.html#tidyr",
+    "title": "Session 5: Reshaping data",
+    "section": "tidyr",
+    "text": "tidyr\n\ntidyr is a core package in the tidyverse\nit includes functions for reshaping data and dealing with missing values"
+  },
+  {
+    "objectID": "session_5/session_5.html#reshaping-using-tidyr",
+    "href": "session_5/session_5.html#reshaping-using-tidyr",
+    "title": "Session 5: Reshaping data",
+    "section": "Reshaping using tidyr",
+    "text": "Reshaping using tidyr\n\ntidyr has two functions for reshaping data:\n\npivot_longer(): to reshape from wide to tall\npivot_wide(): to reshape from tall to wide"
+  },
+  {
+    "objectID": "session_5/session_5.html#reshaping-using-tidyr-1",
+    "href": "session_5/session_5.html#reshaping-using-tidyr-1",
+    "title": "Session 5: Reshaping data",
+    "section": "Reshaping using tidyr",
+    "text": "Reshaping using tidyr\n\nacknowledging that reshape() can be confusing… I actually find the tidyr functions to be even more confusing 🤦\nyou might feel differently!\nas I stressed in Session 2, I want to show you options"
+  },
+  {
+    "objectID": "session_5/session_5.html#nhanes_wide-1",
+    "href": "session_5/session_5.html#nhanes_wide-1",
+    "title": "Session 5: Reshaping data",
+    "section": "nhanes_wide",
+    "text": "nhanes_wide\n\na reminder of what nhanes_wide looks like:\n\n\nnhanes_wide |&gt; head()\n#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3\n#| 1 130378     135      98     131      96     132      94\n#| 2 130379     121      84     117      76     113      76\n#| 3 130380     111      79     112      80     104      76\n#| 4 130384      NA      NA      NA      NA      NA      NA\n#| 5 130385      NA      NA      NA      NA      NA      NA\n#| 6 130386     110      72     120      74     115      75"
+  },
+  {
+    "objectID": "session_5/session_5.html#pivot_longer",
+    "href": "session_5/session_5.html#pivot_longer",
+    "title": "Session 5: Reshaping data",
+    "section": "pivot_longer()",
+    "text": "pivot_longer()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  pivot_longer(\n    cols = starts_with('bpxo'),\n    names_sep = -1,\n    names_to = c('.value', 'sequence')\n  )"
+  },
+  {
+    "objectID": "session_5/session_5.html#pivot_longer-1",
+    "href": "session_5/session_5.html#pivot_longer-1",
+    "title": "Session 5: Reshaping data",
+    "section": "pivot_longer()",
+    "text": "pivot_longer()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#| # A tibble: 6 × 4\n#|     seqn sequence bpxosy bpxodi\n#|    &lt;int&gt; &lt;chr&gt;     &lt;int&gt;  &lt;int&gt;\n#| 1 130378 1           135     98\n#| 2 130378 2           131     96\n#| 3 130378 3           132     94\n#| 4 130379 1           121     84\n#| 5 130379 2           117     76\n#| 6 130379 3           113     76"
+  },
+  {
+    "objectID": "session_5/session_5.html#pivot_longer-2",
+    "href": "session_5/session_5.html#pivot_longer-2",
+    "title": "Session 5: Reshaping data",
+    "section": "pivot_longer()",
+    "text": "pivot_longer()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  pivot_longer(\n    cols = starts_with('bpxo'),\n    names_sep = -1,\n    names_to = c('.value', 'sequence')\n  )\n\n\ncols: a vector of the repeated-measurement variables\nhere, cols is the systolic and diastolic variables\nI’m using starts_with() to search for them\nI could have alternatively just typed them all out"
+  },
+  {
+    "objectID": "session_5/session_5.html#pivot_longer-3",
+    "href": "session_5/session_5.html#pivot_longer-3",
+    "title": "Session 5: Reshaping data",
+    "section": "pivot_longer()",
+    "text": "pivot_longer()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  pivot_longer(\n    cols = starts_with('bpxo'),\n    names_sep = -1,\n    names_to = c('.value', 'sequence')\n  )\n\n\nnames_sep: the character string that separates the variable-name beginnings with the numeric ending\nwhy -1? 🤦\npivot_longer() doesn’t support names_sep = ''\nnames_sep = -1 is a way around that"
+  },
+  {
+    "objectID": "session_5/session_5.html#pivot_longer-4",
+    "href": "session_5/session_5.html#pivot_longer-4",
+    "title": "Session 5: Reshaping data",
+    "section": "pivot_longer()",
+    "text": "pivot_longer()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  pivot_longer(\n    cols = starts_with('bpxo'),\n    names_sep = -1,\n    names_to = c('.value', 'sequence')\n  )\n\n\nnames_to: spells out the components of the variables in the wide data, like:\n\nbpxosy1, which you can think of as bpxosy + 1\nbpxodi3, which you can think of as bpxodi + 3"
+  },
+  {
+    "objectID": "session_5/session_5.html#pivot_longer-5",
+    "href": "session_5/session_5.html#pivot_longer-5",
+    "title": "Session 5: Reshaping data",
+    "section": "pivot_longer()",
+    "text": "pivot_longer()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  pivot_longer(\n    cols = starts_with('bpxo'),\n    names_sep = -1,\n    names_to = c('.value', 'sequence')\n  )\n\n\nnames_to:\n\n'.value': all the bpxosy and bpxodi values\n'sequence': the 1 in bpxosy1, …, and the 3 in bpxodi3"
+  },
+  {
+    "objectID": "session_5/session_5.html#pivot_longer-6",
+    "href": "session_5/session_5.html#pivot_longer-6",
+    "title": "Session 5: Reshaping data",
+    "section": "pivot_longer()",
+    "text": "pivot_longer()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#| # A tibble: 6 × 4\n#|     seqn sequence bpxosy bpxodi\n#|    &lt;int&gt; &lt;chr&gt;     &lt;int&gt;  &lt;int&gt;\n#| 1 130378 1           135     98\n#| 2 130378 2           131     96\n#| 3 130378 3           132     94\n#| 4 130379 1           121     84\n#| 5 130379 2           117     76\n#| 6 130379 3           113     76"
+  },
+  {
+    "objectID": "session_5/session_5.html#exercise-2-1",
+    "href": "session_5/session_5.html#exercise-2-1",
+    "title": "Session 5: Reshaping data",
+    "section": "Exercise 2",
+    "text": "Exercise 2\n\nUse pivot_longer() to reshape the vaccination data to tall (long) format.\nExamine the reshaped data using View() or head() or names()."
+  },
+  {
     "objectID": "session_3/session_3.html#vigorous-physical-activity",
     "href": "session_3/session_3.html#vigorous-physical-activity",
     "title": "Session 3: Replacing values",
@@ -42,11 +252,18 @@
     "text": "Vigorous physical activity\n\nusing the replace() function:\n\n\nnhanes &lt;- nhanes |&gt;\n  transform(\n    ltpa_vigorous = replace(pad820, pad820 == 7777 | pad820 == 9999, NA)\n  )\n\n\nthe first argument: the original variable\nthe second argument: a rule defining values to replace\nthe third argument: the replacement value\n\n\n\nAs I mentioned in A Slower Introduction to R, there are other ways to define missing values in R."
   },
   {
-    "objectID": "session_3/session_3.html#what-are-best-practices",
-    "href": "session_3/session_3.html#what-are-best-practices",
+    "objectID": "session_3/session_3.html#vigorous-physical-activity-6",
+    "href": "session_3/session_3.html#vigorous-physical-activity-6",
     "title": "Session 3: Replacing values",
-    "section": "What are best practices?",
-    "text": "What are best practices?\n\n\n\n\n\n\nWarning\n\n\nDo not arbitrarily define missing values."
+    "section": "Vigorous physical activity",
+    "text": "Vigorous physical activity\n\nnhanes &lt;- nhanes |&gt;\n  transform(\n    ltpa_vigorous = replace(pad820, pad820 == 7777 | pad820 == 9999, NA)\n  )\n\n\nif you want to use dplyr, you could use mutate() in place of transform()"
+  },
+  {
+    "objectID": "session_3/session_3.html#best-practices",
+    "href": "session_3/session_3.html#best-practices",
+    "title": "Session 3: Replacing values",
+    "section": "Best practices",
+    "text": "Best practices\n\n\n\n\n\n\nWarning\n\n\nDo not arbitrarily define missing values."
   },
   {
     "objectID": "session_3/session_3.html#data-collection-for-categorical-variables",
@@ -60,14 +277,14 @@
     "href": "session_3/session_3.html#state-of-residence",
     "title": "Session 3: Replacing values",
     "section": "State of residence",
-    "text": "State of residence\n\nfakedata &lt;- data.frame(\n  id = 501:510,\n  state = c('California', 'Califonia', 'Calif', 'Cali', 'CA',\n            'Califonia', 'Calif', 'California', \n            'Califonia', 'CA')\n)"
+    "text": "State of residence\n\nfake_data &lt;- data.frame(\n  id = 501:510,\n  state = c('California', 'Califonia', 'Calif', 'Cali', 'CA',\n            'Califonia', 'Calif', 'California', \n            'Califonia', 'CA')\n)"
   },
   {
     "objectID": "session_3/session_3.html#state-of-residence-1",
     "href": "session_3/session_3.html#state-of-residence-1",
     "title": "Session 3: Replacing values",
     "section": "State of residence",
-    "text": "State of residence\n\nfakedata looks like this:\n\n\nfakedata\n#|     id      state\n#| 1  501 California\n#| 2  502  Califonia\n#| 3  503      Calif\n#| 4  504       Cali\n#| 5  505         CA\n#| 6  506  Califonia\n#| 7  507      Calif\n#| 8  508 California\n#| 9  509  Califonia\n#| 10 510         CA"
+    "text": "State of residence\n\nfake_data looks like this:\n\n\nfake_data\n#|     id      state\n#| 1  501 California\n#| 2  502  Califonia\n#| 3  503      Calif\n#| 4  504       Cali\n#| 5  505         CA\n#| 6  506  Califonia\n#| 7  507      Calif\n#| 8  508 California\n#| 9  509  Califonia\n#| 10 510         CA"
   },
   {
     "objectID": "session_3/session_3.html#two-approaches",
@@ -81,42 +298,49 @@
     "href": "session_3/session_3.html#examine-the-typos",
     "title": "Session 3: Replacing values",
     "section": "Examine the typos",
-    "text": "Examine the typos\n\nregardless of which approach you use, it’s useful to begin by understanding the errors:\n\n\nunique(fakedata$state) \n#| [1] \"California\" \"Califonia\"  \"Calif\"      \"Cali\"       \"CA\"\n\n\nor, using baseverse:\n\n\nfakedata |&gt; dollar(state) |&gt; unique()\n#| [1] \"California\" \"Califonia\"  \"Calif\"      \"Cali\"       \"CA\"\n\n\neverything except California is a typo 😢"
+    "text": "Examine the typos\n\nregardless of which approach you use, it’s useful to begin by understanding the errors:\n\n\nunique(fake_data$state) \n#| [1] \"California\" \"Califonia\"  \"Calif\"      \"Cali\"       \"CA\"\n\n\nor, using baseverse:\n\n\nfake_data |&gt; dollar(state) |&gt; unique()\n#| [1] \"California\" \"Califonia\"  \"Calif\"      \"Cali\"       \"CA\"\n\n\neverything except California is a typo 😢"
   },
   {
     "objectID": "session_3/session_3.html#approach-1-with",
     "href": "session_3/session_3.html#approach-1-with",
     "title": "Session 3: Replacing values",
     "section": "Approach 1, with ==",
-    "text": "Approach 1, with ==\n\nusing replace():\n\n\nfakedata &lt;- fakedata |&gt; transform(\n  state = replace(state, state == 'Califonia' | state == 'Calif' | \n                    state == 'Cali' | state == 'CA', 'California')\n)\n\n\nchecking our work:\n\n\nunique(fakedata$state) \n#| [1] \"California\""
+    "text": "Approach 1, with ==\n\nusing replace():\n\n\nfake_data &lt;- fake_data |&gt; transform(\n  state = replace(state, state == 'Califonia' | state == 'Calif' | \n                    state == 'Cali' | state == 'CA', 'California')\n)\n\n\nchecking our work:\n\n\nunique(fake_data$state) \n#| [1] \"California\""
   },
   {
     "objectID": "session_3/session_3.html#approach-1-with-is.element",
     "href": "session_3/session_3.html#approach-1-with-is.element",
     "title": "Session 3: Replacing values",
     "section": "Approach 1, with is.element()",
-    "text": "Approach 1, with is.element()\n\nwe can alternatively use is.element()\nwe might first define the typos:\n\n\ncalifornia_typos &lt;- c('Califonia', 'Calif', 'Cali', 'CA')\n\n\nis.element() checks whether each value in the first argument is in the second argument:\n\n\nis.element(fakedata$state, california_typos)\n#|  [1] FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE\n\n\n\nIt’s not strictly necessary to first define the typos."
+    "text": "Approach 1, with is.element()\n\nwe can alternatively use is.element()\nwe might first define the typos:\n\n\ncalifornia_typos &lt;- c('Califonia', 'Calif', 'Cali', 'CA')\n\n\nis.element() checks whether each value in the first argument is in the second argument:\n\n\nis.element(fake_data$state, california_typos)\n#|  [1] FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE\n\n\n\nIt’s not strictly necessary to first define the typos."
   },
   {
     "objectID": "session_3/session_3.html#approach-1-with-is.element-1",
     "href": "session_3/session_3.html#approach-1-with-is.element-1",
     "title": "Session 3: Replacing values",
     "section": "Approach 1 with is.element()",
-    "text": "Approach 1 with is.element()\n\nnow, using replace() and is.element():\n\n\nfakedata &lt;- fakedata |&gt; transform(\n  state = replace(state, is.element(state, california_typos), 'California')\n)\n\n\nchecking our work:\n\n\nunique(fakedata$state) \n#| [1] \"California\""
+    "text": "Approach 1 with is.element()\n\nnow, using replace() and is.element():\n\n\nfake_data &lt;- fake_data |&gt; transform(\n  state = replace(state, is.element(state, california_typos), 'California')\n)\n\n\nchecking our work:\n\n\nunique(fake_data$state) \n#| [1] \"California\""
   },
   {
     "objectID": "session_3/session_3.html#approach-1-with-in",
     "href": "session_3/session_3.html#approach-1-with-in",
     "title": "Session 3: Replacing values",
     "section": "Approach 1: with %in%",
-    "text": "Approach 1: with %in%\n\n%in% is a shortcut to is.element():\n\n\nfakedata$state %in% california_typos\n#|  [1] FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE"
+    "text": "Approach 1: with %in%\n\n%in% is a shortcut to is.element():\n\n\nfake_data$state %in% california_typos\n#|  [1] FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE"
   },
   {
     "objectID": "session_3/session_3.html#approach-1-with-in-1",
     "href": "session_3/session_3.html#approach-1-with-in-1",
     "title": "Session 3: Replacing values",
     "section": "Approach 1: with %in%",
-    "text": "Approach 1: with %in%\n\nusing replace() and %in%:\n\n\nfakedata &lt;- fakedata |&gt; transform(\n  state = replace(state, state %in% california_typos, 'California')\n)\n\n\nchecking our work:\n\n\nunique(fakedata$state) \n#| [1] \"California\""
+    "text": "Approach 1: with %in%\n\nusing replace() and %in%:\n\n\nfake_data &lt;- fake_data |&gt; transform(\n  state = replace(state, state %in% california_typos, 'California')\n)\n\n\nchecking our work:\n\n\nunique(fake_data$state) \n#| [1] \"California\""
+  },
+  {
+    "objectID": "session_1/session_1.html#before-today-today",
+    "href": "session_1/session_1.html#before-today-today",
+    "title": "Session 1: Piping",
+    "section": "Before today → today",
+    "text": "Before today → today\n\nmy prior workshop series, A Slower Introduction to R, also covers data wrangling, in Sessions 6 and 7\nin today’s section on defining variables, I will show how the techniques from those two sessions can be combined with piping\nfor a more thorough discussion of the underlying techniques, see the corresponding slides in A Slower Introduction to R"
   },
   {
     "objectID": "session_1/session_1.html#example-sqrt",
@@ -136,15 +360,15 @@
     "objectID": "session_1/session_1.html#why-would-i-do-this",
     "href": "session_1/session_1.html#why-would-i-do-this",
     "title": "Session 1: Piping",
-    "section": "Why would I do this?",
-    "text": "Why would I do this?\n\nI’ll share illustrative examples, highlighting three reasons why piping can be useful\nI’ll explain the details later\nfor now, focus on what’s different in versions with piping"
+    "section": "🙋 Why would I do this?",
+    "text": "🙋 Why would I do this?\n\nI’ll share illustrative examples, highlighting three reasons why piping can be useful\nI’ll explain the details later\nfor now, focus on what’s different in versions with piping"
   },
   {
-    "objectID": "session_1/session_1.html#setup-for-some-coming-examples",
-    "href": "session_1/session_1.html#setup-for-some-coming-examples",
+    "objectID": "session_1/session_1.html#setup-for-examples",
+    "href": "session_1/session_1.html#setup-for-examples",
     "title": "Session 1: Piping",
-    "section": "Setup for some coming examples",
-    "text": "Setup for some coming examples\n\n\n\n\n\n\nTip\n\n\nPlease focus on following along. I’m including the code for the setup in case you want to reproduce any of the examples on your own later.\n\n\n\n\nload some packages:\n\n\nlibrary(ggplot2) # for ggplot()\nlibrary(baseverse) # for base_when()\n\n\nimport the NHANES data:\n\n\nnhanes &lt;- read.csv('nhanes_l.csv')"
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\n\n\n\n\n\nTip\n\n\nPlease focus on observing rather than doing for now.\n\n\n\n\nload some packages:\n\n\nlibrary(ggplot2) # for ggplot()\nlibrary(baseverse) # for base_when()\n\n\nimport the NHANES data:\n\n\nnhanes &lt;- read.csv('nhanes_l.csv')"
   },
   {
     "objectID": "session_1/session_1.html#example-a-ggplot-scatterplot",
@@ -206,29 +430,29 @@
     "objectID": "session_1/session_1.html#what-does-this-have-to-do-with-data-wrangling",
     "href": "session_1/session_1.html#what-does-this-have-to-do-with-data-wrangling",
     "title": "Session 1: Piping",
-    "section": "What does this have to do with data wrangling?",
-    "text": "What does this have to do with data wrangling?\n\ngreat question!\npiping can definitely be used for data analysis\nso, piping is not inherently for data wrangling\nbut, using piping for data wrangling can be very useful, as with this earlier example:\n\n\nnhanes |&gt;\n  subset(smoking == 'History of smoking') |&gt;\n  subset(select = c(hypertension, smoking)) |&gt;\n  head()"
+    "section": "🙋 What does this have to do with data wrangling?",
+    "text": "🙋 What does this have to do with data wrangling?\n\npiping is not inherently for data wrangling\npiping can also be used for data analysis\nbut, using piping for data wrangling can be very useful, as with this earlier example:\n\n\nnhanes |&gt;\n  subset(smoking == 'History of smoking') |&gt;\n  subset(select = c(hypertension, smoking)) |&gt;\n  head()"
   },
   {
-    "objectID": "session_1/session_1.html#havent-i-seen-something-like-this-somewhere-else",
-    "href": "session_1/session_1.html#havent-i-seen-something-like-this-somewhere-else",
+    "objectID": "session_1/session_1.html#havent-i-seen-this-elsewhere",
+    "href": "session_1/session_1.html#havent-i-seen-this-elsewhere",
     "title": "Session 1: Piping",
-    "section": "Haven’t I seen something like this somewhere else?",
-    "text": "Haven’t I seen something like this somewhere else?\n\npossibly, yes!\npiping is a core feature of the tidyverse, in packages like dplyr"
+    "section": "🙋 Haven’t I seen this elsewhere?",
+    "text": "🙋 Haven’t I seen this elsewhere?\n\npossibly, yes!\npiping is a core feature of the tidyverse, in packages like dplyr"
   },
   {
     "objectID": "session_1/session_1.html#a-timeline-of-piping-in-r",
     "href": "session_1/session_1.html#a-timeline-of-piping-in-r",
     "title": "Session 1: Piping",
     "section": "A timeline of piping in R",
-    "text": "A timeline of piping in R\n\n2014: the magrittr package introduces the pipe %&gt;%\n2014: the dplyr package adopts that pipe\n2021: base R introduces the pipe |&gt;, known as the native pipe\n2021 and onwards: many tidyverse users begin using |&gt; instead of %&gt;%"
+    "text": "A timeline of piping in R\n\n2014:\n\nthe magrittr package introduces the pipe %&gt;%\nthe dplyr package adopts that pipe\n\n2021:\n\nbase R introduces the pipe |&gt;, known as the native pipe\nmany tidyverse users begin using |&gt; instead of %&gt;%"
   },
   {
     "objectID": "session_1/session_1.html#so-how-do-i-do-this",
     "href": "session_1/session_1.html#so-how-do-i-do-this",
     "title": "Session 1: Piping",
-    "section": "So how do I do this?",
-    "text": "So how do I do this?\n\nin general, the pattern is: argument |&gt; function()\nmore precisely, the typical usage is: first argument of the function |&gt; function()\n\n\n\nYou can actually pipe to an argument that is not the first argument. I’ll show you how to do this at the end of this section."
+    "section": "🙋 So how do I do this?",
+    "text": "🙋 So how do I do this?\n\nin general, the pattern is: argument |&gt; function()\nmore precisely, the typical usage is: first argument of the function |&gt; function()\n\n\n\nYou can actually pipe to an argument that is not the first argument. I’ll show you how to do this at the end of this section."
   },
   {
     "objectID": "session_1/session_1.html#mean",
@@ -256,35 +480,35 @@
     "href": "session_1/session_1.html#pipelines",
     "title": "Session 1: Piping",
     "section": "Pipelines",
-    "text": "Pipelines\n\na cooking analogy:\n\n\ncookie_dough |&gt;\n  chill(hours=24) |&gt;\n  scoop(ounces=1.75, quantity = 20) |&gt;\n  roll() |&gt;\n  bake(minutes=14)\n\n\neach pipe adds to the result up to that point\nfor example, the third line calls for scooping the chilled dough"
+    "text": "Pipelines\n\nusing a cooking analogy, we might think of data wrangling as being like prepping ingredients:\n\n\nsugar |&gt; measure(tablespoons = 1)\n\n\nsometimes, a recipe might call for doing more than one thing to a single ingredient:\n\n\nbutter |&gt;\n  measure(tablespoons = 2) |&gt;\n  leave_at_room_temperature()"
   },
   {
-    "objectID": "session_1/session_1.html#keep-writing-comments",
-    "href": "session_1/session_1.html#keep-writing-comments",
+    "objectID": "session_1/session_1.html#pipes-and-comments",
+    "href": "session_1/session_1.html#pipes-and-comments",
     "title": "Session 1: Piping",
-    "section": "Keep writing comments",
-    "text": "Keep writing comments\n\nit is common practice to write long pipelines without any comments 😢\n\n\n\n\n\n\n\nTip\n\n\nKeep writing comments!"
+    "section": "Pipes and comments",
+    "text": "Pipes and comments\n\nit is common practice to write long pipelines without any comments 😢\n\n\n\n\n\n\n\nTip\n\n\nKeep writing comments!"
   },
   {
-    "objectID": "session_1/session_1.html#keep-writing-comments-1",
-    "href": "session_1/session_1.html#keep-writing-comments-1",
+    "objectID": "session_1/session_1.html#pipes-and-comments-1",
+    "href": "session_1/session_1.html#pipes-and-comments-1",
     "title": "Session 1: Piping",
-    "section": "Keep writing comments",
-    "text": "Keep writing comments\n\nI suggest writing short pipelines with comments, like this:\n\n\n# subset to people born outside of the us\nnhanes &lt;- nhanes |&gt; subset(country=='Other') \n\n# define age in months\nnhanes &lt;- nhanes |&gt; transform(months=ridageyr*12)\n\n# define height in feet\nnhanes &lt;- nhanes |&gt; transform(height_feet=bmxht*0.3937008/12)"
+    "section": "Pipes and comments",
+    "text": "Pipes and comments\n\nI suggest writing short pipelines with comments, like this:\n\n\n# subset to people born outside of the us\nnhanes &lt;- nhanes |&gt; subset(country=='Other') \n\n# define age in months\nnhanes &lt;- nhanes |&gt; transform(months=ridageyr*12)\n\n# define height in feet\nnhanes &lt;- nhanes |&gt; transform(height_feet=bmxht*0.3937008/12)"
   },
   {
-    "objectID": "session_1/session_1.html#keep-writing-comments-2",
-    "href": "session_1/session_1.html#keep-writing-comments-2",
+    "objectID": "session_1/session_1.html#pipes-and-comments-2",
+    "href": "session_1/session_1.html#pipes-and-comments-2",
     "title": "Session 1: Piping",
-    "section": "Keep writing comments",
-    "text": "Keep writing comments\n\nif you want to write long pipelines, I suggest writing comments within the pipeline, like this:\n\n\nnhanes &lt;- nhanes |&gt; \n  \n  # subset to people born outside of the us\n  subset(country=='Other') |&gt;\n  \n  # define age in months\n  transform(months=ridageyr*12) |&gt; \n\n  # define height in feet  \n  transform(height_feet=bmxht*0.3937008/12)"
+    "section": "Pipes and comments",
+    "text": "Pipes and comments\n\nif you want to write long pipelines, I suggest writing comments within the pipeline, like this:\n\n\nnhanes &lt;- nhanes |&gt; \n  \n  # subset to people born outside of the us\n  subset(country=='Other') |&gt;\n  \n  # define age in months\n  transform(months=ridageyr*12) |&gt; \n\n  # define height in feet  \n  transform(height_feet=bmxht*0.3937008/12)"
   },
   {
-    "objectID": "session_1/session_1.html#what-if-i-want-to-pipe-to-a-different-argument",
-    "href": "session_1/session_1.html#what-if-i-want-to-pipe-to-a-different-argument",
+    "objectID": "session_1/session_1.html#piping-to-a-different-argument",
+    "href": "session_1/session_1.html#piping-to-a-different-argument",
     "title": "Session 1: Piping",
-    "section": "What if I want to pipe to a different argument?",
-    "text": "What if I want to pipe to a different argument?\n\nuse _:\n\n\nnhanes |&gt;\n  lm(bpxosy1 ~ smoking, data = _)\n#| \n#| Call:\n#| lm(formula = bpxosy1 ~ smoking, data = nhanes)\n#| \n#| Coefficients:\n#| (Intercept)    smokingNo  \n#|     124.751       -3.631\n\n\nwhen you use _, you must include the argument name\nyou can also only use _ once within a single function"
+    "section": "Piping to a different argument",
+    "text": "Piping to a different argument\n\nuse _:\n\n\nnhanes |&gt;\n  lm(bpxosy1 ~ smoking, data = _)\n#| \n#| Call:\n#| lm(formula = bpxosy1 ~ smoking, data = nhanes)\n#| \n#| Coefficients:\n#| (Intercept)    smokingNo  \n#|     124.751       -3.631\n\n\nwhen you use _, you must include the argument name\nyou can also only use _ once within a single function"
   },
   {
     "objectID": "session_1/session_1.html#exercise-1-1",
@@ -301,32 +525,32 @@
     "text": "Exercise 1\n\nUse piping with tail() to view the last 3 rows of the data.\nUse piping with names() to view all the variable names.\nUse piping with names() and head() to view the first few variable names."
   },
   {
-    "objectID": "session_1/session_1.html#setup-for-some-coming-examples-1",
-    "href": "session_1/session_1.html#setup-for-some-coming-examples-1",
+    "objectID": "session_1/session_1.html#setup-for-examples-1",
+    "href": "session_1/session_1.html#setup-for-examples-1",
     "title": "Session 1: Piping",
-    "section": "Setup for some coming examples",
-    "text": "Setup for some coming examples\n\n\n\n\n\n\nTip\n\n\nPlease focus on following along. I’m including the code for the setup in case you want to reproduce any of the examples on your own later.\n\n\n\n\ndefine a mini version of the NHANES data:\n\n\nminidata &lt;- nhanes |&gt;\n  subset(select = c(ridageyr, asthma, smoking, bmxht)) |&gt;\n  head(n = 8)"
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\n\n\n\n\n\nTip\n\n\nPlease focus on observing rather than doing for now.\n\n\n\n\ndefine a mini version of the NHANES data:\n\n\nmini_data &lt;- nhanes |&gt;\n  subset(select = c(ridageyr, asthma, smoking, bmxht)) |&gt;\n  head(n = 8)"
   },
   {
-    "objectID": "session_1/session_1.html#setup-for-some-coming-examples-2",
-    "href": "session_1/session_1.html#setup-for-some-coming-examples-2",
+    "objectID": "session_1/session_1.html#setup-for-examples-2",
+    "href": "session_1/session_1.html#setup-for-examples-2",
     "title": "Session 1: Piping",
-    "section": "Setup for some coming examples",
-    "text": "Setup for some coming examples\n\nthe first few rows of minidata are:\n\n\nminidata |&gt; head()\n#|   ridageyr            asthma            smoking bmxht\n#| 1       43                No History of smoking 179.5\n#| 2       66                No History of smoking 174.2\n#| 3       44                No                 No 152.9\n#| 4       43                No                 No    NA\n#| 5       65 History of asthma                 No    NA\n#| 6       34                No History of smoking 173.3\n\n\n\nFor the exercises, please continue to use the full NHANES data."
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nthe first few rows of mini_data are:\n\n\nmini_data |&gt; head()\n#|   ridageyr            asthma            smoking bmxht\n#| 1       43                No History of smoking 179.5\n#| 2       66                No History of smoking 174.2\n#| 3       44                No                 No 152.9\n#| 4       43                No                 No    NA\n#| 5       65 History of asthma                 No    NA\n#| 6       34                No History of smoking 173.3\n\n\n\nFor the exercises, please continue to use the full NHANES data."
   },
   {
     "objectID": "session_1/session_1.html#subset",
     "href": "session_1/session_1.html#subset",
     "title": "Session 1: Piping",
     "section": "subset()",
-    "text": "subset()\n\nto subset to people with a history of smoking:\n\n\nsubset(minidata, smoking == 'History of smoking')\n#|   ridageyr asthma            smoking bmxht\n#| 1       43     No History of smoking 179.5\n#| 2       66     No History of smoking 174.2\n#| 6       34     No History of smoking 173.3\n#| 8       27     No History of smoking 168.2"
+    "text": "subset()\n\nto subset to people with a history of smoking:\n\n\nsubset(mini_data, smoking == 'History of smoking')\n#|   ridageyr asthma            smoking bmxht\n#| 1       43     No History of smoking 179.5\n#| 2       66     No History of smoking 174.2\n#| 6       34     No History of smoking 173.3\n#| 8       27     No History of smoking 168.2"
   },
   {
     "objectID": "session_1/session_1.html#subset-with-piping",
     "href": "session_1/session_1.html#subset-with-piping",
     "title": "Session 1: Piping",
     "section": "subset() with piping",
-    "text": "subset() with piping\n\nwith piping:\n\n\nminidata |&gt; subset(smoking == 'History of smoking')\n#|   ridageyr asthma            smoking bmxht\n#| 1       43     No History of smoking 179.5\n#| 2       66     No History of smoking 174.2\n#| 6       34     No History of smoking 173.3\n#| 8       27     No History of smoking 168.2"
+    "text": "subset() with piping\n\nwith piping:\n\n\nmini_data |&gt; subset(smoking == 'History of smoking')\n#|   ridageyr asthma            smoking bmxht\n#| 1       43     No History of smoking 179.5\n#| 2       66     No History of smoking 174.2\n#| 6       34     No History of smoking 173.3\n#| 8       27     No History of smoking 168.2"
   },
   {
     "objectID": "session_1/session_1.html#exercise-2-1",
@@ -347,70 +571,70 @@
     "href": "session_1/session_1.html#subsets-select",
     "title": "Session 1: Piping",
     "section": "subset()’s select",
-    "text": "subset()’s select\n\nto select just the asthma variable:\n\n\nsubset(minidata, select = asthma)\n#|              asthma\n#| 1                No\n#| 2                No\n#| 3                No\n#| 4                No\n#| 5 History of asthma\n#| 6                No\n#| 7                No\n#| 8                No"
+    "text": "subset()’s select\n\nto select just the asthma variable:\n\n\nsubset(mini_data, select = asthma)\n#|              asthma\n#| 1                No\n#| 2                No\n#| 3                No\n#| 4                No\n#| 5 History of asthma\n#| 6                No\n#| 7                No\n#| 8                No"
   },
   {
     "objectID": "session_1/session_1.html#subsets-select-with-piping",
     "href": "session_1/session_1.html#subsets-select-with-piping",
     "title": "Session 1: Piping",
     "section": "subset()’s select with piping",
-    "text": "subset()’s select with piping\n\nwith piping:\n\n\nminidata |&gt; subset(select = asthma)\n#|              asthma\n#| 1                No\n#| 2                No\n#| 3                No\n#| 4                No\n#| 5 History of asthma\n#| 6                No\n#| 7                No\n#| 8                No"
+    "text": "subset()’s select with piping\n\nwith piping:\n\n\nmini_data |&gt; subset(select = asthma)\n#|              asthma\n#| 1                No\n#| 2                No\n#| 3                No\n#| 4                No\n#| 5 History of asthma\n#| 6                No\n#| 7                No\n#| 8                No"
   },
   {
     "objectID": "session_1/session_1.html#subsets-select-with-piping-1",
     "href": "session_1/session_1.html#subsets-select-with-piping-1",
     "title": "Session 1: Piping",
     "section": "subset()’s select with piping",
-    "text": "subset()’s select with piping\n\nto select just the asthma and smoking variables:\n\n\nminidata |&gt; subset(select = c(asthma, smoking))\n#|              asthma            smoking\n#| 1                No History of smoking\n#| 2                No History of smoking\n#| 3                No                 No\n#| 4                No                 No\n#| 5 History of asthma                 No\n#| 6                No History of smoking\n#| 7                No                 No\n#| 8                No History of smoking\n\n\nnotice the use of c() to list the variables"
+    "text": "subset()’s select with piping\n\nto select just the asthma and smoking variables:\n\n\nmini_data |&gt; subset(select = c(asthma, smoking))\n#|              asthma            smoking\n#| 1                No History of smoking\n#| 2                No History of smoking\n#| 3                No                 No\n#| 4                No                 No\n#| 5 History of asthma                 No\n#| 6                No History of smoking\n#| 7                No                 No\n#| 8                No History of smoking\n\n\nnotice the use of c() to list the variables"
   },
   {
     "objectID": "session_1/session_1.html#keep",
     "href": "session_1/session_1.html#keep",
     "title": "Session 1: Piping",
     "section": "keep()",
-    "text": "keep()\n\nminidata |&gt; subset(select = c(asthma, smoking))\n#|              asthma            smoking\n#| 1                No History of smoking\n#| 2                No History of smoking\n#| 3                No                 No\n#| 4                No                 No\n#| 5 History of asthma                 No\n#| 6                No History of smoking\n#| 7                No                 No\n#| 8                No History of smoking\n\n\nwhen you use subset() in this way, you must include the select argument name, since select is actually the third argument\nyou can avoid typing the argument name by using keep(), from my baseverse package:\n\n\nminidata |&gt; keep(c(asthma, smoking))\n#|              asthma            smoking\n#| 1                No History of smoking\n#| 2                No History of smoking\n#| 3                No                 No\n#| 4                No                 No\n#| 5 History of asthma                 No\n#| 6                No History of smoking\n#| 7                No                 No\n#| 8                No History of smoking"
+    "text": "keep()\n\nmini_data |&gt; subset(select = c(asthma, smoking))\n#|              asthma            smoking\n#| 1                No History of smoking\n#| 2                No History of smoking\n#| 3                No                 No\n#| 4                No                 No\n#| 5 History of asthma                 No\n#| 6                No History of smoking\n#| 7                No                 No\n#| 8                No History of smoking\n\n\nwhen you use subset() in this way, you must include the select argument name, since select is actually the third argument\nyou can avoid typing the argument name by using keep(), from my baseverse package:\n\n\nmini_data |&gt; keep(c(asthma, smoking))\n#|              asthma            smoking\n#| 1                No History of smoking\n#| 2                No History of smoking\n#| 3                No                 No\n#| 4                No                 No\n#| 5 History of asthma                 No\n#| 6                No History of smoking\n#| 7                No                 No\n#| 8                No History of smoking"
   },
   {
     "objectID": "session_1/session_1.html#subsets-select-1",
     "href": "session_1/session_1.html#subsets-select-1",
     "title": "Session 1: Piping",
     "section": "subset()’s select",
-    "text": "subset()’s select\n\nto drop the asthma variable:\n\n\nsubset(minidata, select = -asthma)\n#|   ridageyr            smoking bmxht\n#| 1       43 History of smoking 179.5\n#| 2       66 History of smoking 174.2\n#| 3       44                 No 152.9\n#| 4       43                 No    NA\n#| 5       65                 No    NA\n#| 6       34 History of smoking 173.3\n#| 7       68                 No 155.9\n#| 8       27 History of smoking 168.2\n\n\nnotice the minus sign"
+    "text": "subset()’s select\n\nto drop the asthma variable:\n\n\nsubset(mini_data, select = -asthma)\n#|   ridageyr            smoking bmxht\n#| 1       43 History of smoking 179.5\n#| 2       66 History of smoking 174.2\n#| 3       44                 No 152.9\n#| 4       43                 No    NA\n#| 5       65                 No    NA\n#| 6       34 History of smoking 173.3\n#| 7       68                 No 155.9\n#| 8       27 History of smoking 168.2\n\n\nnotice the minus sign"
   },
   {
     "objectID": "session_1/session_1.html#subsets-select-2",
     "href": "session_1/session_1.html#subsets-select-2",
     "title": "Session 1: Piping",
     "section": "subset()’s select",
-    "text": "subset()’s select\n\nsubset(minidata, select = -asthma)\n\n\nthis simply returns a version of the data without the asthma variable\nminidata remains untouched\nto truly drop a variable, use object assignment to replace minidata:\n\n\nminidata &lt;- subset(minidata, select = -asthma)"
+    "text": "subset()’s select\n\nsubset(mini_data, select = -asthma)\n\n\nthis simply returns a version of the data without the asthma variable\nmini_data remains untouched\nto truly drop a variable, use object assignment to replace mini_data:\n\n\nmini_data &lt;- subset(mini_data, select = -asthma)"
   },
   {
     "objectID": "session_1/session_1.html#subsets-select-with-piping-2",
     "href": "session_1/session_1.html#subsets-select-with-piping-2",
     "title": "Session 1: Piping",
     "section": "subset()’s select with piping",
-    "text": "subset()’s select with piping\n\nwith piping:\n\n\nminidata &lt;- minidata |&gt; subset(select = -asthma)\n\n\nminidata now looks like this:\n\n\nminidata |&gt; head()\n#|   ridageyr            smoking bmxht\n#| 1       43 History of smoking 179.5\n#| 2       66 History of smoking 174.2\n#| 3       44                 No 152.9\n#| 4       43                 No    NA\n#| 5       65                 No    NA\n#| 6       34 History of smoking 173.3"
+    "text": "subset()’s select with piping\n\nwith piping:\n\n\nmini_data &lt;- mini_data |&gt; subset(select = -asthma)\n\n\nmini_data now looks like this:\n\n\nmini_data |&gt; head()\n#|   ridageyr            smoking bmxht\n#| 1       43 History of smoking 179.5\n#| 2       66 History of smoking 174.2\n#| 3       44                 No 152.9\n#| 4       43                 No    NA\n#| 5       65                 No    NA\n#| 6       34 History of smoking 173.3"
   },
   {
     "objectID": "session_1/session_1.html#subsets-select-with-piping-3",
     "href": "session_1/session_1.html#subsets-select-with-piping-3",
     "title": "Session 1: Piping",
     "section": "subset()’s select with piping",
-    "text": "subset()’s select with piping\n\nto drop the ridageyr and smoking variables with piping:\n\n\nminidata &lt;- minidata |&gt; subset(select = -c(ridageyr, smoking))\n\n\nnotice the minus sign\nnotice the use of c() to list variables"
+    "text": "subset()’s select with piping\n\nto drop the ridageyr and smoking variables with piping:\n\n\nmini_data &lt;- mini_data |&gt; subset(select = -c(ridageyr, smoking))\n\n\nnotice the minus sign\nnotice the use of c() to list variables"
   },
   {
     "objectID": "session_1/session_1.html#subsets-select-with-piping-4",
     "href": "session_1/session_1.html#subsets-select-with-piping-4",
     "title": "Session 1: Piping",
     "section": "subset()’s select with piping",
-    "text": "subset()’s select with piping\n\nminidata now looks like this:\n\n\nminidata |&gt; head()\n#|   bmxht\n#| 1 179.5\n#| 2 174.2\n#| 3 152.9\n#| 4    NA\n#| 5    NA\n#| 6 173.3"
+    "text": "subset()’s select with piping\n\nmini_data now looks like this:\n\n\nmini_data |&gt; head()\n#|   bmxht\n#| 1 179.5\n#| 2 174.2\n#| 3 152.9\n#| 4    NA\n#| 5    NA\n#| 6 173.3"
   },
   {
     "objectID": "session_1/session_1.html#keep-1",
     "href": "session_1/session_1.html#keep-1",
     "title": "Session 1: Piping",
     "section": "keep()",
-    "text": "keep()\n\nminidata &lt;- minidata |&gt; subset(select = -c(ridageyr, smoking))\n\n\nyou can avoid typing the argument name by using keep(), from my baseverse package:\n\n\nminidata &lt;- minidata |&gt; keep(c(ridageyr, smoking))"
+    "text": "keep()\n\nmini_data &lt;- mini_data |&gt; subset(select = -c(ridageyr, smoking))\n\n\nyou can avoid typing the argument name by using keep(), from my baseverse package:\n\n\nmini_data &lt;- mini_data |&gt; keep(c(ridageyr, smoking))"
   },
   {
     "objectID": "session_1/session_1.html#exercise-3-1",
@@ -431,28 +655,28 @@
     "href": "session_1/session_1.html#transform",
     "title": "Session 1: Piping",
     "section": "transform()",
-    "text": "transform()\n\nequivalently, use the transform() function:\n\n\nminidata &lt;- transform(minidata, new_variable = 1)\n\n\nhere, transform() returns a version of minidata with a new variable added called new_variable\n= 1 defines the values of new_variable\nwhat would happen if I didn’t include include minidata &lt;-?"
+    "text": "transform()\n\nequivalently, use the transform() function:\n\n\nmini_data &lt;- transform(mini_data, new_variable = 1)\n\n\nhere, transform() returns a version of mini_data with a new variable added called new_variable\n= 1 defines the values of new_variable\n\n\n\n\n\n\n\nTip\n\n\nDo not forget to include the object assignment."
   },
   {
     "objectID": "session_1/session_1.html#transform-1",
     "href": "session_1/session_1.html#transform-1",
     "title": "Session 1: Piping",
     "section": "transform()",
-    "text": "transform()\n\nminidata &lt;- transform(minidata, new_variable = 1)\n\n\nin general, the second argument is: variable name = definition of new variable"
+    "text": "transform()\n\nmini_data &lt;- transform(mini_data, new_variable = 1)\n\n\nin general, the second argument is: variable name = definition of new variable"
   },
   {
     "objectID": "session_1/session_1.html#transform-with-piping",
     "href": "session_1/session_1.html#transform-with-piping",
     "title": "Session 1: Piping",
     "section": "transform() with piping",
-    "text": "transform() with piping\n\nwith piping:\n\n\nminidata &lt;- minidata |&gt;\n  transform(new_variable = 1)\n\n\nminidata now looks like this:\n\n\nminidata |&gt; head()\n#|   bmxht new_variable\n#| 1 179.5            1\n#| 2 174.2            1\n#| 3 152.9            1\n#| 4    NA            1\n#| 5    NA            1\n#| 6 173.3            1"
+    "text": "transform() with piping\n\nwith piping:\n\n\nmini_data &lt;- mini_data |&gt;\n  transform(new_variable = 1)\n\n\nmini_data now looks like this:\n\n\nmini_data |&gt; head()\n#|   bmxht new_variable\n#| 1 179.5            1\n#| 2 174.2            1\n#| 3 152.9            1\n#| 4    NA            1\n#| 5    NA            1\n#| 6 173.3            1"
   },
   {
     "objectID": "session_1/session_1.html#transform-with-piping-1",
     "href": "session_1/session_1.html#transform-with-piping-1",
     "title": "Session 1: Piping",
     "section": "transform() with piping",
-    "text": "transform() with piping\n\nto convert bmxht to inches:\n\n\nminidata &lt;- minidata |&gt;\n  transform(height = bmxht * 0.3937008)\n\n\nminidata now looks like this:\n\n\nminidata |&gt; head()\n#|   bmxht new_variable   height\n#| 1 179.5            1 70.66929\n#| 2 174.2            1 68.58268\n#| 3 152.9            1 60.19685\n#| 4    NA            1       NA\n#| 5    NA            1       NA\n#| 6 173.3            1 68.22835"
+    "text": "transform() with piping\n\nto convert bmxht to inches:\n\n\nmini_data &lt;- mini_data |&gt;\n  transform(height = bmxht * 0.3937008)\n\n\nmini_data now looks like this:\n\n\nmini_data |&gt; head()\n#|   bmxht new_variable   height\n#| 1 179.5            1 70.66929\n#| 2 174.2            1 68.58268\n#| 3 152.9            1 60.19685\n#| 4    NA            1       NA\n#| 5    NA            1       NA\n#| 6 173.3            1 68.22835"
   },
   {
     "objectID": "session_1/session_1.html#defining-missing-values",
@@ -525,11 +749,11 @@
     "text": "Exercise 4\n\nUse piping and transform() to define a new variable for weight (bmxwt) in pounds. Hint: bmxwt is in kilograms and there are 2.204623 pounds in 1 kilgoram.\nUse piping, transform(), and factor() to define a new variable called sex. This should be a labelled version of the original gender variable (riagendr). Values of 1 are used for males and values of 0 are used for females. Not:, this should end up matching the existing gender variable."
   },
   {
-    "objectID": "session_1/session_1.html#should-i-always-use-piping-1",
-    "href": "session_1/session_1.html#should-i-always-use-piping-1",
+    "objectID": "session_1/session_1.html#should-i-always-use-piping",
+    "href": "session_1/session_1.html#should-i-always-use-piping",
     "title": "Session 1: Piping",
-    "section": "Should I always use piping?",
-    "text": "Should I always use piping?\n\nit’s up to you!\npiping can be fun and satisfying\nas we’ll discuss next week, tidyverse purists tend to try to pipe everything\nI am, in general, supportive of having options…"
+    "section": "🙋 Should I always use piping?",
+    "text": "🙋 Should I always use piping?\n\nit’s up to you!\npiping can be fun and satisfying\nas we’ll discuss next week, tidyverse purists tend to try to pipe everything\nI am, in general, supportive of having options…"
   },
   {
     "objectID": "index.html",
@@ -560,18 +784,32 @@
     "text": "Session 2: dplyr\n\nslides (opens in a new tab)"
   },
   {
-    "objectID": "index.html#session-3-merging-data",
-    "href": "index.html#session-3-merging-data",
+    "objectID": "index.html#session-3-replacing-values",
+    "href": "index.html#session-3-replacing-values",
     "title": "Data Wrangling in R",
-    "section": "Session 3: Merging data",
-    "text": "Session 3: Merging data\ncoming"
+    "section": "Session 3: Replacing values",
+    "text": "Session 3: Replacing values\ncoming"
   },
   {
-    "objectID": "index.html#session-4-reshaping-data",
-    "href": "index.html#session-4-reshaping-data",
+    "objectID": "index.html#session-4-merging-data",
+    "href": "index.html#session-4-merging-data",
     "title": "Data Wrangling in R",
-    "section": "Session 4: Reshaping data",
-    "text": "Session 4: Reshaping data\ncoming"
+    "section": "Session 4: Merging data",
+    "text": "Session 4: Merging data\n\nslides (opens in a new tab)\nNHANES demographics data (right-click to save)\nNHANES measurement data (right-click to save)"
+  },
+  {
+    "objectID": "index.html#session-5-reshaping-data",
+    "href": "index.html#session-5-reshaping-data",
+    "title": "Data Wrangling in R",
+    "section": "Session 5: Reshaping data",
+    "text": "Session 5: Reshaping data\n\nslides (opens in a new tab)\nvaccination data (right-click to save)"
+  },
+  {
+    "objectID": "index.html#session-6-ai-and-data-wrangling",
+    "href": "index.html#session-6-ai-and-data-wrangling",
+    "title": "Data Wrangling in R",
+    "section": "Session 6: AI and data wrangling",
+    "text": "Session 6: AI and data wrangling\ncoming"
   },
   {
     "objectID": "session_2/session_2.html#what-is-dplyr",
@@ -581,53 +819,53 @@
     "text": "What is dplyr\n\ndplyr is a core package of the tidyverse\nit supports data wrangling"
   },
   {
-    "objectID": "session_2/session_2.html#what-is-the-tidyverse",
-    "href": "session_2/session_2.html#what-is-the-tidyverse",
+    "objectID": "session_2/session_2.html#the-tidyverse",
+    "href": "session_2/session_2.html#the-tidyverse",
     "title": "Session 2: dplyr",
-    "section": "What is the tidyverse?",
-    "text": "What is the tidyverse?\n\nthe tidyverse is a collection of packages supporting a shared way of doing things, which I’ll call the tidyverse approach\nthere are 9 core tidyverse packages\nthere are also numerous other packages that share the tidyverse approach"
+    "section": "The tidyverse",
+    "text": "The tidyverse\n\nthe tidyverse is a collection of packages supporting a shared way of doing things, which I’ll call the tidyverse approach\nthere are 9 core tidyverse packages\nthere are also numerous other packages that share the tidyverse approach"
   },
   {
-    "objectID": "session_2/session_2.html#so-what-is-the-tidyverse-approach",
-    "href": "session_2/session_2.html#so-what-is-the-tidyverse-approach",
+    "objectID": "session_2/session_2.html#the-tidyverse-approach",
+    "href": "session_2/session_2.html#the-tidyverse-approach",
     "title": "Session 2: dplyr",
-    "section": "So what is the tidyverse approach?",
-    "text": "So what is the tidyverse approach?\n\nthe tidyverse approach typically involves:\n\npiping everything\npreferring tidyverse functions\npreferring two-dimensional output\n\n\n\n\nThis is not an “official” tidyverse approach or rule book; it is simply what many tidyverse users do."
+    "section": "The tidyverse approach",
+    "text": "The tidyverse approach\n\nthe tidyverse approach typically involves:\n\npiping everything\npreferring tidyverse functions\npreferring two-dimensional output\n\n\n\n\nThis is not an “official” tidyverse approach or rule book; it is simply what many tidyverse users do."
   },
   {
-    "objectID": "session_2/session_2.html#setup-for-some-coming-examples",
-    "href": "session_2/session_2.html#setup-for-some-coming-examples",
+    "objectID": "session_2/session_2.html#setup-for-examples",
+    "href": "session_2/session_2.html#setup-for-examples",
     "title": "Session 2: dplyr",
-    "section": "Setup for some coming examples",
-    "text": "Setup for some coming examples\n\nload dplyr:\n\n\nlibrary(dplyr)\n\n\nimport the NHANES data:\n\n\nnhanes &lt;- read.csv('nhanes_l.csv')"
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nload dplyr:\n\n\nlibrary(dplyr)\n\n\nimport the NHANES data:\n\n\nnhanes &lt;- read.csv('nhanes_l.csv')"
   },
   {
-    "objectID": "session_2/session_2.html#setup-for-some-coming-examples-1",
-    "href": "session_2/session_2.html#setup-for-some-coming-examples-1",
+    "objectID": "session_2/session_2.html#setup-for-examples-1",
+    "href": "session_2/session_2.html#setup-for-examples-1",
     "title": "Session 2: dplyr",
-    "section": "Setup for some coming examples",
-    "text": "Setup for some coming examples\n\ndefine a mini version of the NHANES data:\n\n\nminidata &lt;- nhanes |&gt;\n  select(seqn, ridageyr, bpxosy1, bpxodi1) |&gt;\n  slice(1:7)"
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\ndefine a mini version of the NHANES data:\n\n\nmini_data &lt;- nhanes |&gt;\n  select(seqn, ridageyr, bpxosy1, bpxodi1) |&gt;\n  slice(1:7)"
   },
   {
     "objectID": "session_2/session_2.html#piping-everything",
     "href": "session_2/session_2.html#piping-everything",
     "title": "Session 2: dplyr",
     "section": "Piping everything",
-    "text": "Piping everything\n\nusing base R, we could view the first few rows of minidata like this:\n\n\nhead(minidata)\n#|     seqn ridageyr bpxosy1 bpxodi1\n#| 1 130378       43     135      98\n#| 2 130379       66     121      84\n#| 3 130380       44     111      79\n#| 4 130384       43      NA      NA\n#| 5 130385       65      NA      NA\n#| 6 130386       34     110      72"
+    "text": "Piping everything\n\nusing base R, we could view the first few rows of mini_data like this:\n\n\nhead(mini_data)\n#|     seqn ridageyr bpxosy1 bpxodi1\n#| 1 130378       43     135      98\n#| 2 130379       66     121      84\n#| 3 130380       44     111      79\n#| 4 130384       43      NA      NA\n#| 5 130385       65      NA      NA\n#| 6 130386       34     110      72"
   },
   {
     "objectID": "session_2/session_2.html#piping-everything-1",
     "href": "session_2/session_2.html#piping-everything-1",
     "title": "Session 2: dplyr",
     "section": "Piping everything",
-    "text": "Piping everything\n\ntidyverse purists would tend to always use piping:\n\n\nminidata |&gt; head()\n#|     seqn ridageyr bpxosy1 bpxodi1\n#| 1 130378       43     135      98\n#| 2 130379       66     121      84\n#| 3 130380       44     111      79\n#| 4 130384       43      NA      NA\n#| 5 130385       65      NA      NA\n#| 6 130386       34     110      72"
+    "text": "Piping everything\n\ntidyverse purists would tend to always use piping:\n\n\nmini_data |&gt; head()\n#|     seqn ridageyr bpxosy1 bpxodi1\n#| 1 130378       43     135      98\n#| 2 130379       66     121      84\n#| 3 130380       44     111      79\n#| 4 130384       43      NA      NA\n#| 5 130385       65      NA      NA\n#| 6 130386       34     110      72"
   },
   {
     "objectID": "session_2/session_2.html#preferring-tidyverse-functions",
     "href": "session_2/session_2.html#preferring-tidyverse-functions",
     "title": "Session 2: dplyr",
     "section": "Preferring tidyverse functions",
-    "text": "Preferring tidyverse functions\n\ntidyverse purists would probably use slice_head() from dplyr:\n\n\nminidata |&gt; slice_head(n = 6)\n#|     seqn ridageyr bpxosy1 bpxodi1\n#| 1 130378       43     135      98\n#| 2 130379       66     121      84\n#| 3 130380       44     111      79\n#| 4 130384       43      NA      NA\n#| 5 130385       65      NA      NA\n#| 6 130386       34     110      72"
+    "text": "Preferring tidyverse functions\n\ntidyverse purists would probably use slice_head() from dplyr:\n\n\nmini_data |&gt; slice_head(n = 6)\n#|     seqn ridageyr bpxosy1 bpxodi1\n#| 1 130378       43     135      98\n#| 2 130379       66     121      84\n#| 3 130380       44     111      79\n#| 4 130384       43      NA      NA\n#| 5 130385       65      NA      NA\n#| 6 130386       34     110      72"
   },
   {
     "objectID": "session_2/session_2.html#preferring-two-dimensional-output",
@@ -648,49 +886,49 @@
     "href": "session_2/session_2.html#preferring-two-dimensional-output-2",
     "title": "Session 2: dplyr",
     "section": "Preferring two-dimensional output",
-    "text": "Preferring two-dimensional output\n\ntidyverse purists might do this instead:\n\n\nminidata |&gt; summarize(mean = mean(bpxosy1, na.rm = TRUE))\n#|   mean\n#| 1  124\n\n\nthe result is a data frame, not a single number:\n\n\nminidata |&gt; \n  summarize(mean(bpxosy1, na.rm = TRUE)) |&gt;\n  class()\n#| [1] \"data.frame\""
+    "text": "Preferring two-dimensional output\n\ntidyverse purists might do this instead:\n\n\nmini_data |&gt; summarize(mean = mean(bpxosy1, na.rm = TRUE))\n#|   mean\n#| 1  124\n\n\nthe result is a data frame, not a single number:\n\n\nmini_data |&gt; \n  summarize(mean(bpxosy1, na.rm = TRUE)) |&gt;\n  class()\n#| [1] \"data.frame\""
   },
   {
-    "objectID": "session_2/session_2.html#why-should-i-use-the-tidyverse",
-    "href": "session_2/session_2.html#why-should-i-use-the-tidyverse",
+    "objectID": "session_2/session_2.html#why-might-i-use-dplyr",
+    "href": "session_2/session_2.html#why-might-i-use-dplyr",
     "title": "Session 2: dplyr",
-    "section": "Why should I use the tidyverse?",
-    "text": "Why should I use the tidyverse?\n\nthe tidyverse is enormously popular\nthe tidyverse include functions and approaches that people argue are easier to understand or easier to read than base-R equivalents\nthe tidyverse leads to more predictable output\nin some cases, tidyverse functions can be faster than base-R equivalents"
+    "section": "🙋 Why might I use dplyr?",
+    "text": "🙋 Why might I use dplyr?\n\nthe tidyverse is enormously popular\nthe tidyverse include functions and approaches that people argue are easier to understand or easier to read than base-R equivalents\nthe tidyverse leads to more predictable output\nin some cases, tidyverse functions can be faster than base-R equivalents"
   },
   {
     "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse",
     "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse",
     "title": "Session 2: dplyr",
-    "section": "Should I fully switch to the tidyverse?",
-    "text": "Should I fully switch to the tidyverse?\n\nmany tidyverse purists avoid base-R features\nI think it’s OK to mix base R with tidyverse within a single project\nI suggest that you do what makes sense to you for the task at hand, and let your approach evolve over time\n\n\n\nI am in a small minority of R users that avoids the tidyverse. 🤫"
+    "section": "🙋 Should I fully switch to the tidyverse?",
+    "text": "🙋 Should I fully switch to the tidyverse?\n\nmany tidyverse purists avoid base-R features\nI think it’s OK to mix base R with tidyverse within a single project\nI suggest that you do what makes sense to you for the task at hand, and let your approach evolve over time\n\n\n\nI am in a small minority of R users that avoids the tidyverse. 🤫"
   },
   {
     "objectID": "session_2/session_2.html#why-should-i-learn-dplyr",
     "href": "session_2/session_2.html#why-should-i-learn-dplyr",
     "title": "Session 2: dplyr",
-    "section": "Why should I learn dplyr?",
-    "text": "Why should I learn dplyr?\n\nputting aside the should-I-switch question for now…\nit’s helpful to understand at least a little bit of dplyr—even if you don’t plan on fully committing to it—because it’s so popular"
+    "section": "🙋 Why should I learn dplyr?",
+    "text": "🙋 Why should I learn dplyr?\n\nputting aside the should-I-switch question for now…\nit’s helpful to understand at least a little bit of dplyr—even if you don’t plan on fully committing to it—because it’s so popular"
   },
   {
-    "objectID": "session_2/session_2.html#setup-for-some-coming-examples-2",
-    "href": "session_2/session_2.html#setup-for-some-coming-examples-2",
+    "objectID": "session_2/session_2.html#setup-for-examples-2",
+    "href": "session_2/session_2.html#setup-for-examples-2",
     "title": "Session 2: dplyr",
-    "section": "Setup for some coming examples",
-    "text": "Setup for some coming examples\n\n\n\n\n\n\nTip\n\n\nPlease focus on following along. I’m including the code for the setup in case you want to reproduce any of the examples on your own later.\n\n\n\n\ndefine a mini version of the NHANES data:\n\n\nminidata &lt;- nhanes |&gt;\n  select(ridageyr, asthma, smoking, bmxht) |&gt;\n  slice(1:8)"
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\n\n\n\n\n\nTip\n\n\nPlease focus on observing rather than doing for now.\n\n\n\n\ndefine a mini version of the NHANES data:\n\n\nmini_data &lt;- nhanes |&gt;\n  select(ridageyr, asthma, smoking, bmxht) |&gt;\n  slice(1:8)"
   },
   {
-    "objectID": "session_2/session_2.html#setup-for-some-coming-examples-3",
-    "href": "session_2/session_2.html#setup-for-some-coming-examples-3",
+    "objectID": "session_2/session_2.html#setup-for-examples-3",
+    "href": "session_2/session_2.html#setup-for-examples-3",
     "title": "Session 2: dplyr",
-    "section": "Setup for some coming examples",
-    "text": "Setup for some coming examples\n\nthe first few rows of minidata are:\n\n\nminidata |&gt; slice_head(n = 6)\n#|   ridageyr            asthma            smoking bmxht\n#| 1       43                No History of smoking 179.5\n#| 2       66                No History of smoking 174.2\n#| 3       44                No                 No 152.9\n#| 4       43                No                 No    NA\n#| 5       65 History of asthma                 No    NA\n#| 6       34                No History of smoking 173.3\n\n\n\nFor the exercises, please continue to use the full NHANES data."
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nthe first few rows of mini_data are:\n\n\nmini_data |&gt; slice_head(n = 6)\n#|   ridageyr            asthma            smoking bmxht\n#| 1       43                No History of smoking 179.5\n#| 2       66                No History of smoking 174.2\n#| 3       44                No                 No 152.9\n#| 4       43                No                 No    NA\n#| 5       65 History of asthma                 No    NA\n#| 6       34                No History of smoking 173.3\n\n\n\nFor the exercises, please continue to use the full NHANES data."
   },
   {
     "objectID": "session_2/session_2.html#filter",
     "href": "session_2/session_2.html#filter",
     "title": "Session 2: dplyr",
     "section": "filter()",
-    "text": "filter()\n\nto subset to people with a history of smoking:\n\n\nminidata |&gt; filter(smoking == 'History of smoking')\n#|   ridageyr asthma            smoking bmxht\n#| 1       43     No History of smoking 179.5\n#| 2       66     No History of smoking 174.2\n#| 3       34     No History of smoking 173.3\n#| 4       27     No History of smoking 168.2"
+    "text": "filter()\n\nto subset to people with a history of smoking:\n\n\nmini_data |&gt; filter(smoking == 'History of smoking')\n#|   ridageyr asthma            smoking bmxht\n#| 1       43     No History of smoking 179.5\n#| 2       66     No History of smoking 174.2\n#| 3       34     No History of smoking 173.3\n#| 4       27     No History of smoking 168.2"
   },
   {
     "objectID": "session_2/session_2.html#exercise-1-1",
@@ -711,42 +949,42 @@
     "href": "session_2/session_2.html#select",
     "title": "Session 2: dplyr",
     "section": "select()",
-    "text": "select()\n\nto select just the asthma variable:\n\n\nminidata |&gt; select(asthma)\n#|              asthma\n#| 1                No\n#| 2                No\n#| 3                No\n#| 4                No\n#| 5 History of asthma\n#| 6                No\n#| 7                No\n#| 8                No"
+    "text": "select()\n\nto select just the asthma variable:\n\n\nmini_data |&gt; select(asthma)\n#|              asthma\n#| 1                No\n#| 2                No\n#| 3                No\n#| 4                No\n#| 5 History of asthma\n#| 6                No\n#| 7                No\n#| 8                No"
   },
   {
     "objectID": "session_2/session_2.html#select-1",
     "href": "session_2/session_2.html#select-1",
     "title": "Session 2: dplyr",
     "section": "select()",
-    "text": "select()\n\nto select just the asthma and smoking variables:\n\n\nminidata |&gt; select(c(asthma, smoking))\n#|              asthma            smoking\n#| 1                No History of smoking\n#| 2                No History of smoking\n#| 3                No                 No\n#| 4                No                 No\n#| 5 History of asthma                 No\n#| 6                No History of smoking\n#| 7                No                 No\n#| 8                No History of smoking\n\n\nnotice the use of c() to list the variables"
+    "text": "select()\n\nto select just the asthma and smoking variables:\n\n\nmini_data |&gt; select(c(asthma, smoking))\n#|              asthma            smoking\n#| 1                No History of smoking\n#| 2                No History of smoking\n#| 3                No                 No\n#| 4                No                 No\n#| 5 History of asthma                 No\n#| 6                No History of smoking\n#| 7                No                 No\n#| 8                No History of smoking\n\n\nnotice the use of c() to list the variables"
   },
   {
     "objectID": "session_2/session_2.html#select-2",
     "href": "session_2/session_2.html#select-2",
     "title": "Session 2: dplyr",
     "section": "select()",
-    "text": "select()\n\nto drop the asthma variable:\n\n\nminidata &lt;- minidata |&gt; select(!asthma)\n\n\nnotice the exclamation point"
+    "text": "select()\n\nto drop the asthma variable:\n\n\nmini_data &lt;- mini_data |&gt; select(!asthma)\n\n\nnotice the exclamation point"
   },
   {
     "objectID": "session_2/session_2.html#select-3",
     "href": "session_2/session_2.html#select-3",
     "title": "Session 2: dplyr",
     "section": "select()",
-    "text": "select()\n\nminidata now looks like this:\n\n\nminidata |&gt; head()\n#|   ridageyr            smoking bmxht\n#| 1       43 History of smoking 179.5\n#| 2       66 History of smoking 174.2\n#| 3       44                 No 152.9\n#| 4       43                 No    NA\n#| 5       65                 No    NA\n#| 6       34 History of smoking 173.3"
+    "text": "select()\n\nmini_data now looks like this:\n\n\nmini_data |&gt; head()\n#|   ridageyr            smoking bmxht\n#| 1       43 History of smoking 179.5\n#| 2       66 History of smoking 174.2\n#| 3       44                 No 152.9\n#| 4       43                 No    NA\n#| 5       65                 No    NA\n#| 6       34 History of smoking 173.3"
   },
   {
     "objectID": "session_2/session_2.html#select-4",
     "href": "session_2/session_2.html#select-4",
     "title": "Session 2: dplyr",
     "section": "select()",
-    "text": "select()\n\nto drop the ridageyr and smoking variables:\n\n\nminidata &lt;- minidata |&gt; select(!c(ridageyr, smoking))\n\n\nnotice the exclamation point\nnotice the use of c() to list variables"
+    "text": "select()\n\nto drop the ridageyr and smoking variables:\n\n\nmini_data &lt;- mini_data |&gt; select(!c(ridageyr, smoking))\n\n\nnotice the exclamation point\nnotice the use of c() to list variables"
   },
   {
     "objectID": "session_2/session_2.html#select-5",
     "href": "session_2/session_2.html#select-5",
     "title": "Session 2: dplyr",
     "section": "select()",
-    "text": "select()\n\nminidata now looks like this:\n\n\nminidata |&gt; head()\n#|   bmxht\n#| 1 179.5\n#| 2 174.2\n#| 3 152.9\n#| 4    NA\n#| 5    NA\n#| 6 173.3"
+    "text": "select()\n\nmini_data now looks like this:\n\n\nmini_data |&gt; head()\n#|   bmxht\n#| 1 179.5\n#| 2 174.2\n#| 3 152.9\n#| 4    NA\n#| 5    NA\n#| 6 173.3"
   },
   {
     "objectID": "session_2/session_2.html#exercise-2-1",
@@ -760,7 +998,7 @@
     "href": "session_2/session_2.html#mutate",
     "title": "Session 2: dplyr",
     "section": "mutate()",
-    "text": "mutate()\n\nto convert bmxht to inches:\n\n\nminidata &lt;- minidata |&gt;\n  mutate(height = bmxht * 0.3937008)\n\n\nminidata now looks like this:\n\n\nminidata |&gt; slice_head(n = 5)\n#|   bmxht   height\n#| 1 179.5 70.66929\n#| 2 174.2 68.58268\n#| 3 152.9 60.19685\n#| 4    NA       NA\n#| 5    NA       NA"
+    "text": "mutate()\n\nto convert bmxht to inches:\n\n\nmini_data &lt;- mini_data |&gt;\n  mutate(height = bmxht * 0.3937008)\n\n\nmini_data now looks like this:\n\n\nmini_data |&gt; slice_head(n = 5)\n#|   bmxht   height\n#| 1 179.5 70.66929\n#| 2 174.2 68.58268\n#| 3 152.9 60.19685\n#| 4    NA       NA\n#| 5    NA       NA"
   },
   {
     "objectID": "session_2/session_2.html#defining-missing-values",
@@ -854,18 +1092,18 @@
     "text": "rename() equivalents in base R\n\nto rename a variable in base R:\n\n\nnames(nhanes) &lt;- replace(names(nhanes), names(nhanes) == 'bpxosy1', 'systolic')\n\n\nor, using baseverse:\n\n\nnhanes &lt;- nhanes |&gt; set_names(systolic = bpxosy1)\n\n\nverifying that the variable exists:\n\n\nnhanes |&gt; dollar(systolic) |&gt; mean(na.rm=TRUE)\n#| [1] 122.5617"
   },
   {
-    "objectID": "session_2/session_2.html#setup-for-some-coming-examples-4",
-    "href": "session_2/session_2.html#setup-for-some-coming-examples-4",
+    "objectID": "session_2/session_2.html#setup-for-examples-4",
+    "href": "session_2/session_2.html#setup-for-examples-4",
     "title": "Session 2: dplyr",
-    "section": "Setup for some coming examples",
-    "text": "Setup for some coming examples\n\n\n\n\n\n\nTip\n\n\nPlease focus on following along. I’m including the code for the setup in case you want to reproduce any of the examples on your own later.\n\n\n\n\nfakedata &lt;- data.frame(\n  ID = 951:960,\n  Age = c(50, 55, 35, 42, 47, 28, 38, 42, 29, 31)\n)"
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\n\n\n\n\n\nTip\n\n\nPlease focus on observing rather than doing for now.\n\n\n\n\nfakedata &lt;- data.frame(\n  ID = 951:960,\n  Age = c(50, 55, 35, 42, 47, 28, 38, 42, 29, 31)\n)"
   },
   {
-    "objectID": "session_2/session_2.html#setup-for-some-coming-examples-5",
-    "href": "session_2/session_2.html#setup-for-some-coming-examples-5",
+    "objectID": "session_2/session_2.html#setup-for-examples-5",
+    "href": "session_2/session_2.html#setup-for-examples-5",
     "title": "Session 2: dplyr",
-    "section": "Setup for some coming examples",
-    "text": "Setup for some coming examples\n\nfakedata looks like this:\n\n\nfakedata\n#|     ID Age\n#| 1  951  50\n#| 2  952  55\n#| 3  953  35\n#| 4  954  42\n#| 5  955  47\n#| 6  956  28\n#| 7  957  38\n#| 8  958  42\n#| 9  959  29\n#| 10 960  31"
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nfakedata looks like this:\n\n\nfakedata\n#|     ID Age\n#| 1  951  50\n#| 2  952  55\n#| 3  953  35\n#| 4  954  42\n#| 5  955  47\n#| 6  956  28\n#| 7  957  38\n#| 8  958  42\n#| 9  959  29\n#| 10 960  31"
   },
   {
     "objectID": "session_2/session_2.html#rename_with",
@@ -899,43 +1137,43 @@
     "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-1",
     "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-1",
     "title": "Session 2: dplyr",
-    "section": "Should I fully switch to the tidyverse?",
-    "text": "Should I fully switch to the tidyverse?\n\nan overall difference between base R and the tidyverse is:\n\nbase R: a smaller number of core features or functions, which can be combined to do specific things\nthe tidyverse: many, many, many functions, each with a very specific purpose"
+    "section": "🙋 Should I fully switch to the tidyverse?",
+    "text": "🙋 Should I fully switch to the tidyverse?\n\nan overall difference between base R and the tidyverse is:\n\nbase R: a smaller number of core features or functions, which can be combined to do specific things\nthe tidyverse: many, many, many functions, each with a very specific purpose"
   },
   {
     "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-2",
     "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-2",
     "title": "Session 2: dplyr",
-    "section": "Should I fully switch to the tidyverse?",
-    "text": "Should I fully switch to the tidyverse?\n\nfor example, to merge data:\n\nbase R: merge() with the by.x and by.y arguments\nthe tidyverse: left_join(), right_join(), inner_join(), and full_join()"
+    "section": "🙋 Should I fully switch to the tidyverse?",
+    "text": "🙋 Should I fully switch to the tidyverse?\n\nfor example, to merge data:\n\nbase R: merge() with the by.x and by.y arguments\nthe tidyverse: left_join(), right_join(), inner_join(), and full_join()"
   },
   {
     "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-3",
     "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-3",
     "title": "Session 2: dplyr",
-    "section": "Should I fully switch to the tidyverse?",
-    "text": "Should I fully switch to the tidyverse?\n\na common critique of the tidyverse is that it has too many functions\nthe tidyverse is vast\na counterargument claim is that tidyverse functions are relatively easy to learn"
+    "section": "🙋 Should I fully switch to the tidyverse?",
+    "text": "🙋 Should I fully switch to the tidyverse?\n\na common critique of the tidyverse is that it has too many functions\nthe tidyverse is vast\na counterargument claim is that tidyverse functions are relatively easy to learn"
   },
   {
     "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-4",
     "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-4",
     "title": "Session 2: dplyr",
-    "section": "Should I fully switch to the tidyverse?",
-    "text": "Should I fully switch to the tidyverse?\n\npersonally, I think both base R and tidyverse can be confusing\neach has its share of strange design decisions 😆"
+    "section": "🙋 Should I fully switch to the tidyverse?",
+    "text": "🙋 Should I fully switch to the tidyverse?\n\npersonally, I think both base R and tidyverse can be confusing\neach has its share of strange design decisions 😆"
   },
   {
     "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-5",
     "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-5",
     "title": "Session 2: dplyr",
-    "section": "Should I fully switch to the tidyverse?",
-    "text": "Should I fully switch to the tidyverse?\n\noverall, I want to show you options\nI hope that those options don’t overwhelm you\nI hope that, especially with time, you assess the options and develop your own strategies"
+    "section": "🙋 Should I fully switch to the tidyverse?",
+    "text": "🙋 Should I fully switch to the tidyverse?\n\noverall, I want to show you options\nI hope that those options don’t overwhelm you\nI hope that, especially with time, you assess the options and develop your own strategies"
   },
   {
     "objectID": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-6",
     "href": "session_2/session_2.html#should-i-fully-switch-to-the-tidyverse-6",
     "title": "Session 2: dplyr",
-    "section": "Should I fully switch to the tidyverse?",
-    "text": "Should I fully switch to the tidyverse?\n\nand, as I said earlier:\n\n\nit’s OK to mix base R with tidyverse within a single project\n\n\nI do not, however, suggest using both baseverse and tidyverse for the same project, since I intend baseverse to be a lightweight tidyverse substitute"
+    "section": "🙋 Should I fully switch to the tidyverse?",
+    "text": "🙋 Should I fully switch to the tidyverse?\n\nand, as I said earlier:\n\n\nit’s OK to mix base R with tidyverse within a single project\n\n\nI do not, however, suggest using both baseverse and tidyverse for the same project, since I intend baseverse to be a lightweight tidyverse substitute"
   },
   {
     "objectID": "session_2/session_2.html#package-minimalism",
@@ -943,5 +1181,327 @@
     "title": "Session 2: dplyr",
     "section": "Package minimalism",
     "text": "Package minimalism\n\n\n\n\n\n\nTip\n\n\nOnly load the packages you need.\n\n\n\n\nI suggest including comments that explain why each package is loaded\nI am a big proponent of package minimalism:\n\nsome packages frequently change\non secure servers, you might not be able to install packages without administrator approval"
+  },
+  {
+    "objectID": "session_4/session_4.html#setup-for-examples-1",
+    "href": "session_4/session_4.html#setup-for-examples-1",
+    "title": "Session 4: Merging data",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\n\n\n\n\n\nTip\n\n\nPlease focus on observing rather than doing for now.\n\n\n\n\nleft &lt;- data.frame(id=1:6, smoking = c(1, 0), in_left = TRUE)\nright &lt;- data.frame(id=3:8, cancer = c(1, 0), in_right = TRUE)"
+  },
+  {
+    "objectID": "session_4/session_4.html#setup-for-examples-2",
+    "href": "session_4/session_4.html#setup-for-examples-2",
+    "title": "Session 4: Merging data",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nleft looks like this:\n\n\nleft\n#|   id smoking in_left\n#| 1  1       1    TRUE\n#| 2  2       0    TRUE\n#| 3  3       1    TRUE\n#| 4  4       0    TRUE\n#| 5  5       1    TRUE\n#| 6  6       0    TRUE"
+  },
+  {
+    "objectID": "session_4/session_4.html#setup-for-examples-3",
+    "href": "session_4/session_4.html#setup-for-examples-3",
+    "title": "Session 4: Merging data",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nright looks like this:\n\n\nright\n#|   id cancer in_right\n#| 1  3      1     TRUE\n#| 2  4      0     TRUE\n#| 3  5      1     TRUE\n#| 4  6      0     TRUE\n#| 5  7      1     TRUE\n#| 6  8      0     TRUE"
+  },
+  {
+    "objectID": "session_4/session_4.html#setup-for-examples-4",
+    "href": "session_4/session_4.html#setup-for-examples-4",
+    "title": "Session 4: Merging data",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nnote that the data do not perfect overlap:\n\n\nleft$id\n#| [1] 1 2 3 4 5 6\nright$id\n#| [1] 3 4 5 6 7 8"
+  },
+  {
+    "objectID": "session_4/session_4.html#setup-for-examples-5",
+    "href": "session_4/session_4.html#setup-for-examples-5",
+    "title": "Session 4: Merging data",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nthird &lt;- data.frame(id = 1:8, drinking = c(1, 0), in_third = TRUE)"
+  },
+  {
+    "objectID": "session_4/session_4.html#setup-for-examples-6",
+    "href": "session_4/session_4.html#setup-for-examples-6",
+    "title": "Session 4: Merging data",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nthird looks like this:\n\n\nthird\n#|   id drinking in_third\n#| 1  1        1     TRUE\n#| 2  2        0     TRUE\n#| 3  3        1     TRUE\n#| 4  4        0     TRUE\n#| 5  5        1     TRUE\n#| 6  6        0     TRUE\n#| 7  7        1     TRUE\n#| 8  8        0     TRUE"
+  },
+  {
+    "objectID": "session_4/session_4.html#merge",
+    "href": "session_4/session_4.html#merge",
+    "title": "Session 4: Merging data",
+    "section": "merge()",
+    "text": "merge()\n\nthe merge function in base R, merge(), has three arguments that control which rows should be included in the merge:\n\nall\nall.x\nall.y\n\nthe default value for each of these is FALSE"
+  },
+  {
+    "objectID": "session_4/session_4.html#merge-with-all-false",
+    "href": "session_4/session_4.html#merge-with-all-false",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all = FALSE",
+    "text": "merge() with all = FALSE\n\nmerged_data &lt;- merge(left, right, by = 'id', all = FALSE)\n\n\nfirst argument: the left data\nsecond argument: the right data\nby: the linking variable or variables\nall = FALSE: keeps people who are in both data sets"
+  },
+  {
+    "objectID": "session_4/session_4.html#merge-with-all-false-1",
+    "href": "session_4/session_4.html#merge-with-all-false-1",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all = FALSE",
+    "text": "merge() with all = FALSE\n\nmerged_data &lt;- merge(left, right, by = 'id', all = FALSE)\n\n\nall = FALSE is the default, so the following is equivalent:\n\n\nmerged_data &lt;- merge(left, right, by = 'id')"
+  },
+  {
+    "objectID": "session_4/session_4.html#merge-with-all-false-2",
+    "href": "session_4/session_4.html#merge-with-all-false-2",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all = FALSE",
+    "text": "merge() with all = FALSE\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  3       1    TRUE      1     TRUE\n#| 2  4       0    TRUE      0     TRUE\n#| 3  5       1    TRUE      1     TRUE\n#| 4  6       0    TRUE      0     TRUE"
+  },
+  {
+    "objectID": "session_4/session_4.html#merge-with-all-false-3",
+    "href": "session_4/session_4.html#merge-with-all-false-3",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all = FALSE",
+    "text": "merge() with all = FALSE\n\nVenn diagram:"
+  },
+  {
+    "objectID": "session_4/session_4.html#merge-with-all-true",
+    "href": "session_4/session_4.html#merge-with-all-true",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all = TRUE",
+    "text": "merge() with all = TRUE\n\nmerged_data &lt;- merge(left, right, by = 'id', all = TRUE)\n\n\nall = TRUE: keeps all people regardless of intersect"
+  },
+  {
+    "objectID": "session_4/session_4.html#merge-with-all-true-1",
+    "href": "session_4/session_4.html#merge-with-all-true-1",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all = TRUE",
+    "text": "merge() with all = TRUE\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  1       1    TRUE     NA       NA\n#| 2  2       0    TRUE     NA       NA\n#| 3  3       1    TRUE      1     TRUE\n#| 4  4       0    TRUE      0     TRUE\n#| 5  5       1    TRUE      1     TRUE\n#| 6  6       0    TRUE      0     TRUE\n#| 7  7      NA      NA      1     TRUE\n#| 8  8      NA      NA      0     TRUE"
+  },
+  {
+    "objectID": "session_4/session_4.html#merge-with-all-true-2",
+    "href": "session_4/session_4.html#merge-with-all-true-2",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all = TRUE",
+    "text": "merge() with all = TRUE\n\nVenn diagram:"
+  },
+  {
+    "objectID": "session_4/session_4.html#merge-with-all.x-true",
+    "href": "session_4/session_4.html#merge-with-all.x-true",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all.x = TRUE",
+    "text": "merge() with all.x = TRUE\n\nmerged_data &lt;- merge(left, right, by = 'id', all.x = TRUE)\n\n\nall.x = TRUE: keeps people who are in the left data, regardless of whether they are in the right data\n\n\n\n\n\n\n\nWarning\n\n\nDo not include the all argument when using all.x."
+  },
+  {
+    "objectID": "session_4/session_4.html#merge-with-all.x-true-1",
+    "href": "session_4/session_4.html#merge-with-all.x-true-1",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all.x = TRUE",
+    "text": "merge() with all.x = TRUE\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  1       1    TRUE     NA       NA\n#| 2  2       0    TRUE     NA       NA\n#| 3  3       1    TRUE      1     TRUE\n#| 4  4       0    TRUE      0     TRUE\n#| 5  5       1    TRUE      1     TRUE\n#| 6  6       0    TRUE      0     TRUE"
+  },
+  {
+    "objectID": "session_4/session_4.html#merge-with-all.x-true-2",
+    "href": "session_4/session_4.html#merge-with-all.x-true-2",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all.x = TRUE",
+    "text": "merge() with all.x = TRUE"
+  },
+  {
+    "objectID": "session_4/session_4.html#merge-with-all.y-true",
+    "href": "session_4/session_4.html#merge-with-all.y-true",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all.y = TRUE",
+    "text": "merge() with all.y = TRUE\n\nmerged_data looks like this:\n\n\nmerged_data &lt;- merge(left, right, by = 'id', all.y = TRUE)\n\n\nall.y = TRUE: keeps people who are in the right data, regardless of whether they are in the left data\n\n\n\n\n\n\n\nWarning\n\n\nDo not include the all argument when using all.y."
+  },
+  {
+    "objectID": "session_4/session_4.html#merge-with-all.y-true-1",
+    "href": "session_4/session_4.html#merge-with-all.y-true-1",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all.y = TRUE",
+    "text": "merge() with all.y = TRUE\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  3       1    TRUE      1     TRUE\n#| 2  4       0    TRUE      0     TRUE\n#| 3  5       1    TRUE      1     TRUE\n#| 4  6       0    TRUE      0     TRUE\n#| 5  7      NA      NA      1     TRUE\n#| 6  8      NA      NA      0     TRUE"
+  },
+  {
+    "objectID": "session_4/session_4.html#merge-with-all.ytrue",
+    "href": "session_4/session_4.html#merge-with-all.ytrue",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all.y=TRUE",
+    "text": "merge() with all.y=TRUE\n\nVenn diagram:"
+  },
+  {
+    "objectID": "session_4/session_4.html#which-argument-should-i-use",
+    "href": "session_4/session_4.html#which-argument-should-i-use",
+    "title": "Session 4: Merging data",
+    "section": "🙋 Which argument should I use?",
+    "text": "🙋 Which argument should I use?\n\nit really depends on your use case\nbut, it is often the case that there is a data set that we might think of as being the primary data set\nit is conventional to put that data set on the left\nfor that reason, I often use all.x = TRUE"
+  },
+  {
+    "objectID": "session_4/session_4.html#merge-with-piping",
+    "href": "session_4/session_4.html#merge-with-piping",
+    "title": "Session 4: Merging data",
+    "section": "merge() with piping",
+    "text": "merge() with piping\n\nmerged_data &lt;- merge(left, right, by = 'id', all.x = TRUE)\n\n\nequivalently, with piping:\n\n\nmerged_data &lt;- left |&gt; \n  merge(right, by = 'id', all.x = TRUE)\n\n\n\nThis is just an example. You could use different types of merges, such as all = TRUE."
+  },
+  {
+    "objectID": "session_4/session_4.html#more-than-two-data-sets",
+    "href": "session_4/session_4.html#more-than-two-data-sets",
+    "title": "Session 4: Merging data",
+    "section": "More than two data sets",
+    "text": "More than two data sets\n\nto merge all three data sets:\n\n\nmerged_data &lt;- merge(left, right, by = 'id', all.x = TRUE)\nmerged_data &lt;- merge(merged_data, third, by = 'id', all.x = TRUE)\n\n\nnotice that merged_data is the left data in the second merge()\n\n\n\nThis is just an example. You could use different types of merges, such as all = TRUE."
+  },
+  {
+    "objectID": "session_4/session_4.html#more-than-two-data-sets-with-piping",
+    "href": "session_4/session_4.html#more-than-two-data-sets-with-piping",
+    "title": "Session 4: Merging data",
+    "section": "More than two data sets, with piping",
+    "text": "More than two data sets, with piping\n\npiping to merge all three data sets:\n\n\nmerged_data &lt;- left |&gt; \n  merge(right, by = 'id', all.x = TRUE) |&gt;\n  merge(third, by = 'id', all.x = TRUE) \n\n\nI think this is a good example of the power of piping 😊\n\n\n\nThis is just an example. You could use different types of merges, such as all = TRUE."
+  },
+  {
+    "objectID": "session_4/session_4.html#more-than-two-data-sets-with-piping-1",
+    "href": "session_4/session_4.html#more-than-two-data-sets-with-piping-1",
+    "title": "Session 4: Merging data",
+    "section": "More than two data sets, with piping",
+    "text": "More than two data sets, with piping\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right drinking in_third\n#| 1  1       1    TRUE     NA       NA        1     TRUE\n#| 2  2       0    TRUE     NA       NA        0     TRUE\n#| 3  3       1    TRUE      1     TRUE        1     TRUE\n#| 4  4       0    TRUE      0     TRUE        0     TRUE\n#| 5  5       1    TRUE      1     TRUE        1     TRUE\n#| 6  6       0    TRUE      0     TRUE        0     TRUE"
+  },
+  {
+    "objectID": "session_4/session_4.html#exercise-1-1",
+    "href": "session_4/session_4.html#exercise-1-1",
+    "title": "Session 4: Merging data",
+    "section": "Exercise 1",
+    "text": "Exercise 1\n\nDownload the demographic and measurement data files from the series website. Load each file into RStudio by selecting File &gt; Open or by selecting the open icon. Copy and paste the code to the top of a new script."
+  },
+  {
+    "objectID": "session_4/session_4.html#exercise-1-2",
+    "href": "session_4/session_4.html#exercise-1-2",
+    "title": "Session 4: Merging data",
+    "section": "Exercise 1",
+    "text": "Exercise 1\n\nUse merge() to merge the demographic and measurement data by the seqn variable, treating the demographic data as the left data, and only keeping individuals in the left data. You can name the merged data anything you want. Use nrow() to check the number of rows of the new data and the number of rows of the demo data."
+  },
+  {
+    "objectID": "session_4/session_4.html#merging-in-dplyr",
+    "href": "session_4/session_4.html#merging-in-dplyr",
+    "title": "Session 4: Merging data",
+    "section": "Merging in dplyr",
+    "text": "Merging in dplyr\n\nas mentioned last week, dplyr has four merge functions:\n\ninner_join()\nfull_join()\nleft_join()\nright_join()"
+  },
+  {
+    "objectID": "session_4/session_4.html#inner_join",
+    "href": "session_4/session_4.html#inner_join",
+    "title": "Session 4: Merging data",
+    "section": "inner_join()",
+    "text": "inner_join()\n\nmerged_data &lt;- inner_join(left, right, by = 'id')\n\n\nthis is equivalent to all = FALSE in merge()"
+  },
+  {
+    "objectID": "session_4/session_4.html#inner_join-1",
+    "href": "session_4/session_4.html#inner_join-1",
+    "title": "Session 4: Merging data",
+    "section": "inner_join()",
+    "text": "inner_join()\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  3       1    TRUE      1     TRUE\n#| 2  4       0    TRUE      0     TRUE\n#| 3  5       1    TRUE      1     TRUE\n#| 4  6       0    TRUE      0     TRUE"
+  },
+  {
+    "objectID": "session_4/session_4.html#inner_join-2",
+    "href": "session_4/session_4.html#inner_join-2",
+    "title": "Session 4: Merging data",
+    "section": "inner_join()",
+    "text": "inner_join()\n\nVenn diagram:"
+  },
+  {
+    "objectID": "session_4/session_4.html#full_join",
+    "href": "session_4/session_4.html#full_join",
+    "title": "Session 4: Merging data",
+    "section": "full_join()",
+    "text": "full_join()\n\nmerged_data &lt;- full_join(left, right, by = 'id')\n\n\nthis is equivalent to all = TRUE in merge()"
+  },
+  {
+    "objectID": "session_4/session_4.html#full_join-1",
+    "href": "session_4/session_4.html#full_join-1",
+    "title": "Session 4: Merging data",
+    "section": "full_join()",
+    "text": "full_join()\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  1       1    TRUE     NA       NA\n#| 2  2       0    TRUE     NA       NA\n#| 3  3       1    TRUE      1     TRUE\n#| 4  4       0    TRUE      0     TRUE\n#| 5  5       1    TRUE      1     TRUE\n#| 6  6       0    TRUE      0     TRUE\n#| 7  7      NA      NA      1     TRUE\n#| 8  8      NA      NA      0     TRUE"
+  },
+  {
+    "objectID": "session_4/session_4.html#full_join-2",
+    "href": "session_4/session_4.html#full_join-2",
+    "title": "Session 4: Merging data",
+    "section": "full_join()",
+    "text": "full_join()\n\nVenn diagram:"
+  },
+  {
+    "objectID": "session_4/session_4.html#left_join",
+    "href": "session_4/session_4.html#left_join",
+    "title": "Session 4: Merging data",
+    "section": "left_join()",
+    "text": "left_join()\n\nmerged_data &lt;- left_join(left, right, by = 'id')\n\n\nthis is equivalent to all.x = TRUE in merge()"
+  },
+  {
+    "objectID": "session_4/session_4.html#left_join-1",
+    "href": "session_4/session_4.html#left_join-1",
+    "title": "Session 4: Merging data",
+    "section": "left_join()",
+    "text": "left_join()\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  1       1    TRUE     NA       NA\n#| 2  2       0    TRUE     NA       NA\n#| 3  3       1    TRUE      1     TRUE\n#| 4  4       0    TRUE      0     TRUE\n#| 5  5       1    TRUE      1     TRUE\n#| 6  6       0    TRUE      0     TRUE"
+  },
+  {
+    "objectID": "session_4/session_4.html#left_join-2",
+    "href": "session_4/session_4.html#left_join-2",
+    "title": "Session 4: Merging data",
+    "section": "left_join()",
+    "text": "left_join()\n\nVenn diagram:"
+  },
+  {
+    "objectID": "session_4/session_4.html#right_join",
+    "href": "session_4/session_4.html#right_join",
+    "title": "Session 4: Merging data",
+    "section": "right_join()",
+    "text": "right_join()\n\nmerged_data &lt;- right_join(left, right, by = 'id')\n\n\nthis is equivalent to all.y = TRUE in merge()"
+  },
+  {
+    "objectID": "session_4/session_4.html#right_join-1",
+    "href": "session_4/session_4.html#right_join-1",
+    "title": "Session 4: Merging data",
+    "section": "right_join()",
+    "text": "right_join()\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  3       1    TRUE      1     TRUE\n#| 2  4       0    TRUE      0     TRUE\n#| 3  5       1    TRUE      1     TRUE\n#| 4  6       0    TRUE      0     TRUE\n#| 5  7      NA      NA      1     TRUE\n#| 6  8      NA      NA      0     TRUE"
+  },
+  {
+    "objectID": "session_4/session_4.html#right_join-2",
+    "href": "session_4/session_4.html#right_join-2",
+    "title": "Session 4: Merging data",
+    "section": "right_join()",
+    "text": "right_join()\n\nVenn diagram:"
+  },
+  {
+    "objectID": "session_4/session_4.html#with-piping",
+    "href": "session_4/session_4.html#with-piping",
+    "title": "Session 4: Merging data",
+    "section": "With piping",
+    "text": "With piping\n\nmerged_data &lt;- left_join(left, right, by = 'id')\n\n\nequivalently, with piping:\n\n\nmerged_data &lt;- left |&gt; \n  left_join(right, by = 'id')\n\n\n\nThis is just an example. You could use a different type of merge."
+  },
+  {
+    "objectID": "session_4/session_4.html#more-than-two-data-sets-1",
+    "href": "session_4/session_4.html#more-than-two-data-sets-1",
+    "title": "Session 4: Merging data",
+    "section": "More than two data sets",
+    "text": "More than two data sets\n\nto merge all three data sets:\n\n\nmerged_data &lt;- left_join(left, right, by = 'id')\nmerged_data &lt;- left_join(merged_data, third, by = 'id')\n\n\nnotice that merged_data is the left data in the second left_join()\n\n\n\nThis is just an example. You could use a different type of merge."
+  },
+  {
+    "objectID": "session_4/session_4.html#more-than-two-data-sets-with-piping-2",
+    "href": "session_4/session_4.html#more-than-two-data-sets-with-piping-2",
+    "title": "Session 4: Merging data",
+    "section": "More than two data sets, with piping",
+    "text": "More than two data sets, with piping\n\npiping to merge all three data sets:\n\n\nmerged_data &lt;- left |&gt; \n  left_join(right, by = 'id') |&gt;\n  left_join(third, by = 'id') \n\n\n\nThis is just an example. You could use a different type of merge."
+  },
+  {
+    "objectID": "session_4/session_4.html#more-than-two-data-sets-with-piping-3",
+    "href": "session_4/session_4.html#more-than-two-data-sets-with-piping-3",
+    "title": "Session 4: Merging data",
+    "section": "More than two data sets, with piping",
+    "text": "More than two data sets, with piping\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right drinking in_third\n#| 1  1       1    TRUE     NA       NA        1     TRUE\n#| 2  2       0    TRUE     NA       NA        0     TRUE\n#| 3  3       1    TRUE      1     TRUE        1     TRUE\n#| 4  4       0    TRUE      0     TRUE        0     TRUE\n#| 5  5       1    TRUE      1     TRUE        1     TRUE\n#| 6  6       0    TRUE      0     TRUE        0     TRUE"
+  },
+  {
+    "objectID": "session_4/session_4.html#exercise-2-1",
+    "href": "session_4/session_4.html#exercise-2-1",
+    "title": "Session 4: Merging data",
+    "section": "Exercise 2",
+    "text": "Exercise 2\n\nUse left_join() to merge the demographic and measurement data by the seqn variable, treating the demographic data as the left data, and only keeping individuals in the left data. You can name the merged data anything you want. Use nrow() to check the number of rows of the new data and the number of rows of the demo data."
+  },
+  {
+    "objectID": "session_4/session_4.html#summary-table-1",
+    "href": "session_4/session_4.html#summary-table-1",
+    "title": "Session 4: Merging data",
+    "section": "Summary table",
+    "text": "Summary table\n\na summary table of merging in R:\n\n\n\n\ninclude\nbase R\ndplyr\n\n\n\n\nintersect\nall = FALSE\ninner_join()\n\n\nunion\nall = TRUE\nfull_join()\n\n\nleft\nall.x = TRUE\nleft_join()\n\n\nright\nall.y = TRUE\nright_join()"
   }
 ]

@@ -218,7 +218,7 @@ Yea-Hung Chen, PhD, MS
     </div>
 </div>
 
-  <p class="date">Friday, January 29, 2027</p>
+  <p class="date">Friday, February 19, 2027</p>
 </section>
 <section>
 <section id="defining-missing-values" class="title-slide slide level1 center" data-stack-name="Defining missing values">
@@ -338,8 +338,20 @@ Yea-Hung Chen, PhD, MS
 <aside><div>
 <p>As I mentioned in <em>A Slower Introduction to R</em>, there are other ways to define missing values in R.</p>
 </div></aside></section>
-<section id="what-are-best-practices" class="slide level2">
-<h2>What are best practices?</h2>
+<section id="vigorous-physical-activity-6" class="slide level2">
+<h2>Vigorous physical activity</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>nhanes <span class="ot">&lt;-</span> nhanes <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">transform</span>(</span>
+<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">ltpa_vigorous =</span> <span class="fu">replace</span>(pad820, pad820 <span class="sc">==</span> <span class="dv">7777</span> <span class="sc">|</span> pad820 <span class="sc">==</span> <span class="dv">9999</span>, <span class="cn">NA</span>)</span>
+<span id="cb4-4"><a aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>if you want to use <code>dplyr</code>, you could use <code>mutate()</code> in place of <code>transform()</code></li>
+</ul>
+</section>
+<section id="best-practices" class="slide level2">
+<h2>Best practices</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -381,32 +393,32 @@ Yea-Hung Chen, PhD, MS
 <section id="state-of-residence" class="slide level2">
 <h2>State of residence</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>fakedata <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="dv">501</span><span class="sc">:</span><span class="dv">510</span>,</span>
-<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">state =</span> <span class="fu">c</span>(<span class="st">'California'</span>, <span class="st">'Califonia'</span>, <span class="st">'Calif'</span>, <span class="st">'Cali'</span>, <span class="st">'CA'</span>,</span>
-<span id="cb4-4"><a aria-hidden="true" tabindex="-1"></a>            <span class="st">'Califonia'</span>, <span class="st">'Calif'</span>, <span class="st">'California'</span>, </span>
-<span id="cb4-5"><a aria-hidden="true" tabindex="-1"></a>            <span class="st">'Califonia'</span>, <span class="st">'CA'</span>)</span>
-<span id="cb4-6"><a aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>fake_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="dv">501</span><span class="sc">:</span><span class="dv">510</span>,</span>
+<span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">state =</span> <span class="fu">c</span>(<span class="st">'California'</span>, <span class="st">'Califonia'</span>, <span class="st">'Calif'</span>, <span class="st">'Cali'</span>, <span class="st">'CA'</span>,</span>
+<span id="cb5-4"><a aria-hidden="true" tabindex="-1"></a>            <span class="st">'Califonia'</span>, <span class="st">'Calif'</span>, <span class="st">'California'</span>, </span>
+<span id="cb5-5"><a aria-hidden="true" tabindex="-1"></a>            <span class="st">'Califonia'</span>, <span class="st">'CA'</span>)</span>
+<span id="cb5-6"><a aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="state-of-residence-1" class="slide level2">
 <h2>State of residence</h2>
 <ul>
-<li><code>fakedata</code> looks like this:</li>
+<li><code>fake_data</code> looks like this:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>fakedata</span>
-<span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|     id      state</span></span>
-<span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1  501 California</span></span>
-<span id="cb5-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2  502  Califonia</span></span>
-<span id="cb5-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3  503      Calif</span></span>
-<span id="cb5-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4  504       Cali</span></span>
-<span id="cb5-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5  505         CA</span></span>
-<span id="cb5-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6  506  Califonia</span></span>
-<span id="cb5-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7  507      Calif</span></span>
-<span id="cb5-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8  508 California</span></span>
-<span id="cb5-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9  509  Califonia</span></span>
-<span id="cb5-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 10 510         CA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>fake_data</span>
+<span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|     id      state</span></span>
+<span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1  501 California</span></span>
+<span id="cb6-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2  502  Califonia</span></span>
+<span id="cb6-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3  503      Calif</span></span>
+<span id="cb6-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4  504       Cali</span></span>
+<span id="cb6-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5  505         CA</span></span>
+<span id="cb6-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6  506  Califonia</span></span>
+<span id="cb6-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7  507      Calif</span></span>
+<span id="cb6-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8  508 California</span></span>
+<span id="cb6-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9  509  Califonia</span></span>
+<span id="cb6-12"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 10 510         CA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="two-approaches" class="slide level2">
@@ -441,15 +453,15 @@ Yea-Hung Chen, PhD, MS
 <li>regardless of which approach you use, it’s useful to begin by understanding the errors:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(fakedata<span class="sc">$</span>state) </span>
-<span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| [1] "California" "Califonia"  "Calif"      "Cali"       "CA"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(fake_data<span class="sc">$</span>state) </span>
+<span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| [1] "California" "Califonia"  "Calif"      "Cali"       "CA"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>or, using <code>baseverse</code>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>fakedata <span class="sc">|&gt;</span> <span class="fu">dollar</span>(state) <span class="sc">|&gt;</span> <span class="fu">unique</span>()</span>
-<span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| [1] "California" "Califonia"  "Calif"      "Cali"       "CA"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>fake_data <span class="sc">|&gt;</span> <span class="fu">dollar</span>(state) <span class="sc">|&gt;</span> <span class="fu">unique</span>()</span>
+<span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| [1] "California" "Califonia"  "Calif"      "Cali"       "CA"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>everything except <code>California</code> is a typo 😢</li>
@@ -461,17 +473,17 @@ Yea-Hung Chen, PhD, MS
 <li>using <code>replace()</code>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>fakedata <span class="ot">&lt;-</span> fakedata <span class="sc">|&gt;</span> <span class="fu">transform</span>(</span>
-<span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">state =</span> <span class="fu">replace</span>(state, state <span class="sc">==</span> <span class="st">'Califonia'</span> <span class="sc">|</span> state <span class="sc">==</span> <span class="st">'Calif'</span> <span class="sc">|</span> </span>
-<span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a>                    state <span class="sc">==</span> <span class="st">'Cali'</span> <span class="sc">|</span> state <span class="sc">==</span> <span class="st">'CA'</span>, <span class="st">'California'</span>)</span>
-<span id="cb8-4"><a aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>fake_data <span class="ot">&lt;-</span> fake_data <span class="sc">|&gt;</span> <span class="fu">transform</span>(</span>
+<span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">state =</span> <span class="fu">replace</span>(state, state <span class="sc">==</span> <span class="st">'Califonia'</span> <span class="sc">|</span> state <span class="sc">==</span> <span class="st">'Calif'</span> <span class="sc">|</span> </span>
+<span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a>                    state <span class="sc">==</span> <span class="st">'Cali'</span> <span class="sc">|</span> state <span class="sc">==</span> <span class="st">'CA'</span>, <span class="st">'California'</span>)</span>
+<span id="cb9-4"><a aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>checking our work:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(fakedata<span class="sc">$</span>state) </span>
-<span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| [1] "California"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(fake_data<span class="sc">$</span>state) </span>
+<span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| [1] "California"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="approach-1-with-is.element" class="slide level2">
@@ -481,14 +493,14 @@ Yea-Hung Chen, PhD, MS
 <li>we might first define the typos:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>california_typos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">'Califonia'</span>, <span class="st">'Calif'</span>, <span class="st">'Cali'</span>, <span class="st">'CA'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>california_typos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">'Califonia'</span>, <span class="st">'Calif'</span>, <span class="st">'Cali'</span>, <span class="st">'CA'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li><code>is.element()</code> checks whether each value in the first argument is in the second argument:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">is.element</span>(fakedata<span class="sc">$</span>state, california_typos)</span>
-<span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|  [1] FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">is.element</span>(fake_data<span class="sc">$</span>state, california_typos)</span>
+<span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|  [1] FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 <aside><div>
@@ -500,16 +512,16 @@ Yea-Hung Chen, PhD, MS
 <li>now, using <code>replace()</code> and <code>is.element()</code>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>fakedata <span class="ot">&lt;-</span> fakedata <span class="sc">|&gt;</span> <span class="fu">transform</span>(</span>
-<span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">state =</span> <span class="fu">replace</span>(state, <span class="fu">is.element</span>(state, california_typos), <span class="st">'California'</span>)</span>
-<span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>fake_data <span class="ot">&lt;-</span> fake_data <span class="sc">|&gt;</span> <span class="fu">transform</span>(</span>
+<span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">state =</span> <span class="fu">replace</span>(state, <span class="fu">is.element</span>(state, california_typos), <span class="st">'California'</span>)</span>
+<span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>checking our work:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(fakedata<span class="sc">$</span>state) </span>
-<span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| [1] "California"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(fake_data<span class="sc">$</span>state) </span>
+<span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| [1] "California"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="approach-1-with-in" class="slide level2">
@@ -518,8 +530,8 @@ Yea-Hung Chen, PhD, MS
 <li><code>%in%</code> is a shortcut to <code>is.element()</code>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>fakedata<span class="sc">$</span>state <span class="sc">%in%</span> california_typos</span>
-<span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|  [1] FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>fake_data<span class="sc">$</span>state <span class="sc">%in%</span> california_typos</span>
+<span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|  [1] FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="approach-1-with-in-1" class="slide level2">
@@ -528,16 +540,16 @@ Yea-Hung Chen, PhD, MS
 <li>using <code>replace()</code> and <code>%in%</code>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>fakedata <span class="ot">&lt;-</span> fakedata <span class="sc">|&gt;</span> <span class="fu">transform</span>(</span>
-<span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">state =</span> <span class="fu">replace</span>(state, state <span class="sc">%in%</span> california_typos, <span class="st">'California'</span>)</span>
-<span id="cb15-3"><a aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a>fake_data <span class="ot">&lt;-</span> fake_data <span class="sc">|&gt;</span> <span class="fu">transform</span>(</span>
+<span id="cb16-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">state =</span> <span class="fu">replace</span>(state, state <span class="sc">%in%</span> california_typos, <span class="st">'California'</span>)</span>
+<span id="cb16-3"><a aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>checking our work:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(fakedata<span class="sc">$</span>state) </span>
-<span id="cb16-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| [1] "California"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(fake_data<span class="sc">$</span>state) </span>
+<span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| [1] "California"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 
