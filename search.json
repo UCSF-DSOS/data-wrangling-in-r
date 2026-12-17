@@ -4,7 +4,7 @@
     "href": "session_5/session_5.html#wide-data",
     "title": "Session 5: Reshaping data",
     "section": "Wide data",
-    "text": "Wide data\n\nnhanes_wide |&gt; head()\n#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3\n#| 1 130378     135      98     131      96     132      94\n#| 2 130379     121      84     117      76     113      76\n#| 3 130380     111      79     112      80     104      76\n#| 4 130384      NA      NA      NA      NA      NA      NA\n#| 5 130385      NA      NA      NA      NA      NA      NA\n#| 6 130386     110      72     120      74     115      75\n\n\nthese data are in a wide format, meaning that:\n\neach row = one person\nrepeated measurements are recorded in additional columns, making the data wide"
+    "text": "Wide data\n\nnhanes_wide |&gt; head()\n#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3\n#| 1 130378     135      98     131      96     132      94\n#| 2 130379     121      84     117      76     113      76\n#| 3 130380     111      79     112      80     104      76\n#| 7 130384      NA      NA      NA      NA      NA      NA\n#| 8 130385      NA      NA      NA      NA      NA      NA\n#| 9 130386     110      72     120      74     115      75\n\n\nthese data are in a wide format, meaning that:\n\neach row = one person\nrepeated measurements are recorded in additional columns, making the data wide"
   },
   {
     "objectID": "session_5/session_5.html#tall-data",
@@ -39,7 +39,7 @@
     "href": "session_5/session_5.html#nhanes_wide",
     "title": "Session 5: Reshaping data",
     "section": "nhanes_wide",
-    "text": "nhanes_wide\n\na reminder of what nhanes_wide looks like:\n\n\nnhanes_wide |&gt; head()\n#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3\n#| 1 130378     135      98     131      96     132      94\n#| 2 130379     121      84     117      76     113      76\n#| 3 130380     111      79     112      80     104      76\n#| 4 130384      NA      NA      NA      NA      NA      NA\n#| 5 130385      NA      NA      NA      NA      NA      NA\n#| 6 130386     110      72     120      74     115      75"
+    "text": "nhanes_wide\n\na reminder of what nhanes_wide looks like:\n\n\nnhanes_wide |&gt; head()\n#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3\n#| 1 130378     135      98     131      96     132      94\n#| 2 130379     121      84     117      76     113      76\n#| 3 130380     111      79     112      80     104      76\n#| 7 130384      NA      NA      NA      NA      NA      NA\n#| 8 130385      NA      NA      NA      NA      NA      NA\n#| 9 130386     110      72     120      74     115      75"
   },
   {
     "objectID": "session_5/session_5.html#reshape-1",
@@ -151,7 +151,7 @@
     "href": "session_5/session_5.html#nhanes_wide-1",
     "title": "Session 5: Reshaping data",
     "section": "nhanes_wide",
-    "text": "nhanes_wide\n\na reminder of what nhanes_wide looks like:\n\n\nnhanes_wide |&gt; head()\n#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3\n#| 1 130378     135      98     131      96     132      94\n#| 2 130379     121      84     117      76     113      76\n#| 3 130380     111      79     112      80     104      76\n#| 4 130384      NA      NA      NA      NA      NA      NA\n#| 5 130385      NA      NA      NA      NA      NA      NA\n#| 6 130386     110      72     120      74     115      75"
+    "text": "nhanes_wide\n\na reminder of what nhanes_wide looks like:\n\n\nnhanes_wide |&gt; head()\n#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3\n#| 1 130378     135      98     131      96     132      94\n#| 2 130379     121      84     117      76     113      76\n#| 3 130380     111      79     112      80     104      76\n#| 7 130384      NA      NA      NA      NA      NA      NA\n#| 8 130385      NA      NA      NA      NA      NA      NA\n#| 9 130386     110      72     120      74     115      75"
   },
   {
     "objectID": "session_5/session_5.html#pivot_longer",
@@ -165,7 +165,7 @@
     "href": "session_5/session_5.html#pivot_longer-1",
     "title": "Session 5: Reshaping data",
     "section": "pivot_longer()",
-    "text": "pivot_longer()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#| # A tibble: 6 × 4\n#|     seqn sequence bpxosy bpxodi\n#|    &lt;int&gt; &lt;chr&gt;     &lt;int&gt;  &lt;int&gt;\n#| 1 130378 1           135     98\n#| 2 130378 2           131     96\n#| 3 130378 3           132     94\n#| 4 130379 1           121     84\n#| 5 130379 2           117     76\n#| 6 130379 3           113     76"
+    "text": "pivot_longer()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#| # A tibble: 6 × 4\n#|     seqn sequence bpxosy bpxodi\n#|    &lt;dbl&gt; &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;\n#| 1 130378 1           135     98\n#| 2 130378 2           131     96\n#| 3 130378 3           132     94\n#| 4 130379 1           121     84\n#| 5 130379 2           117     76\n#| 6 130379 3           113     76"
   },
   {
     "objectID": "session_5/session_5.html#pivot_longer-2",
@@ -200,7 +200,7 @@
     "href": "session_5/session_5.html#pivot_longer-6",
     "title": "Session 5: Reshaping data",
     "section": "pivot_longer()",
-    "text": "pivot_longer()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#| # A tibble: 6 × 4\n#|     seqn sequence bpxosy bpxodi\n#|    &lt;int&gt; &lt;chr&gt;     &lt;int&gt;  &lt;int&gt;\n#| 1 130378 1           135     98\n#| 2 130378 2           131     96\n#| 3 130378 3           132     94\n#| 4 130379 1           121     84\n#| 5 130379 2           117     76\n#| 6 130379 3           113     76"
+    "text": "pivot_longer()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#| # A tibble: 6 × 4\n#|     seqn sequence bpxosy bpxodi\n#|    &lt;dbl&gt; &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;\n#| 1 130378 1           135     98\n#| 2 130378 2           131     96\n#| 3 130378 3           132     94\n#| 4 130379 1           121     84\n#| 5 130379 2           117     76\n#| 6 130379 3           113     76"
   },
   {
     "objectID": "session_5/session_5.html#exercise-2-1",
@@ -368,7 +368,7 @@
     "href": "session_1/session_1.html#setup-for-examples",
     "title": "Session 1: Piping",
     "section": "Setup for examples",
-    "text": "Setup for examples\n\n\n\n\n\n\nTip\n\n\nPlease focus on observing rather than doing for now.\n\n\n\n\nload some packages:\n\n\nlibrary(ggplot2) # for ggplot()\nlibrary(baseverse) # for base_when()\n\n\nimport the NHANES data:\n\n\nnhanes &lt;- read.csv('nhanes_l.csv')"
+    "text": "Setup for examples\n\n\n\n\n\n\nTip\n\n\nPlease focus on observing rather than doing for now.\n\n\n\n\nload some packages:\n\n\nlibrary(ggplot2) # for ggplot()\nlibrary(baseverse) # for base_when()\n\n\nimport the NHANES data:\n\n\nnhanes &lt;- readRDS('nhanes_l.rds')"
   },
   {
     "objectID": "session_1/session_1.html#example-a-ggplot-scatterplot",
@@ -536,21 +536,21 @@
     "href": "session_1/session_1.html#setup-for-examples-2",
     "title": "Session 1: Piping",
     "section": "Setup for examples",
-    "text": "Setup for examples\n\nthe first few rows of mini_data are:\n\n\nmini_data |&gt; head()\n#|   ridageyr            asthma            smoking bmxht\n#| 1       43                No History of smoking 179.5\n#| 2       66                No History of smoking 174.2\n#| 3       44                No                 No 152.9\n#| 4       43                No                 No    NA\n#| 5       65 History of asthma                 No    NA\n#| 6       34                No History of smoking 173.3\n\n\n\nFor the exercises, please continue to use the full NHANES data."
+    "text": "Setup for examples\n\nthe first few rows of mini_data are:\n\n\nmini_data |&gt; head()\n#|   ridageyr            asthma            smoking bmxht\n#| 1       43                No History of smoking 179.5\n#| 2       66                No History of smoking 174.2\n#| 3       44                No                 No 152.9\n#| 7       43                No                 No    NA\n#| 8       65 History of asthma                 No    NA\n#| 9       34                No History of smoking 173.3\n\n\n\nFor the exercises, please continue to use the full NHANES data."
   },
   {
     "objectID": "session_1/session_1.html#subset",
     "href": "session_1/session_1.html#subset",
     "title": "Session 1: Piping",
     "section": "subset()",
-    "text": "subset()\n\nto subset to people with a history of smoking:\n\n\nsubset(mini_data, smoking == 'History of smoking')\n#|   ridageyr asthma            smoking bmxht\n#| 1       43     No History of smoking 179.5\n#| 2       66     No History of smoking 174.2\n#| 6       34     No History of smoking 173.3\n#| 8       27     No History of smoking 168.2"
+    "text": "subset()\n\nto subset to people with a history of smoking:\n\n\nsubset(mini_data, smoking == 'History of smoking')\n#|    ridageyr asthma            smoking bmxht\n#| 1        43     No History of smoking 179.5\n#| 2        66     No History of smoking 174.2\n#| 9        34     No History of smoking 173.3\n#| 11       27     No History of smoking 168.2"
   },
   {
     "objectID": "session_1/session_1.html#subset-with-piping",
     "href": "session_1/session_1.html#subset-with-piping",
     "title": "Session 1: Piping",
     "section": "subset() with piping",
-    "text": "subset() with piping\n\nwith piping:\n\n\nmini_data |&gt; subset(smoking == 'History of smoking')\n#|   ridageyr asthma            smoking bmxht\n#| 1       43     No History of smoking 179.5\n#| 2       66     No History of smoking 174.2\n#| 6       34     No History of smoking 173.3\n#| 8       27     No History of smoking 168.2"
+    "text": "subset() with piping\n\nwith piping:\n\n\nmini_data |&gt; subset(smoking == 'History of smoking')\n#|    ridageyr asthma            smoking bmxht\n#| 1        43     No History of smoking 179.5\n#| 2        66     No History of smoking 174.2\n#| 9        34     No History of smoking 173.3\n#| 11       27     No History of smoking 168.2"
   },
   {
     "objectID": "session_1/session_1.html#exercise-2-1",
@@ -571,35 +571,42 @@
     "href": "session_1/session_1.html#subsets-select",
     "title": "Session 1: Piping",
     "section": "subset()’s select",
-    "text": "subset()’s select\n\nto select just the asthma variable:\n\n\nsubset(mini_data, select = asthma)\n#|              asthma\n#| 1                No\n#| 2                No\n#| 3                No\n#| 4                No\n#| 5 History of asthma\n#| 6                No\n#| 7                No\n#| 8                No"
+    "text": "subset()’s select\n\nto select just the asthma variable:\n\n\nsubset(mini_data, select = asthma)\n#|               asthma\n#| 1                 No\n#| 2                 No\n#| 3                 No\n#| 7                 No\n#| 8  History of asthma\n#| 9                 No\n#| 10                No\n#| 11                No"
   },
   {
     "objectID": "session_1/session_1.html#subsets-select-with-piping",
     "href": "session_1/session_1.html#subsets-select-with-piping",
     "title": "Session 1: Piping",
     "section": "subset()’s select with piping",
-    "text": "subset()’s select with piping\n\nwith piping:\n\n\nmini_data |&gt; subset(select = asthma)\n#|              asthma\n#| 1                No\n#| 2                No\n#| 3                No\n#| 4                No\n#| 5 History of asthma\n#| 6                No\n#| 7                No\n#| 8                No"
+    "text": "subset()’s select with piping\n\nwith piping:\n\n\nmini_data |&gt; subset(select = asthma)\n#|               asthma\n#| 1                 No\n#| 2                 No\n#| 3                 No\n#| 7                 No\n#| 8  History of asthma\n#| 9                 No\n#| 10                No\n#| 11                No"
   },
   {
     "objectID": "session_1/session_1.html#subsets-select-with-piping-1",
     "href": "session_1/session_1.html#subsets-select-with-piping-1",
     "title": "Session 1: Piping",
     "section": "subset()’s select with piping",
-    "text": "subset()’s select with piping\n\nto select just the asthma and smoking variables:\n\n\nmini_data |&gt; subset(select = c(asthma, smoking))\n#|              asthma            smoking\n#| 1                No History of smoking\n#| 2                No History of smoking\n#| 3                No                 No\n#| 4                No                 No\n#| 5 History of asthma                 No\n#| 6                No History of smoking\n#| 7                No                 No\n#| 8                No History of smoking\n\n\nnotice the use of c() to list the variables"
+    "text": "subset()’s select with piping\n\nto select just the asthma and smoking variables:\n\n\nmini_data |&gt; subset(select = c(asthma, smoking))\n#|               asthma            smoking\n#| 1                 No History of smoking\n#| 2                 No History of smoking\n#| 3                 No                 No\n#| 7                 No                 No\n#| 8  History of asthma                 No\n#| 9                 No History of smoking\n#| 10                No                 No\n#| 11                No History of smoking\n\n\nnotice the use of c() to list the variables"
   },
   {
     "objectID": "session_1/session_1.html#keep",
     "href": "session_1/session_1.html#keep",
     "title": "Session 1: Piping",
     "section": "keep()",
-    "text": "keep()\n\nmini_data |&gt; subset(select = c(asthma, smoking))\n#|              asthma            smoking\n#| 1                No History of smoking\n#| 2                No History of smoking\n#| 3                No                 No\n#| 4                No                 No\n#| 5 History of asthma                 No\n#| 6                No History of smoking\n#| 7                No                 No\n#| 8                No History of smoking\n\n\nwhen you use subset() in this way, you must include the select argument name, since select is actually the third argument\nyou can avoid typing the argument name by using keep(), from my baseverse package:\n\n\nmini_data |&gt; keep(c(asthma, smoking))\n#|              asthma            smoking\n#| 1                No History of smoking\n#| 2                No History of smoking\n#| 3                No                 No\n#| 4                No                 No\n#| 5 History of asthma                 No\n#| 6                No History of smoking\n#| 7                No                 No\n#| 8                No History of smoking"
+    "text": "keep()\n\nmini_data |&gt; subset(select = c(asthma, smoking))\n#|               asthma            smoking\n#| 1                 No History of smoking\n#| 2                 No History of smoking\n#| 3                 No                 No\n#| 7                 No                 No\n#| 8  History of asthma                 No\n#| 9                 No History of smoking\n#| 10                No                 No\n#| 11                No History of smoking\n\n\nwhen you use subset() in this way, you must include the select argument name, since select is actually the third argument"
+  },
+  {
+    "objectID": "session_1/session_1.html#keep-1",
+    "href": "session_1/session_1.html#keep-1",
+    "title": "Session 1: Piping",
+    "section": "keep()",
+    "text": "keep()\n\nyou can avoid typing the select argument name by using keep(), from my baseverse package:\n\n\nmini_data |&gt; keep(c(asthma, smoking))\n#|               asthma            smoking\n#| 1                 No History of smoking\n#| 2                 No History of smoking\n#| 3                 No                 No\n#| 7                 No                 No\n#| 8  History of asthma                 No\n#| 9                 No History of smoking\n#| 10                No                 No\n#| 11                No History of smoking"
   },
   {
     "objectID": "session_1/session_1.html#subsets-select-1",
     "href": "session_1/session_1.html#subsets-select-1",
     "title": "Session 1: Piping",
     "section": "subset()’s select",
-    "text": "subset()’s select\n\nto drop the asthma variable:\n\n\nsubset(mini_data, select = -asthma)\n#|   ridageyr            smoking bmxht\n#| 1       43 History of smoking 179.5\n#| 2       66 History of smoking 174.2\n#| 3       44                 No 152.9\n#| 4       43                 No    NA\n#| 5       65                 No    NA\n#| 6       34 History of smoking 173.3\n#| 7       68                 No 155.9\n#| 8       27 History of smoking 168.2\n\n\nnotice the minus sign"
+    "text": "subset()’s select\n\nto drop the asthma variable:\n\n\nsubset(mini_data, select = -asthma)\n#|    ridageyr            smoking bmxht\n#| 1        43 History of smoking 179.5\n#| 2        66 History of smoking 174.2\n#| 3        44                 No 152.9\n#| 7        43                 No    NA\n#| 8        65                 No    NA\n#| 9        34 History of smoking 173.3\n#| 10       68                 No 155.9\n#| 11       27 History of smoking 168.2\n\n\nnotice the minus sign"
   },
   {
     "objectID": "session_1/session_1.html#subsets-select-2",
@@ -613,7 +620,7 @@
     "href": "session_1/session_1.html#subsets-select-with-piping-2",
     "title": "Session 1: Piping",
     "section": "subset()’s select with piping",
-    "text": "subset()’s select with piping\n\nwith piping:\n\n\nmini_data &lt;- mini_data |&gt; subset(select = -asthma)\n\n\nmini_data now looks like this:\n\n\nmini_data |&gt; head()\n#|   ridageyr            smoking bmxht\n#| 1       43 History of smoking 179.5\n#| 2       66 History of smoking 174.2\n#| 3       44                 No 152.9\n#| 4       43                 No    NA\n#| 5       65                 No    NA\n#| 6       34 History of smoking 173.3"
+    "text": "subset()’s select with piping\n\nwith piping:\n\n\nmini_data &lt;- mini_data |&gt; subset(select = -asthma)\n\n\nmini_data now looks like this:\n\n\nmini_data |&gt; head()\n#|   ridageyr            smoking bmxht\n#| 1       43 History of smoking 179.5\n#| 2       66 History of smoking 174.2\n#| 3       44                 No 152.9\n#| 7       43                 No    NA\n#| 8       65                 No    NA\n#| 9       34 History of smoking 173.3"
   },
   {
     "objectID": "session_1/session_1.html#subsets-select-with-piping-3",
@@ -627,11 +634,11 @@
     "href": "session_1/session_1.html#subsets-select-with-piping-4",
     "title": "Session 1: Piping",
     "section": "subset()’s select with piping",
-    "text": "subset()’s select with piping\n\nmini_data now looks like this:\n\n\nmini_data |&gt; head()\n#|   bmxht\n#| 1 179.5\n#| 2 174.2\n#| 3 152.9\n#| 4    NA\n#| 5    NA\n#| 6 173.3"
+    "text": "subset()’s select with piping\n\nmini_data now looks like this:\n\n\nmini_data |&gt; head()\n#|   bmxht\n#| 1 179.5\n#| 2 174.2\n#| 3 152.9\n#| 7    NA\n#| 8    NA\n#| 9 173.3"
   },
   {
-    "objectID": "session_1/session_1.html#keep-1",
-    "href": "session_1/session_1.html#keep-1",
+    "objectID": "session_1/session_1.html#keep-2",
+    "href": "session_1/session_1.html#keep-2",
     "title": "Session 1: Piping",
     "section": "keep()",
     "text": "keep()\n\nmini_data &lt;- mini_data |&gt; subset(select = -c(ridageyr, smoking))\n\n\nyou can avoid typing the argument name by using keep(), from my baseverse package:\n\n\nmini_data &lt;- mini_data |&gt; keep(c(ridageyr, smoking))"
@@ -669,14 +676,14 @@
     "href": "session_1/session_1.html#transform-with-piping",
     "title": "Session 1: Piping",
     "section": "transform() with piping",
-    "text": "transform() with piping\n\nwith piping:\n\n\nmini_data &lt;- mini_data |&gt;\n  transform(new_variable = 1)\n\n\nmini_data now looks like this:\n\n\nmini_data |&gt; head()\n#|   bmxht new_variable\n#| 1 179.5            1\n#| 2 174.2            1\n#| 3 152.9            1\n#| 4    NA            1\n#| 5    NA            1\n#| 6 173.3            1"
+    "text": "transform() with piping\n\nwith piping:\n\n\nmini_data &lt;- mini_data |&gt;\n  transform(new_variable = 1)\n\n\nmini_data now looks like this:\n\n\nmini_data |&gt; head()\n#|   bmxht new_variable\n#| 1 179.5            1\n#| 2 174.2            1\n#| 3 152.9            1\n#| 7    NA            1\n#| 8    NA            1\n#| 9 173.3            1"
   },
   {
     "objectID": "session_1/session_1.html#transform-with-piping-1",
     "href": "session_1/session_1.html#transform-with-piping-1",
     "title": "Session 1: Piping",
     "section": "transform() with piping",
-    "text": "transform() with piping\n\nto convert bmxht to inches:\n\n\nmini_data &lt;- mini_data |&gt;\n  transform(height = bmxht * 0.3937008)\n\n\nmini_data now looks like this:\n\n\nmini_data |&gt; head()\n#|   bmxht new_variable   height\n#| 1 179.5            1 70.66929\n#| 2 174.2            1 68.58268\n#| 3 152.9            1 60.19685\n#| 4    NA            1       NA\n#| 5    NA            1       NA\n#| 6 173.3            1 68.22835"
+    "text": "transform() with piping\n\nto convert bmxht to inches:\n\n\nmini_data &lt;- mini_data |&gt;\n  transform(height = bmxht * 0.3937008)\n\n\nmini_data now looks like this:\n\n\nmini_data |&gt; head()\n#|   bmxht new_variable   height\n#| 1 179.5            1 70.66929\n#| 2 174.2            1 68.58268\n#| 3 152.9            1 60.19685\n#| 7    NA            1       NA\n#| 8    NA            1       NA\n#| 9 173.3            1 68.22835"
   },
   {
     "objectID": "session_1/session_1.html#defining-missing-values",
@@ -697,7 +704,7 @@
     "href": "session_1/session_1.html#defining-missing-values-2",
     "title": "Session 1: Piping",
     "section": "Defining missing values",
-    "text": "Defining missing values\n\nverifying that ltpa_vigorous is NA when pad820 is 7777 or 9999:\n\n\nnhanes |&gt;\n  subset(select = c(pad820, ltpa_vigorous)) |&gt;\n  subset(pad820 == 7777 | pad820 == 9999) |&gt;\n  head()\n#|      pad820 ltpa_vigorous\n#| 964    9999            NA\n#| 1646   9999            NA\n#| 1910   9999            NA\n#| 2136   9999            NA\n#| 2877   9999            NA\n#| 2907   9999            NA"
+    "text": "Defining missing values\n\nverifying that ltpa_vigorous is NA when pad820 is 7777 or 9999:\n\n\nnhanes |&gt;\n  subset(select = c(pad820, ltpa_vigorous)) |&gt;\n  subset(pad820 == 7777 | pad820 == 9999) |&gt;\n  head()\n#|      pad820 ltpa_vigorous\n#| 1418   9999            NA\n#| 2443   9999            NA\n#| 2818   9999            NA\n#| 3164   9999            NA\n#| 4272   9999            NA\n#| 4326   9999            NA"
   },
   {
     "objectID": "session_1/session_1.html#defining-categorical-variables",
@@ -739,7 +746,7 @@
     "href": "session_1/session_1.html#categorizing-continuous-variables-2",
     "title": "Session 1: Piping",
     "section": "Categorizing continuous variables",
-    "text": "Categorizing continuous variables\n\nexamining some values of lbxtc and cholesterol:\n\n\nnhanes |&gt;\n  subset(select = c(lbxtc, cholesterol)) |&gt;\n  head()\n#|   lbxtc     cholesterol\n#| 1   264            High\n#| 2   214 Borderline high\n#| 3   187       Desirable\n#| 4    NA            &lt;NA&gt;\n#| 5    NA            &lt;NA&gt;\n#| 6   183       Desirable"
+    "text": "Categorizing continuous variables\n\nexamining some values of lbxtc and cholesterol:\n\n\nnhanes |&gt;\n  subset(select = c(lbxtc, cholesterol)) |&gt;\n  head()\n#|   lbxtc     cholesterol\n#| 1   264            High\n#| 2   214 Borderline high\n#| 3   187       Desirable\n#| 7    NA            &lt;NA&gt;\n#| 8    NA            &lt;NA&gt;\n#| 9   183       Desirable"
   },
   {
     "objectID": "session_1/session_1.html#exercise-4-1",
@@ -837,7 +844,7 @@
     "href": "session_2/session_2.html#setup-for-examples",
     "title": "Session 2: dplyr",
     "section": "Setup for examples",
-    "text": "Setup for examples\n\nload dplyr:\n\n\nlibrary(dplyr)\n\n\nimport the NHANES data:\n\n\nnhanes &lt;- read.csv('nhanes_l.csv')"
+    "text": "Setup for examples\n\nload dplyr:\n\n\nlibrary(dplyr)\n\n\nimport the NHANES data:\n\n\nnhanes &lt;- readRDS('nhanes_l.rds')"
   },
   {
     "objectID": "session_2/session_2.html#setup-for-examples-1",

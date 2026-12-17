@@ -296,7 +296,7 @@ Yea-Hung Chen, PhD, MS
 <li>import the NHANES data:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>nhanes <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">'nhanes_l.csv'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>nhanes <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">'nhanes_l.rds'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="example-a-ggplot-scatterplot" class="slide level2">
@@ -664,9 +664,9 @@ Yea-Hung Chen, PhD, MS
 <span id="cb25-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1       43                No History of smoking 179.5</span></span>
 <span id="cb25-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2       66                No History of smoking 174.2</span></span>
 <span id="cb25-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3       44                No                 No 152.9</span></span>
-<span id="cb25-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4       43                No                 No    NA</span></span>
-<span id="cb25-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5       65 History of asthma                 No    NA</span></span>
-<span id="cb25-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6       34                No History of smoking 173.3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb25-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7       43                No                 No    NA</span></span>
+<span id="cb25-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8       65 History of asthma                 No    NA</span></span>
+<span id="cb25-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9       34                No History of smoking 173.3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 <aside><div>
@@ -679,11 +679,11 @@ Yea-Hung Chen, PhD, MS
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(mini_data, smoking <span class="sc">==</span> <span class="st">'History of smoking'</span>)</span>
-<span id="cb26-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   ridageyr asthma            smoking bmxht</span></span>
-<span id="cb26-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1       43     No History of smoking 179.5</span></span>
-<span id="cb26-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2       66     No History of smoking 174.2</span></span>
-<span id="cb26-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6       34     No History of smoking 173.3</span></span>
-<span id="cb26-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8       27     No History of smoking 168.2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb26-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|    ridageyr asthma            smoking bmxht</span></span>
+<span id="cb26-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1        43     No History of smoking 179.5</span></span>
+<span id="cb26-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2        66     No History of smoking 174.2</span></span>
+<span id="cb26-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9        34     No History of smoking 173.3</span></span>
+<span id="cb26-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 11       27     No History of smoking 168.2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="subset-with-piping" class="slide level2">
@@ -693,11 +693,11 @@ Yea-Hung Chen, PhD, MS
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="sc">|&gt;</span> <span class="fu">subset</span>(smoking <span class="sc">==</span> <span class="st">'History of smoking'</span>)</span>
-<span id="cb27-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   ridageyr asthma            smoking bmxht</span></span>
-<span id="cb27-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1       43     No History of smoking 179.5</span></span>
-<span id="cb27-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2       66     No History of smoking 174.2</span></span>
-<span id="cb27-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6       34     No History of smoking 173.3</span></span>
-<span id="cb27-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8       27     No History of smoking 168.2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb27-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|    ridageyr asthma            smoking bmxht</span></span>
+<span id="cb27-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1        43     No History of smoking 179.5</span></span>
+<span id="cb27-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2        66     No History of smoking 174.2</span></span>
+<span id="cb27-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9        34     No History of smoking 173.3</span></span>
+<span id="cb27-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 11       27     No History of smoking 168.2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section>
 <section>
@@ -731,15 +731,15 @@ Yea-Hung Chen, PhD, MS
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(mini_data, <span class="at">select =</span> asthma)</span>
-<span id="cb28-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|              asthma</span></span>
-<span id="cb28-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1                No</span></span>
-<span id="cb28-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2                No</span></span>
-<span id="cb28-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3                No</span></span>
-<span id="cb28-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4                No</span></span>
-<span id="cb28-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5 History of asthma</span></span>
-<span id="cb28-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6                No</span></span>
-<span id="cb28-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7                No</span></span>
-<span id="cb28-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8                No</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb28-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|               asthma</span></span>
+<span id="cb28-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1                 No</span></span>
+<span id="cb28-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2                 No</span></span>
+<span id="cb28-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3                 No</span></span>
+<span id="cb28-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7                 No</span></span>
+<span id="cb28-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8  History of asthma</span></span>
+<span id="cb28-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9                 No</span></span>
+<span id="cb28-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 10                No</span></span>
+<span id="cb28-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 11                No</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="subsets-select-with-piping" class="slide level2">
@@ -749,15 +749,15 @@ Yea-Hung Chen, PhD, MS
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="sc">|&gt;</span> <span class="fu">subset</span>(<span class="at">select =</span> asthma)</span>
-<span id="cb29-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|              asthma</span></span>
-<span id="cb29-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1                No</span></span>
-<span id="cb29-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2                No</span></span>
-<span id="cb29-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3                No</span></span>
-<span id="cb29-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4                No</span></span>
-<span id="cb29-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5 History of asthma</span></span>
-<span id="cb29-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6                No</span></span>
-<span id="cb29-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7                No</span></span>
-<span id="cb29-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8                No</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb29-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|               asthma</span></span>
+<span id="cb29-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1                 No</span></span>
+<span id="cb29-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2                 No</span></span>
+<span id="cb29-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3                 No</span></span>
+<span id="cb29-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7                 No</span></span>
+<span id="cb29-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8  History of asthma</span></span>
+<span id="cb29-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9                 No</span></span>
+<span id="cb29-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 10                No</span></span>
+<span id="cb29-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 11                No</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="subsets-select-with-piping-1" class="slide level2">
@@ -767,15 +767,15 @@ Yea-Hung Chen, PhD, MS
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="sc">|&gt;</span> <span class="fu">subset</span>(<span class="at">select =</span> <span class="fu">c</span>(asthma, smoking))</span>
-<span id="cb30-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|              asthma            smoking</span></span>
-<span id="cb30-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1                No History of smoking</span></span>
-<span id="cb30-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2                No History of smoking</span></span>
-<span id="cb30-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3                No                 No</span></span>
-<span id="cb30-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4                No                 No</span></span>
-<span id="cb30-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5 History of asthma                 No</span></span>
-<span id="cb30-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6                No History of smoking</span></span>
-<span id="cb30-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7                No                 No</span></span>
-<span id="cb30-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8                No History of smoking</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb30-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|               asthma            smoking</span></span>
+<span id="cb30-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1                 No History of smoking</span></span>
+<span id="cb30-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2                 No History of smoking</span></span>
+<span id="cb30-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3                 No                 No</span></span>
+<span id="cb30-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7                 No                 No</span></span>
+<span id="cb30-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8  History of asthma                 No</span></span>
+<span id="cb30-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9                 No History of smoking</span></span>
+<span id="cb30-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 10                No                 No</span></span>
+<span id="cb30-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 11                No History of smoking</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>notice the use of <strong><code>c()</code></strong> to list the variables</li>
@@ -785,31 +785,36 @@ Yea-Hung Chen, PhD, MS
 <h2><code>keep()</code></h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="sc">|&gt;</span> <span class="fu">subset</span>(<span class="at">select =</span> <span class="fu">c</span>(asthma, smoking))</span>
-<span id="cb31-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|              asthma            smoking</span></span>
-<span id="cb31-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1                No History of smoking</span></span>
-<span id="cb31-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2                No History of smoking</span></span>
-<span id="cb31-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3                No                 No</span></span>
-<span id="cb31-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4                No                 No</span></span>
-<span id="cb31-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5 History of asthma                 No</span></span>
-<span id="cb31-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6                No History of smoking</span></span>
-<span id="cb31-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7                No                 No</span></span>
-<span id="cb31-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8                No History of smoking</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb31-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|               asthma            smoking</span></span>
+<span id="cb31-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1                 No History of smoking</span></span>
+<span id="cb31-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2                 No History of smoking</span></span>
+<span id="cb31-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3                 No                 No</span></span>
+<span id="cb31-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7                 No                 No</span></span>
+<span id="cb31-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8  History of asthma                 No</span></span>
+<span id="cb31-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9                 No History of smoking</span></span>
+<span id="cb31-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 10                No                 No</span></span>
+<span id="cb31-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 11                No History of smoking</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>when you use <code>subset()</code> in this way, you must include the <code>select</code> argument name, since <code>select</code> is actually the third argument</li>
-<li>you can avoid typing the argument name by using <strong><code>keep()</code></strong>, from my <code>baseverse</code> package:</li>
+</ul>
+</section>
+<section id="keep-1" class="slide level2">
+<h2><code>keep()</code></h2>
+<ul>
+<li>you can avoid typing the <code>select</code> argument name by using <strong><code>keep()</code></strong>, from my <code>baseverse</code> package:</li>
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="sc">|&gt;</span> <span class="fu">keep</span>(<span class="fu">c</span>(asthma, smoking))</span>
-<span id="cb32-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|              asthma            smoking</span></span>
-<span id="cb32-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1                No History of smoking</span></span>
-<span id="cb32-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2                No History of smoking</span></span>
-<span id="cb32-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3                No                 No</span></span>
-<span id="cb32-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4                No                 No</span></span>
-<span id="cb32-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5 History of asthma                 No</span></span>
-<span id="cb32-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6                No History of smoking</span></span>
-<span id="cb32-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7                No                 No</span></span>
-<span id="cb32-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8                No History of smoking</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb32-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|               asthma            smoking</span></span>
+<span id="cb32-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1                 No History of smoking</span></span>
+<span id="cb32-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2                 No History of smoking</span></span>
+<span id="cb32-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3                 No                 No</span></span>
+<span id="cb32-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7                 No                 No</span></span>
+<span id="cb32-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8  History of asthma                 No</span></span>
+<span id="cb32-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9                 No History of smoking</span></span>
+<span id="cb32-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 10                No                 No</span></span>
+<span id="cb32-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 11                No History of smoking</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section>
 <section>
@@ -824,15 +829,15 @@ Yea-Hung Chen, PhD, MS
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(mini_data, <span class="at">select =</span> <span class="sc">-</span>asthma)</span>
-<span id="cb33-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   ridageyr            smoking bmxht</span></span>
-<span id="cb33-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1       43 History of smoking 179.5</span></span>
-<span id="cb33-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2       66 History of smoking 174.2</span></span>
-<span id="cb33-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3       44                 No 152.9</span></span>
-<span id="cb33-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4       43                 No    NA</span></span>
-<span id="cb33-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5       65                 No    NA</span></span>
-<span id="cb33-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6       34 History of smoking 173.3</span></span>
-<span id="cb33-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7       68                 No 155.9</span></span>
-<span id="cb33-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8       27 History of smoking 168.2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb33-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|    ridageyr            smoking bmxht</span></span>
+<span id="cb33-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1        43 History of smoking 179.5</span></span>
+<span id="cb33-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2        66 History of smoking 174.2</span></span>
+<span id="cb33-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3        44                 No 152.9</span></span>
+<span id="cb33-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7        43                 No    NA</span></span>
+<span id="cb33-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8        65                 No    NA</span></span>
+<span id="cb33-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9        34 History of smoking 173.3</span></span>
+<span id="cb33-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 10       68                 No 155.9</span></span>
+<span id="cb33-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 11       27 History of smoking 168.2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>notice the <strong>minus sign</strong></li>
@@ -869,9 +874,9 @@ Yea-Hung Chen, PhD, MS
 <span id="cb37-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1       43 History of smoking 179.5</span></span>
 <span id="cb37-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2       66 History of smoking 174.2</span></span>
 <span id="cb37-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3       44                 No 152.9</span></span>
-<span id="cb37-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4       43                 No    NA</span></span>
-<span id="cb37-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5       65                 No    NA</span></span>
-<span id="cb37-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6       34 History of smoking 173.3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb37-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7       43                 No    NA</span></span>
+<span id="cb37-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8       65                 No    NA</span></span>
+<span id="cb37-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9       34 History of smoking 173.3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="subsets-select-with-piping-3" class="slide level2">
@@ -898,12 +903,12 @@ Yea-Hung Chen, PhD, MS
 <span id="cb39-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1 179.5</span></span>
 <span id="cb39-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2 174.2</span></span>
 <span id="cb39-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3 152.9</span></span>
-<span id="cb39-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4    NA</span></span>
-<span id="cb39-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5    NA</span></span>
-<span id="cb39-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6 173.3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb39-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7    NA</span></span>
+<span id="cb39-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8    NA</span></span>
+<span id="cb39-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9 173.3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="keep-1" class="slide level2">
+<section id="keep-2" class="slide level2">
 <h2><code>keep()</code></h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="ot">&lt;-</span> mini_data <span class="sc">|&gt;</span> <span class="fu">subset</span>(<span class="at">select =</span> <span class="sc">-</span><span class="fu">c</span>(ridageyr, smoking))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -995,9 +1000,9 @@ Yea-Hung Chen, PhD, MS
 <span id="cb46-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1 179.5            1</span></span>
 <span id="cb46-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2 174.2            1</span></span>
 <span id="cb46-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3 152.9            1</span></span>
-<span id="cb46-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4    NA            1</span></span>
-<span id="cb46-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5    NA            1</span></span>
-<span id="cb46-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6 173.3            1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb46-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7    NA            1</span></span>
+<span id="cb46-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8    NA            1</span></span>
+<span id="cb46-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9 173.3            1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="transform-with-piping-1" class="slide level2">
@@ -1018,9 +1023,9 @@ Yea-Hung Chen, PhD, MS
 <span id="cb48-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1 179.5            1 70.66929</span></span>
 <span id="cb48-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2 174.2            1 68.58268</span></span>
 <span id="cb48-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3 152.9            1 60.19685</span></span>
-<span id="cb48-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4    NA            1       NA</span></span>
-<span id="cb48-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5    NA            1       NA</span></span>
-<span id="cb48-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6 173.3            1 68.22835</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb48-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7    NA            1       NA</span></span>
+<span id="cb48-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8    NA            1       NA</span></span>
+<span id="cb48-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9 173.3            1 68.22835</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="defining-missing-values" class="slide level2">
@@ -1059,12 +1064,12 @@ Yea-Hung Chen, PhD, MS
 <span id="cb51-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">subset</span>(pad820 <span class="sc">==</span> <span class="dv">7777</span> <span class="sc">|</span> pad820 <span class="sc">==</span> <span class="dv">9999</span>) <span class="sc">|&gt;</span></span>
 <span id="cb51-4"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span>
 <span id="cb51-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|      pad820 ltpa_vigorous</span></span>
-<span id="cb51-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 964    9999            NA</span></span>
-<span id="cb51-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1646   9999            NA</span></span>
-<span id="cb51-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1910   9999            NA</span></span>
-<span id="cb51-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2136   9999            NA</span></span>
-<span id="cb51-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2877   9999            NA</span></span>
-<span id="cb51-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2907   9999            NA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb51-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1418   9999            NA</span></span>
+<span id="cb51-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2443   9999            NA</span></span>
+<span id="cb51-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2818   9999            NA</span></span>
+<span id="cb51-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3164   9999            NA</span></span>
+<span id="cb51-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4272   9999            NA</span></span>
+<span id="cb51-11"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4326   9999            NA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="defining-categorical-variables" class="slide level2">
@@ -1157,9 +1162,9 @@ Yea-Hung Chen, PhD, MS
 <span id="cb58-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1   264            High</span></span>
 <span id="cb58-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2   214 Borderline high</span></span>
 <span id="cb58-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3   187       Desirable</span></span>
-<span id="cb58-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4    NA            &lt;NA&gt;</span></span>
-<span id="cb58-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5    NA            &lt;NA&gt;</span></span>
-<span id="cb58-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6   183       Desirable</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb58-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7    NA            &lt;NA&gt;</span></span>
+<span id="cb58-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8    NA            &lt;NA&gt;</span></span>
+<span id="cb58-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9   183       Desirable</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section>
 <section>
