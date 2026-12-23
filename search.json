@@ -1,381 +1,528 @@
 [
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Data Wrangling in R",
-    "section": "",
-    "text": "This is a 5-session workshop series on data wrangling in R. This series assumes prior experience with R, such as via the A Slower Introduction to R.\n\n\n\nAfter attending this workshop series, participants should be able to:\ncoming\n\n\n\nThe instructor has more than 10 years of experience teaching R at UCSF in various settings, including:\n\nas an instructor for Biostat 213\nas a co-instructor for GHS 207\n\nSince 2024, he has been a member of UCSF Library’s Data Science and Open Scholarship team (DSOS). Other workshops offered by DSOS are listed here.\n\n\n\nLive online sessions of this workshop series occur every Winter quarter. Registration links for Winter 2026 will be provided below, within each section."
+    "objectID": "session_4/session_4.html#fixable-errors",
+    "href": "session_4/session_4.html#fixable-errors",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Fixable errors",
+    "text": "Fixable errors\n\n\n\n\n\n\nWarning\n\n\nDo not arbitrarily replace values. Research the issue carefully and discuss with collaborators.\n\n\n\n\nonly replace a value if:\n\nyou are confident it is an error\nand, you are confident you know what the intended value is"
   },
   {
-    "objectID": "index.html#overview",
-    "href": "index.html#overview",
-    "title": "Data Wrangling in R",
-    "section": "",
-    "text": "This is a 5-session workshop series on data wrangling in R. This series assumes prior experience with R, such as via the A Slower Introduction to R.\n\n\n\nAfter attending this workshop series, participants should be able to:\ncoming\n\n\n\nThe instructor has more than 10 years of experience teaching R at UCSF in various settings, including:\n\nas an instructor for Biostat 213\nas a co-instructor for GHS 207\n\nSince 2024, he has been a member of UCSF Library’s Data Science and Open Scholarship team (DSOS). Other workshops offered by DSOS are listed here.\n\n\n\nLive online sessions of this workshop series occur every Winter quarter. Registration links for Winter 2026 will be provided below, within each section."
-  },
-  {
-    "objectID": "index.html#session-1-piping",
-    "href": "index.html#session-1-piping",
-    "title": "Data Wrangling in R",
-    "section": "Session 1: Piping",
-    "text": "Session 1: Piping\n\nslides (opens in a new tab)\nNHANES data (right-click to save)"
-  },
-  {
-    "objectID": "index.html#session-2-dplyr",
-    "href": "index.html#session-2-dplyr",
-    "title": "Data Wrangling in R",
-    "section": "Session 2: dplyr",
-    "text": "Session 2: dplyr\n\nslides (opens in a new tab)"
-  },
-  {
-    "objectID": "index.html#session-3-replacing-values",
-    "href": "index.html#session-3-replacing-values",
-    "title": "Data Wrangling in R",
-    "section": "Session 3: Replacing values",
-    "text": "Session 3: Replacing values\ncoming"
-  },
-  {
-    "objectID": "index.html#session-4-merging-data",
-    "href": "index.html#session-4-merging-data",
-    "title": "Data Wrangling in R",
-    "section": "Session 4: Merging data",
-    "text": "Session 4: Merging data\n\nslides (opens in a new tab)\nNHANES demographics data (right-click to save)\nNHANES measurement data (right-click to save)"
-  },
-  {
-    "objectID": "index.html#session-5-reshaping-data",
-    "href": "index.html#session-5-reshaping-data",
-    "title": "Data Wrangling in R",
-    "section": "Session 5: Reshaping data",
-    "text": "Session 5: Reshaping data\n\nslides (opens in a new tab)\nvaccination data (right-click to save)"
-  },
-  {
-    "objectID": "index.html#session-6-ai-and-data-wrangling",
-    "href": "index.html#session-6-ai-and-data-wrangling",
-    "title": "Data Wrangling in R",
-    "section": "Session 6: AI and data wrangling",
-    "text": "Session 6: AI and data wrangling\ncoming"
-  },
-  {
-    "objectID": "session_4/session_4.html#setup-for-examples-1",
-    "href": "session_4/session_4.html#setup-for-examples-1",
-    "title": "Session 4: Merging data",
+    "objectID": "session_4/session_4.html#setup-for-examples",
+    "href": "session_4/session_4.html#setup-for-examples",
+    "title": "Session 3: Replacing incorrect values",
     "section": "Setup for examples",
-    "text": "Setup for examples\n\n\n\n\n\n\nTip\n\n\nPlease focus on observing rather than doing for now.\n\n\n\n\nleft &lt;- data.frame(id=1:6, smoking = c(1, 0), in_left = TRUE)\nright &lt;- data.frame(id=3:8, cancer = c(1, 0), in_right = TRUE)"
+    "text": "Setup for examples\n\n\n\n\n\n\nTip\n\n\nPlease focus on observing rather than doing for now.\n\n\n\n\ndefine fake_data:\n\n\nfake_data &lt;- data.frame(\n  id = 301:303,\n  survey_year = 2026,\n  age = c(488, 32, 488)\n)"
   },
   {
-    "objectID": "session_4/session_4.html#setup-for-examples-2",
-    "href": "session_4/session_4.html#setup-for-examples-2",
-    "title": "Session 4: Merging data",
-    "section": "Setup for examples",
-    "text": "Setup for examples\n\nleft looks like this:\n\n\nleft\n#|   id smoking in_left\n#| 1  1       1    TRUE\n#| 2  2       0    TRUE\n#| 3  3       1    TRUE\n#| 4  4       0    TRUE\n#| 5  5       1    TRUE\n#| 6  6       0    TRUE"
+    "objectID": "session_4/session_4.html#fake_data",
+    "href": "session_4/session_4.html#fake_data",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "fake_data",
+    "text": "fake_data\n\nfake_data looks like this:\n\n\nfake_data\n#|    id survey_year age\n#| 1 301        2026 488\n#| 2 302        2026  32\n#| 3 303        2026 488\n\n\nwe can be confident that both occurrences of 488 are errors\nwe can be confident that 48 is the intended value for individual 303 because we’ve reached out to verify"
   },
   {
-    "objectID": "session_4/session_4.html#setup-for-examples-3",
-    "href": "session_4/session_4.html#setup-for-examples-3",
-    "title": "Session 4: Merging data",
-    "section": "Setup for examples",
-    "text": "Setup for examples\n\nright looks like this:\n\n\nright\n#|   id cancer in_right\n#| 1  3      1     TRUE\n#| 2  4      0     TRUE\n#| 3  5      1     TRUE\n#| 4  6      0     TRUE\n#| 5  7      1     TRUE\n#| 6  8      0     TRUE"
+    "objectID": "session_4/session_4.html#replace",
+    "href": "session_4/session_4.html#replace",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "replace()",
+    "text": "replace()\n\nfixing the error using replace():\n\n\nfake_data &lt;- fake_data |&gt;\n  transform(age = replace(age, id == 303, 48))\n\n\nnotice that I’ve used id == 303\nage == 488 would have captured both occurrences of 488\nand, we have not verified the intended value for individual 301\n\n\n\nYou could use mutate() from dplyr in place of transform()."
   },
   {
-    "objectID": "session_4/session_4.html#setup-for-examples-4",
-    "href": "session_4/session_4.html#setup-for-examples-4",
-    "title": "Session 4: Merging data",
-    "section": "Setup for examples",
-    "text": "Setup for examples\n\nnote that the data do not perfect overlap:\n\n\nleft$id\n#| [1] 1 2 3 4 5 6\nright$id\n#| [1] 3 4 5 6 7 8"
+    "objectID": "session_4/session_4.html#replace-1",
+    "href": "session_4/session_4.html#replace-1",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "replace()",
+    "text": "replace()\n\nsince 488 is definitely an error, and since we don’t know the intended value for individual 301, a more complete fix is:\n\n\nfake_data &lt;- fake_data |&gt;\n  transform(age = replace(age, id == 301, NA)) |&gt;\n  transform(age = replace(age, id == 303, 48)) \n\n\n\nA subtle difference between mutate() and transform() is that mutate() allows you to define the same variable more than once within a single mutate() call."
   },
   {
-    "objectID": "session_4/session_4.html#setup-for-examples-5",
-    "href": "session_4/session_4.html#setup-for-examples-5",
-    "title": "Session 4: Merging data",
-    "section": "Setup for examples",
-    "text": "Setup for examples\n\nthird &lt;- data.frame(id = 1:8, drinking = c(1, 0), in_third = TRUE)"
-  },
-  {
-    "objectID": "session_4/session_4.html#setup-for-examples-6",
-    "href": "session_4/session_4.html#setup-for-examples-6",
-    "title": "Session 4: Merging data",
-    "section": "Setup for examples",
-    "text": "Setup for examples\n\nthird looks like this:\n\n\nthird\n#|   id drinking in_third\n#| 1  1        1     TRUE\n#| 2  2        0     TRUE\n#| 3  3        1     TRUE\n#| 4  4        0     TRUE\n#| 5  5        1     TRUE\n#| 6  6        0     TRUE\n#| 7  7        1     TRUE\n#| 8  8        0     TRUE"
-  },
-  {
-    "objectID": "session_4/session_4.html#merge",
-    "href": "session_4/session_4.html#merge",
-    "title": "Session 4: Merging data",
-    "section": "merge()",
-    "text": "merge()\n\nthe merge function in base R, merge(), has three arguments that control which rows should be included in the merge:\n\nall\nall.x\nall.y\n\nthe default value for each of these is FALSE"
-  },
-  {
-    "objectID": "session_4/session_4.html#merge-with-all-false",
-    "href": "session_4/session_4.html#merge-with-all-false",
-    "title": "Session 4: Merging data",
-    "section": "merge() with all = FALSE",
-    "text": "merge() with all = FALSE\n\nmerged_data &lt;- merge(left, right, by = 'id', all = FALSE)\n\n\nfirst argument: the left data\nsecond argument: the right data\nby: the linking variable or variables\nall = FALSE: keeps people who are in both data sets"
-  },
-  {
-    "objectID": "session_4/session_4.html#merge-with-all-false-1",
-    "href": "session_4/session_4.html#merge-with-all-false-1",
-    "title": "Session 4: Merging data",
-    "section": "merge() with all = FALSE",
-    "text": "merge() with all = FALSE\n\nmerged_data &lt;- merge(left, right, by = 'id', all = FALSE)\n\n\nall = FALSE is the default, so the following is equivalent:\n\n\nmerged_data &lt;- merge(left, right, by = 'id')"
-  },
-  {
-    "objectID": "session_4/session_4.html#merge-with-all-false-2",
-    "href": "session_4/session_4.html#merge-with-all-false-2",
-    "title": "Session 4: Merging data",
-    "section": "merge() with all = FALSE",
-    "text": "merge() with all = FALSE\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  3       1    TRUE      1     TRUE\n#| 2  4       0    TRUE      0     TRUE\n#| 3  5       1    TRUE      1     TRUE\n#| 4  6       0    TRUE      0     TRUE"
-  },
-  {
-    "objectID": "session_4/session_4.html#merge-with-all-false-3",
-    "href": "session_4/session_4.html#merge-with-all-false-3",
-    "title": "Session 4: Merging data",
-    "section": "merge() with all = FALSE",
-    "text": "merge() with all = FALSE\n\nVenn diagram:"
-  },
-  {
-    "objectID": "session_4/session_4.html#merge-with-all-true",
-    "href": "session_4/session_4.html#merge-with-all-true",
-    "title": "Session 4: Merging data",
-    "section": "merge() with all = TRUE",
-    "text": "merge() with all = TRUE\n\nmerged_data &lt;- merge(left, right, by = 'id', all = TRUE)\n\n\nall = TRUE: keeps all people regardless of intersect"
-  },
-  {
-    "objectID": "session_4/session_4.html#merge-with-all-true-1",
-    "href": "session_4/session_4.html#merge-with-all-true-1",
-    "title": "Session 4: Merging data",
-    "section": "merge() with all = TRUE",
-    "text": "merge() with all = TRUE\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  1       1    TRUE     NA       NA\n#| 2  2       0    TRUE     NA       NA\n#| 3  3       1    TRUE      1     TRUE\n#| 4  4       0    TRUE      0     TRUE\n#| 5  5       1    TRUE      1     TRUE\n#| 6  6       0    TRUE      0     TRUE\n#| 7  7      NA      NA      1     TRUE\n#| 8  8      NA      NA      0     TRUE"
-  },
-  {
-    "objectID": "session_4/session_4.html#merge-with-all-true-2",
-    "href": "session_4/session_4.html#merge-with-all-true-2",
-    "title": "Session 4: Merging data",
-    "section": "merge() with all = TRUE",
-    "text": "merge() with all = TRUE\n\nVenn diagram:"
-  },
-  {
-    "objectID": "session_4/session_4.html#merge-with-all.x-true",
-    "href": "session_4/session_4.html#merge-with-all.x-true",
-    "title": "Session 4: Merging data",
-    "section": "merge() with all.x = TRUE",
-    "text": "merge() with all.x = TRUE\n\nmerged_data &lt;- merge(left, right, by = 'id', all.x = TRUE)\n\n\nall.x = TRUE: keeps people who are in the left data, regardless of whether they are in the right data\n\n\n\n\n\n\n\nWarning\n\n\nDo not include the all argument when using all.x."
-  },
-  {
-    "objectID": "session_4/session_4.html#merge-with-all.x-true-1",
-    "href": "session_4/session_4.html#merge-with-all.x-true-1",
-    "title": "Session 4: Merging data",
-    "section": "merge() with all.x = TRUE",
-    "text": "merge() with all.x = TRUE\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  1       1    TRUE     NA       NA\n#| 2  2       0    TRUE     NA       NA\n#| 3  3       1    TRUE      1     TRUE\n#| 4  4       0    TRUE      0     TRUE\n#| 5  5       1    TRUE      1     TRUE\n#| 6  6       0    TRUE      0     TRUE"
-  },
-  {
-    "objectID": "session_4/session_4.html#merge-with-all.x-true-2",
-    "href": "session_4/session_4.html#merge-with-all.x-true-2",
-    "title": "Session 4: Merging data",
-    "section": "merge() with all.x = TRUE",
-    "text": "merge() with all.x = TRUE"
-  },
-  {
-    "objectID": "session_4/session_4.html#merge-with-all.y-true",
-    "href": "session_4/session_4.html#merge-with-all.y-true",
-    "title": "Session 4: Merging data",
-    "section": "merge() with all.y = TRUE",
-    "text": "merge() with all.y = TRUE\n\nmerged_data looks like this:\n\n\nmerged_data &lt;- merge(left, right, by = 'id', all.y = TRUE)\n\n\nall.y = TRUE: keeps people who are in the right data, regardless of whether they are in the left data\n\n\n\n\n\n\n\nWarning\n\n\nDo not include the all argument when using all.y."
-  },
-  {
-    "objectID": "session_4/session_4.html#merge-with-all.y-true-1",
-    "href": "session_4/session_4.html#merge-with-all.y-true-1",
-    "title": "Session 4: Merging data",
-    "section": "merge() with all.y = TRUE",
-    "text": "merge() with all.y = TRUE\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  3       1    TRUE      1     TRUE\n#| 2  4       0    TRUE      0     TRUE\n#| 3  5       1    TRUE      1     TRUE\n#| 4  6       0    TRUE      0     TRUE\n#| 5  7      NA      NA      1     TRUE\n#| 6  8      NA      NA      0     TRUE"
-  },
-  {
-    "objectID": "session_4/session_4.html#merge-with-all.ytrue",
-    "href": "session_4/session_4.html#merge-with-all.ytrue",
-    "title": "Session 4: Merging data",
-    "section": "merge() with all.y=TRUE",
-    "text": "merge() with all.y=TRUE\n\nVenn diagram:"
-  },
-  {
-    "objectID": "session_4/session_4.html#which-argument-should-i-use",
-    "href": "session_4/session_4.html#which-argument-should-i-use",
-    "title": "Session 4: Merging data",
-    "section": "🙋 Which argument should I use?",
-    "text": "🙋 Which argument should I use?\n\nit really depends on your use case\nbut, it is often the case that there is a data set that we might think of as being the primary data set\nit is conventional to put that data set on the left\nfor that reason, I often use all.x = TRUE"
-  },
-  {
-    "objectID": "session_4/session_4.html#merge-with-piping",
-    "href": "session_4/session_4.html#merge-with-piping",
-    "title": "Session 4: Merging data",
-    "section": "merge() with piping",
-    "text": "merge() with piping\n\nmerged_data &lt;- merge(left, right, by = 'id', all.x = TRUE)\n\n\nequivalently, with piping:\n\n\nmerged_data &lt;- left |&gt; \n  merge(right, by = 'id', all.x = TRUE)\n\n\n\nThis is just an example. You could use different types of merges, such as all = TRUE."
-  },
-  {
-    "objectID": "session_4/session_4.html#more-than-two-data-sets",
-    "href": "session_4/session_4.html#more-than-two-data-sets",
-    "title": "Session 4: Merging data",
-    "section": "More than two data sets",
-    "text": "More than two data sets\n\nto merge all three data sets:\n\n\nmerged_data &lt;- merge(left, right, by = 'id', all.x = TRUE)\nmerged_data &lt;- merge(merged_data, third, by = 'id', all.x = TRUE)\n\n\nnotice that merged_data is the left data in the second merge()\n\n\n\nThis is just an example. You could use different types of merges, such as all = TRUE."
-  },
-  {
-    "objectID": "session_4/session_4.html#more-than-two-data-sets-with-piping",
-    "href": "session_4/session_4.html#more-than-two-data-sets-with-piping",
-    "title": "Session 4: Merging data",
-    "section": "More than two data sets, with piping",
-    "text": "More than two data sets, with piping\n\npiping to merge all three data sets:\n\n\nmerged_data &lt;- left |&gt; \n  merge(right, by = 'id', all.x = TRUE) |&gt;\n  merge(third, by = 'id', all.x = TRUE) \n\n\nI think this is a good example of the power of piping 😊\n\n\n\nThis is just an example. You could use different types of merges, such as all = TRUE."
-  },
-  {
-    "objectID": "session_4/session_4.html#more-than-two-data-sets-with-piping-1",
-    "href": "session_4/session_4.html#more-than-two-data-sets-with-piping-1",
-    "title": "Session 4: Merging data",
-    "section": "More than two data sets, with piping",
-    "text": "More than two data sets, with piping\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right drinking in_third\n#| 1  1       1    TRUE     NA       NA        1     TRUE\n#| 2  2       0    TRUE     NA       NA        0     TRUE\n#| 3  3       1    TRUE      1     TRUE        1     TRUE\n#| 4  4       0    TRUE      0     TRUE        0     TRUE\n#| 5  5       1    TRUE      1     TRUE        1     TRUE\n#| 6  6       0    TRUE      0     TRUE        0     TRUE"
+    "objectID": "session_4/session_4.html#replace-2",
+    "href": "session_4/session_4.html#replace-2",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "replace()",
+    "text": "replace()\n\nfake_data now looks like this:\n\n\nfake_data\n#|    id survey_year age\n#| 1 301        2026  NA\n#| 2 302        2026  32\n#| 3 303        2026  48"
   },
   {
     "objectID": "session_4/session_4.html#exercise-1-1",
     "href": "session_4/session_4.html#exercise-1-1",
-    "title": "Session 4: Merging data",
+    "title": "Session 3: Replacing incorrect values",
     "section": "Exercise 1",
-    "text": "Exercise 1\n\nDownload the demographic and measurement data files from the series website. Load each file into RStudio by selecting File &gt; Open or by selecting the open icon. Copy and paste the code to the top of a new script."
+    "text": "Exercise 1\n\nCopy and paste the following into a new script:\n\nfake_data &lt;- data.frame(\n  id = 551:555,\n  year_of_birth = c(1983, 1962, 1879, 1922, 1864)\n)\n\nSuppose that we are confident that 1879 should be 1979 and that 1864 should be 1964. Use replace() with transform() or mutate() to fix the errors."
   },
   {
-    "objectID": "session_4/session_4.html#exercise-1-2",
-    "href": "session_4/session_4.html#exercise-1-2",
-    "title": "Session 4: Merging data",
-    "section": "Exercise 1",
-    "text": "Exercise 1\n\nUse merge() to merge the demographic and measurement data by the seqn variable, treating the demographic data as the left data, and only keeping individuals in the left data. You can name the merged data anything you want. Use nrow() to check the number of rows of the new data and the number of rows of the demo data."
+    "objectID": "session_4/session_4.html#data-collection-for-categorical-variables",
+    "href": "session_4/session_4.html#data-collection-for-categorical-variables",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Data collection for categorical variables",
+    "text": "Data collection for categorical variables\n\n\n\n\n\n\nTip\n\n\nWhen setting up data collection systems, do not allow free text for categorical variables.\n\n\n\n\nunfortunately… 🤦"
   },
   {
-    "objectID": "session_4/session_4.html#merging-in-dplyr",
-    "href": "session_4/session_4.html#merging-in-dplyr",
-    "title": "Session 4: Merging data",
-    "section": "Merging in dplyr",
-    "text": "Merging in dplyr\n\nas mentioned last week, dplyr has four merge functions:\n\ninner_join()\nfull_join()\nleft_join()\nright_join()"
+    "objectID": "session_4/session_4.html#setup-for-examples-1",
+    "href": "session_4/session_4.html#setup-for-examples-1",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nfake_data &lt;- data.frame(\n  id = 501:510,\n  state = c('California', 'Oregon', 'Calif', 'Cali', 'CA',\n            'Califonia', 'Calif', 'Oregon', \n            'Califonia', 'CA')\n)"
   },
   {
-    "objectID": "session_4/session_4.html#inner_join",
-    "href": "session_4/session_4.html#inner_join",
-    "title": "Session 4: Merging data",
-    "section": "inner_join()",
-    "text": "inner_join()\n\nmerged_data &lt;- inner_join(left, right, by = 'id')\n\n\nthis is equivalent to all = FALSE in merge()"
+    "objectID": "session_4/session_4.html#setup-for-examples-2",
+    "href": "session_4/session_4.html#setup-for-examples-2",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nfake_data looks like this:\n\n\nfake_data\n#|     id      state\n#| 1  501 California\n#| 2  502     Oregon\n#| 3  503      Calif\n#| 4  504       Cali\n#| 5  505         CA\n#| 6  506  Califonia\n#| 7  507      Calif\n#| 8  508     Oregon\n#| 9  509  Califonia\n#| 10 510         CA"
   },
   {
-    "objectID": "session_4/session_4.html#inner_join-1",
-    "href": "session_4/session_4.html#inner_join-1",
-    "title": "Session 4: Merging data",
-    "section": "inner_join()",
-    "text": "inner_join()\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  3       1    TRUE      1     TRUE\n#| 2  4       0    TRUE      0     TRUE\n#| 3  5       1    TRUE      1     TRUE\n#| 4  6       0    TRUE      0     TRUE"
+    "objectID": "session_4/session_4.html#two-approaches",
+    "href": "session_4/session_4.html#two-approaches",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Two approaches",
+    "text": "Two approaches\n\n\n\n\n\nflowchart TD\n  classDef start color:black;\n  classDef option fill:lightblue,color:black;\n  data(Messy text):::start\n  approach_1(&lt;strong&gt;Approach 1&lt;/strong&gt;&lt;br/&gt;Replace specific errors):::option\n  approach_2(&lt;strong&gt;Approach 2&lt;/strong&gt;&lt;br/&gt;Replace using patterns):::option\n  data--&gt;approach_1\n  data--&gt;approach_2\n\n\n\n\n\n\n\nApproach 1 is tedious 😴\nApproach 2 is tricky because we don’t want to cast too wide or narrow of a net 🪍"
   },
   {
-    "objectID": "session_4/session_4.html#inner_join-2",
-    "href": "session_4/session_4.html#inner_join-2",
-    "title": "Session 4: Merging data",
-    "section": "inner_join()",
-    "text": "inner_join()\n\nVenn diagram:"
+    "objectID": "session_4/session_4.html#examine-the-errors",
+    "href": "session_4/session_4.html#examine-the-errors",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Examine the errors",
+    "text": "Examine the errors\n\nto list the California errors:\n\n\nfake_data |&gt; \n  subset(state != 'California') |&gt;\n  subset(state != 'Oregon') |&gt;\n  subset(select = state, drop = TRUE) |&gt;\n  unique() |&gt;\n  sort()\n#| [1] \"CA\"        \"Cali\"      \"Calif\"     \"Califonia\"\n\n\ndrop = TRUE: returns the vector rather than the data frame"
   },
   {
-    "objectID": "session_4/session_4.html#full_join",
-    "href": "session_4/session_4.html#full_join",
-    "title": "Session 4: Merging data",
-    "section": "full_join()",
-    "text": "full_join()\n\nmerged_data &lt;- full_join(left, right, by = 'id')\n\n\nthis is equivalent to all = TRUE in merge()"
+    "objectID": "session_4/session_4.html#examine-the-errors-1",
+    "href": "session_4/session_4.html#examine-the-errors-1",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Examine the errors",
+    "text": "Examine the errors\n\nor, using dollar() from baseverse:\n\n\nfake_data |&gt; \n  subset(state != 'California') |&gt;\n  subset(state != 'Oregon') |&gt;\n  dollar(state) |&gt;\n  unique() |&gt;\n  sort()\n#| [1] \"CA\"        \"Cali\"      \"Calif\"     \"Califonia\""
   },
   {
-    "objectID": "session_4/session_4.html#full_join-1",
-    "href": "session_4/session_4.html#full_join-1",
-    "title": "Session 4: Merging data",
-    "section": "full_join()",
-    "text": "full_join()\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  1       1    TRUE     NA       NA\n#| 2  2       0    TRUE     NA       NA\n#| 3  3       1    TRUE      1     TRUE\n#| 4  4       0    TRUE      0     TRUE\n#| 5  5       1    TRUE      1     TRUE\n#| 6  6       0    TRUE      0     TRUE\n#| 7  7      NA      NA      1     TRUE\n#| 8  8      NA      NA      0     TRUE"
+    "objectID": "session_4/session_4.html#examine-the-errors-2",
+    "href": "session_4/session_4.html#examine-the-errors-2",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Examine the errors",
+    "text": "Examine the errors\n\nor, using dplyr:\n\n\nfake_data |&gt; \n  filter(state != 'California') |&gt;\n  filter(state != 'Oregon') |&gt;\n  distinct(state) |&gt;\n  arrange(state) |&gt;\n  pull(state)\n#| [1] \"CA\"        \"Cali\"      \"Calif\"     \"Califonia\""
   },
   {
-    "objectID": "session_4/session_4.html#full_join-2",
-    "href": "session_4/session_4.html#full_join-2",
-    "title": "Session 4: Merging data",
-    "section": "full_join()",
-    "text": "full_join()\n\nVenn diagram:"
+    "objectID": "session_4/session_4.html#baseverse-and-dplyr",
+    "href": "session_4/session_4.html#baseverse-and-dplyr",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "baseverse and dplyr",
+    "text": "baseverse and dplyr\n\n\n\n\n\n\nTip\n\n\nI do not recommend combining baseverse and dplyr, since I intend baseverse to be a lightweight alternative to dplyr."
   },
   {
-    "objectID": "session_4/session_4.html#left_join",
-    "href": "session_4/session_4.html#left_join",
-    "title": "Session 4: Merging data",
-    "section": "left_join()",
-    "text": "left_join()\n\nmerged_data &lt;- left_join(left, right, by = 'id')\n\n\nthis is equivalent to all.x = TRUE in merge()"
+    "objectID": "session_4/session_4.html#using",
+    "href": "session_4/session_4.html#using",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Using ==",
+    "text": "Using ==\n\nusing replace():\n\n\nfake_data &lt;- fake_data |&gt;\n  transform(\n    state = replace(\n      state, \n      state == 'Califonia' | state == 'Calif' | state == 'Cali' | state == 'CA',\n      'California'\n    )\n  )\n\n\n\nYou could use mutate() from dplyr in place of transform()."
   },
   {
-    "objectID": "session_4/session_4.html#left_join-1",
-    "href": "session_4/session_4.html#left_join-1",
-    "title": "Session 4: Merging data",
-    "section": "left_join()",
-    "text": "left_join()\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  1       1    TRUE     NA       NA\n#| 2  2       0    TRUE     NA       NA\n#| 3  3       1    TRUE      1     TRUE\n#| 4  4       0    TRUE      0     TRUE\n#| 5  5       1    TRUE      1     TRUE\n#| 6  6       0    TRUE      0     TRUE"
+    "objectID": "session_4/session_4.html#using-1",
+    "href": "session_4/session_4.html#using-1",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Using ==",
+    "text": "Using ==\n\nchecking our work:\n\n\nunique(fake_data$state) \n#| [1] \"California\" \"Oregon\"\n\n\nor, using dollar() from baseverse:\n\n\nfake_data |&gt; dollar(state) |&gt; unique()\n#| [1] \"California\" \"Oregon\""
   },
   {
-    "objectID": "session_4/session_4.html#left_join-2",
-    "href": "session_4/session_4.html#left_join-2",
-    "title": "Session 4: Merging data",
-    "section": "left_join()",
-    "text": "left_join()\n\nVenn diagram:"
+    "objectID": "session_4/session_4.html#using-2",
+    "href": "session_4/session_4.html#using-2",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Using ==",
+    "text": "Using ==\n\nfake_data &lt;- fake_data |&gt;\n  transform(\n    state = replace(\n      state, \n      state == 'Califonia' | state == 'Calif' | state == 'Cali' | state == 'CA',\n      'California'\n    )\n  )\n\n\nthis approach is a bit tedious because we have to type each error\nwe might even accidentally type an error of an error!"
   },
   {
-    "objectID": "session_4/session_4.html#right_join",
-    "href": "session_4/session_4.html#right_join",
-    "title": "Session 4: Merging data",
-    "section": "right_join()",
-    "text": "right_join()\n\nmerged_data &lt;- right_join(left, right, by = 'id')\n\n\nthis is equivalent to all.y = TRUE in merge()"
+    "objectID": "session_4/session_4.html#using-is.element",
+    "href": "session_4/session_4.html#using-is.element",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Using is.element()",
+    "text": "Using is.element()\n\nwe can alternatively use is.element()\nwe can first define the errors, using our code from a few slides back:\n\n\ncalifornia_errors &lt;- fake_data |&gt; \n  subset(state != 'California') |&gt;\n  subset(state != 'Oregon') |&gt;\n  subset(select = state, drop = TRUE) |&gt;\n  unique() |&gt;\n  sort()"
   },
   {
-    "objectID": "session_4/session_4.html#right_join-1",
-    "href": "session_4/session_4.html#right_join-1",
-    "title": "Session 4: Merging data",
-    "section": "right_join()",
-    "text": "right_join()\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  3       1    TRUE      1     TRUE\n#| 2  4       0    TRUE      0     TRUE\n#| 3  5       1    TRUE      1     TRUE\n#| 4  6       0    TRUE      0     TRUE\n#| 5  7      NA      NA      1     TRUE\n#| 6  8      NA      NA      0     TRUE"
+    "objectID": "session_4/session_4.html#using-is.element-1",
+    "href": "session_4/session_4.html#using-is.element-1",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Using is.element()",
+    "text": "Using is.element()\n\nis.element() checks whether each value in the first argument is in the second argument:\n\n\nis.element(fake_data$state, california_errors)\n#|  [1] FALSE FALSE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE\n\n\nor, using baseverse:\n\n\nfake_data |&gt; dollar(state) |&gt; is.element(california_errors)\n#|  [1] FALSE FALSE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE"
   },
   {
-    "objectID": "session_4/session_4.html#right_join-2",
-    "href": "session_4/session_4.html#right_join-2",
-    "title": "Session 4: Merging data",
-    "section": "right_join()",
-    "text": "right_join()\n\nVenn diagram:"
+    "objectID": "session_4/session_4.html#using-is.element-2",
+    "href": "session_4/session_4.html#using-is.element-2",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Using is.element()",
+    "text": "Using is.element()\n\nnow, using replace() and is.element():\n\n\nfake_data &lt;- fake_data |&gt;\n  transform(\n    state = replace(\n      state, \n      is.element(state, california_errors), \n      'California'\n    )\n  )"
   },
   {
-    "objectID": "session_4/session_4.html#with-piping",
-    "href": "session_4/session_4.html#with-piping",
-    "title": "Session 4: Merging data",
-    "section": "With piping",
-    "text": "With piping\n\nmerged_data &lt;- left_join(left, right, by = 'id')\n\n\nequivalently, with piping:\n\n\nmerged_data &lt;- left |&gt; \n  left_join(right, by = 'id')\n\n\n\nThis is just an example. You could use a different type of merge."
-  },
-  {
-    "objectID": "session_4/session_4.html#more-than-two-data-sets-1",
-    "href": "session_4/session_4.html#more-than-two-data-sets-1",
-    "title": "Session 4: Merging data",
-    "section": "More than two data sets",
-    "text": "More than two data sets\n\nto merge all three data sets:\n\n\nmerged_data &lt;- left_join(left, right, by = 'id')\nmerged_data &lt;- left_join(merged_data, third, by = 'id')\n\n\nnotice that merged_data is the left data in the second left_join()\n\n\n\nThis is just an example. You could use a different type of merge."
-  },
-  {
-    "objectID": "session_4/session_4.html#more-than-two-data-sets-with-piping-2",
-    "href": "session_4/session_4.html#more-than-two-data-sets-with-piping-2",
-    "title": "Session 4: Merging data",
-    "section": "More than two data sets, with piping",
-    "text": "More than two data sets, with piping\n\npiping to merge all three data sets:\n\n\nmerged_data &lt;- left |&gt; \n  left_join(right, by = 'id') |&gt;\n  left_join(third, by = 'id') \n\n\n\nThis is just an example. You could use a different type of merge."
-  },
-  {
-    "objectID": "session_4/session_4.html#more-than-two-data-sets-with-piping-3",
-    "href": "session_4/session_4.html#more-than-two-data-sets-with-piping-3",
-    "title": "Session 4: Merging data",
-    "section": "More than two data sets, with piping",
-    "text": "More than two data sets, with piping\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right drinking in_third\n#| 1  1       1    TRUE     NA       NA        1     TRUE\n#| 2  2       0    TRUE     NA       NA        0     TRUE\n#| 3  3       1    TRUE      1     TRUE        1     TRUE\n#| 4  4       0    TRUE      0     TRUE        0     TRUE\n#| 5  5       1    TRUE      1     TRUE        1     TRUE\n#| 6  6       0    TRUE      0     TRUE        0     TRUE"
+    "objectID": "session_4/session_4.html#using-is.element-3",
+    "href": "session_4/session_4.html#using-is.element-3",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Using is.element()",
+    "text": "Using is.element()\n\nchecking our work:\n\n\nunique(fake_data$state) \n#| [1] \"California\" \"Oregon\"\n\n\nor, using dollar() from baseverse:\n\n\nfake_data |&gt; dollar(state) |&gt; unique()\n#| [1] \"California\" \"Oregon\""
   },
   {
     "objectID": "session_4/session_4.html#exercise-2-1",
     "href": "session_4/session_4.html#exercise-2-1",
-    "title": "Session 4: Merging data",
+    "title": "Session 3: Replacing incorrect values",
     "section": "Exercise 2",
-    "text": "Exercise 2\n\nUse left_join() to merge the demographic and measurement data by the seqn variable, treating the demographic data as the left data, and only keeping individuals in the left data. You can name the merged data anything you want. Use nrow() to check the number of rows of the new data and the number of rows of the demo data."
+    "text": "Exercise 2\n\nCopy and paste the following into your script:\n\nfake_data &lt;- data.frame(\n  id = 601:610,\n  state = c('Massachusetts', 'Massachusets', 'Masachussets',\n            'Rhode Island', 'Rhoad Island', 'Connecticut',\n            'Conneticut', 'Rhode Island', 'Massachussetts',\n            'Connecticot')\n)\n\nList the unique errors. Note: three states are represented, and the correct spellings are: Massachusetts, Rhode Island, and Connecticut."
   },
   {
-    "objectID": "session_4/session_4.html#summary-table-1",
-    "href": "session_4/session_4.html#summary-table-1",
-    "title": "Session 4: Merging data",
-    "section": "Summary table",
-    "text": "Summary table\n\na summary table of merging in R:\n\n\n\n\ninclude\nbase R\ndplyr\n\n\n\n\nintersect\nall = FALSE\ninner_join()\n\n\nunion\nall = TRUE\nfull_join()\n\n\nleft\nall.x = TRUE\nleft_join()\n\n\nright\nall.y = TRUE\nright_join()"
+    "objectID": "session_4/session_4.html#exercise-2-2",
+    "href": "session_4/session_4.html#exercise-2-2",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Exercise 2",
+    "text": "Exercise 2\n\nDefine a vector of errors for each state. Use replace() and is.element() to replace the errors for each state.\nVerify that there are no errors remaining."
+  },
+  {
+    "objectID": "session_4/session_4.html#regular-expressions",
+    "href": "session_4/session_4.html#regular-expressions",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Regular expressions",
+    "text": "Regular expressions\n\nvarious programming languages, including R, support regular expressions\nregular expressions = a system for identifying and replacing string patterns"
+  },
+  {
+    "objectID": "session_4/session_4.html#examples-of-regular-expressions",
+    "href": "session_4/session_4.html#examples-of-regular-expressions",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Examples of regular expressions",
+    "text": "Examples of regular expressions\n\n^bpx: refers to strings that start with bpx\n1$: refers to strings that end with 1\n\\\\d$: refers to strings that end with a digit (0-9)"
+  },
+  {
+    "objectID": "session_4/session_4.html#regular-expressions-in-r",
+    "href": "session_4/session_4.html#regular-expressions-in-r",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Regular expressions in R",
+    "text": "Regular expressions in R\n\n^: starts with\n$: ends with\n\\\\d: digit (0-9)\n[[:alpha:]]: letters\n[[:lower:]]: lowercase letters\n\\\\s: white space"
+  },
+  {
+    "objectID": "session_4/session_4.html#regular-expressions-in-r-1",
+    "href": "session_4/session_4.html#regular-expressions-in-r-1",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Regular expressions in R",
+    "text": "Regular expressions in R\n\nthere is a lot more I could discuss… 🚰\na cheat sheet is available here"
+  },
+  {
+    "objectID": "session_4/session_4.html#regular-expressions-in-r-2",
+    "href": "session_4/session_4.html#regular-expressions-in-r-2",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Regular expressions in R",
+    "text": "Regular expressions in R\n\ngrep(): a function for searching for regular expressions\ngrepl(): like the above, but returns a logical vector indicating whether the search string was found\ngsub(): a function for replacing regular expressions"
+  },
+  {
+    "objectID": "session_4/session_4.html#examples-using-nhanes-variable-names",
+    "href": "session_4/session_4.html#examples-using-nhanes-variable-names",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Examples using NHANES variable names",
+    "text": "Examples using NHANES variable names\n\nto list all systolic variables:\n\n\ngrep('^bpxosy', names(nhanes))\n#| [1] 59 61 63\n\n\nfirst argument: needle\nsecond argument: haystack\nby default, grep() shows the positions"
+  },
+  {
+    "objectID": "session_4/session_4.html#examples-using-nhanes-variable-names-1",
+    "href": "session_4/session_4.html#examples-using-nhanes-variable-names-1",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Examples using NHANES variable names",
+    "text": "Examples using NHANES variable names\n\nto list the values, add value = TRUE:\n\n\ngrep('^bpxosy', names(nhanes), value = TRUE)\n#| [1] \"bpxosy1\" \"bpxosy2\" \"bpxosy3\""
+  },
+  {
+    "objectID": "session_4/session_4.html#examples-using-nhanes-variable-names-2",
+    "href": "session_4/session_4.html#examples-using-nhanes-variable-names-2",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Examples using NHANES variable names",
+    "text": "Examples using NHANES variable names\n\nto list all variables ending with 3:\n\n\ngrep('3$', names(nhanes), value = TRUE)\n#| [1] \"ridreth3\" \"bpxosy3\"  \"bpxodi3\"  \"bpxopls3\" \"mcq053\"   \"ocq383\"   \"sld013\"  \n#| [8] \"age_3\""
+  },
+  {
+    "objectID": "session_4/session_4.html#examples-using-nhanes-variable-names-3",
+    "href": "session_4/session_4.html#examples-using-nhanes-variable-names-3",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Examples using NHANES variable names",
+    "text": "Examples using NHANES variable names\n\nto list all variables starting with mcq:\n\n\ngrep('^mcq', names(nhanes), value = TRUE)\n#|  [1] \"mcq010\"  \"mcq035\"  \"mcq040\"  \"mcq050\"  \"mcq053\"  \"mcq149\"  \"mcq160a\"\n#|  [8] \"mcq195\"  \"mcq160b\" \"mcq160c\" \"mcq160d\" \"mcq160e\" \"mcq160f\" \"mcq160m\"\n#| [15] \"mcq170m\" \"mcq160p\" \"mcq160l\" \"mcq170l\" \"mcq500\"  \"mcq510a\" \"mcq510b\"\n#| [22] \"mcq510c\" \"mcq510d\" \"mcq510e\" \"mcq510f\" \"mcq550\"  \"mcq560\"  \"mcq220\" \n#| [29] \"mcq230a\" \"mcq230b\" \"mcq230c\" \"mcq230d\""
+  },
+  {
+    "objectID": "session_4/session_4.html#examples-using-nhanes-variable-names-4",
+    "href": "session_4/session_4.html#examples-using-nhanes-variable-names-4",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Examples using NHANES variable names",
+    "text": "Examples using NHANES variable names\n\nto list all variables that end with 3 digits and a letter:\n\n\ngrep('\\\\d\\\\d\\\\d[[:lower:]]$', names(nhanes), value = TRUE)\n#|  [1] \"dbq073a\" \"dbq073b\" \"dbq073c\" \"dbq073d\" \"dbq073e\" \"dbq073u\" \"diq060u\"\n#|  [8] \"hiq032a\" \"hiq032b\" \"hiq032c\" \"hiq032d\" \"hiq032e\" \"hiq032f\" \"hiq032h\"\n#| [15] \"hiq032i\" \"mcq160a\" \"mcq160b\" \"mcq160c\" \"mcq160d\" \"mcq160e\" \"mcq160f\"\n#| [22] \"mcq160m\" \"mcq170m\" \"mcq160p\" \"mcq160l\" \"mcq170l\" \"mcq510a\" \"mcq510b\"\n#| [29] \"mcq510c\" \"mcq510d\" \"mcq510e\" \"mcq510f\" \"mcq230a\" \"mcq230b\" \"mcq230c\"\n#| [36] \"mcq230d\" \"pad790q\" \"pad790u\" \"pad810q\" \"pad810u\""
+  },
+  {
+    "objectID": "session_4/session_4.html#examples-using-nhanes-variable-names-5",
+    "href": "session_4/session_4.html#examples-using-nhanes-variable-names-5",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Examples using NHANES variable names",
+    "text": "Examples using NHANES variable names\n\nto list all variables that begin with rid or dmd:\n\n\ngrep('^rid|^dmd', names(nhanes), value = TRUE)\n#|  [1] \"ridstatr\" \"ridageyr\" \"ridagemn\" \"ridreth1\" \"ridreth3\" \"ridexmon\"\n#|  [7] \"ridexagm\" \"dmdborn4\" \"dmdyrusr\" \"dmdeduc2\" \"dmdmartz\" \"ridexprg\"\n#| [13] \"dmdhhsiz\" \"dmdhrgnd\" \"dmdhragz\" \"dmdhredz\" \"dmdhrmaz\" \"dmdhsedz\""
+  },
+  {
+    "objectID": "session_4/session_4.html#gsub",
+    "href": "session_4/session_4.html#gsub",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "gsub()",
+    "text": "gsub()\n\nreturning to the original fake_data:\n\n\nfake_data\n#|     id      state\n#| 1  501 California\n#| 2  502     Oregon\n#| 3  503      Calif\n#| 4  504       Cali\n#| 5  505         CA\n#| 6  506  Califonia\n#| 7  507      Calif\n#| 8  508     Oregon\n#| 9  509  Califonia\n#| 10 510         CA"
+  },
+  {
+    "objectID": "session_4/session_4.html#gsub-1",
+    "href": "session_4/session_4.html#gsub-1",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "gsub()",
+    "text": "gsub()\n\nto replace CA:\n\n\ngsub('^CA$', 'California', fake_data$state)\n#|  [1] \"California\" \"Oregon\"     \"Calif\"      \"Cali\"       \"California\"\n#|  [6] \"Califonia\"  \"Calif\"      \"Oregon\"     \"Califonia\"  \"California\"\n\n\nfirst argument: needle\nsecond argument: replacement\nthird argument: haystack"
+  },
+  {
+    "objectID": "session_4/session_4.html#gsub-2",
+    "href": "session_4/session_4.html#gsub-2",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "gsub()",
+    "text": "gsub()\n\nto actually replace the values, we would need to use object assignment with dollar-sign notation or transform() or mutate():\n\n\nfake_data &lt;- fake_data |&gt;\n  transform(state = gsub('^CA$', 'California', state))"
+  },
+  {
+    "objectID": "session_4/session_4.html#gsub-3",
+    "href": "session_4/session_4.html#gsub-3",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "gsub()",
+    "text": "gsub()\n\nfake_data now looks like this:\n\n\nfake_data\n#|     id      state\n#| 1  501 California\n#| 2  502     Oregon\n#| 3  503      Calif\n#| 4  504       Cali\n#| 5  505 California\n#| 6  506  Califonia\n#| 7  507      Calif\n#| 8  508     Oregon\n#| 9  509  Califonia\n#| 10 510 California"
+  },
+  {
+    "objectID": "session_4/session_4.html#gsub-4",
+    "href": "session_4/session_4.html#gsub-4",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "gsub()",
+    "text": "gsub()\n\nlet’s return to the original fake_data:\n\n\nfake_data\n#|     id      state\n#| 1  501 California\n#| 2  502     Oregon\n#| 3  503      Calif\n#| 4  504       Cali\n#| 5  505         CA\n#| 6  506  Califonia\n#| 7  507      Calif\n#| 8  508     Oregon\n#| 9  509  Califonia\n#| 10 510         CA"
+  },
+  {
+    "objectID": "session_4/session_4.html#gsub-5",
+    "href": "session_4/session_4.html#gsub-5",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "gsub()",
+    "text": "gsub()\n\nthe errors are:\n\n\nfake_data |&gt; \n  subset(state != 'California') |&gt;\n  subset(state != 'Oregon') |&gt;\n  subset(select = state, drop = TRUE) |&gt;\n  unique() |&gt;\n  sort()\n#| [1] \"CA\"        \"Cali\"      \"Calif\"     \"Califonia\"\n\n\nall of the errors begin with Cal or are CA"
+  },
+  {
+    "objectID": "session_4/session_4.html#gsub-6",
+    "href": "session_4/session_4.html#gsub-6",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "gsub()",
+    "text": "gsub()\n\nfixing all of the California errors:\n\n\nfake_data &lt;- fake_data |&gt;\n  transform(state = gsub('^Cal[[:lower:]]+|^CA$', 'California', state))\n\n\n^Cali.+: values beginning with Cali\n\n^: starts with…\n[[:lower:]]+: matches any letter one or more times in sequence\n\n^CA$: matches CA"
+  },
+  {
+    "objectID": "session_4/session_4.html#gsub-7",
+    "href": "session_4/session_4.html#gsub-7",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "gsub()",
+    "text": "gsub()\n\nfake_data now looks like this:\n\n\nfake_data\n#|     id      state\n#| 1  501 California\n#| 2  502     Oregon\n#| 3  503 California\n#| 4  504 California\n#| 5  505 California\n#| 6  506 California\n#| 7  507 California\n#| 8  508     Oregon\n#| 9  509 California\n#| 10 510 California\n\n\n🥳"
+  },
+  {
+    "objectID": "session_4/session_4.html#exercise-3-1",
+    "href": "session_4/session_4.html#exercise-3-1",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Exercise 3",
+    "text": "Exercise 3\n\nReturn to the version of fake_data from Exercise 2:\n\nfake_data &lt;- data.frame(\n  id = 601:610,\n  state = c('Massachusetts', 'Massachusets', 'Masachussets',\n            'Rhode Island', 'Rhoad Island', 'Connecticut',\n            'Conneticut', 'Rhode Island', 'Massachussetts',\n            'Connecticot')\n)"
+  },
+  {
+    "objectID": "session_4/session_4.html#exercise-3-2",
+    "href": "session_4/session_4.html#exercise-3-2",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Exercise 3",
+    "text": "Exercise 3\n\nThe correct spellings are: Massachusetts, Rhode Island, and Connecticut. For each of the three states, think through what patterns you might use to identify the errors.\nUse gsub() to replace the errors. Note: you’ll have to do this once for each state, since the replacement value depends on the state.\nVerify that there are no errors remaining."
+  },
+  {
+    "objectID": "session_6/session_6.html#wide-data",
+    "href": "session_6/session_6.html#wide-data",
+    "title": "Session 5: Reshaping data",
+    "section": "Wide data",
+    "text": "Wide data\n\nnhanes_wide |&gt; head()\n#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3\n#| 1 130378     135      98     131      96     132      94\n#| 2 130379     121      84     117      76     113      76\n#| 3 130380     111      79     112      80     104      76\n#| 7 130384      NA      NA      NA      NA      NA      NA\n#| 8 130385      NA      NA      NA      NA      NA      NA\n#| 9 130386     110      72     120      74     115      75\n\n\nthese data are in a wide format, meaning that:\n\neach row = one person\nrepeated measurements are recorded in additional columns, making the data wide"
+  },
+  {
+    "objectID": "session_6/session_6.html#tall-data",
+    "href": "session_6/session_6.html#tall-data",
+    "title": "Session 5: Reshaping data",
+    "section": "Tall data",
+    "text": "Tall data\n\nnhanes_tall |&gt; head()\n#|     seqn sequence bpxosy bpxodi\n#| 1 130378        1    135     98\n#| 2 130378        2    131     96\n#| 3 130378        3    132     94\n#| 4 130379        1    121     84\n#| 5 130379        2    117     76\n#| 6 130379        3    113     76\n\n\nthese data are in a tall format, meaning that:\n\neach row = one person-time\nrepeated measurements are recorded in additional rows, making the data tall"
+  },
+  {
+    "objectID": "session_6/session_6.html#tall-data-1",
+    "href": "session_6/session_6.html#tall-data-1",
+    "title": "Session 5: Reshaping data",
+    "section": "Tall data",
+    "text": "Tall data\n\n\n\n\n\n\nNote\n\n\nEverybody else uses the term long format."
+  },
+  {
+    "objectID": "session_6/session_6.html#which-will-i-encounter-which-should-i-use",
+    "href": "session_6/session_6.html#which-will-i-encounter-which-should-i-use",
+    "title": "Session 5: Reshaping data",
+    "section": "🙋 Which will I encounter? Which should I use?",
+    "text": "🙋 Which will I encounter? Which should I use?\n\nraw data are typically in wide format\nmany functions for analyzing longitudinal data expect a tall format\nfor these reasons, I’ll focus today on reshaping data from wide to tall"
+  },
+  {
+    "objectID": "session_6/session_6.html#reshape",
+    "href": "session_6/session_6.html#reshape",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nreshape() supports:\n\nreshaping from wide to tall\nreshaping from tall to wide"
+  },
+  {
+    "objectID": "session_6/session_6.html#nhanes_wide",
+    "href": "session_6/session_6.html#nhanes_wide",
+    "title": "Session 5: Reshaping data",
+    "section": "nhanes_wide",
+    "text": "nhanes_wide\n\na reminder of what nhanes_wide looks like:\n\n\nnhanes_wide |&gt; head()\n#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3\n#| 1 130378     135      98     131      96     132      94\n#| 2 130379     121      84     117      76     113      76\n#| 3 130380     111      79     112      80     104      76\n#| 7 130384      NA      NA      NA      NA      NA      NA\n#| 8 130385      NA      NA      NA      NA      NA      NA\n#| 9 130386     110      72     120      74     115      75"
+  },
+  {
+    "objectID": "session_6/session_6.html#reshape-1",
+    "href": "session_6/session_6.html#reshape-1",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )"
+  },
+  {
+    "objectID": "session_6/session_6.html#reshape-2",
+    "href": "session_6/session_6.html#reshape-2",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#|            seqn sequence bpxosy bpxodi\n#| 130378.1 130378        1    135     98\n#| 130379.1 130379        1    121     84\n#| 130380.1 130380        1    111     79\n#| 130384.1 130384        1     NA     NA\n#| 130385.1 130385        1     NA     NA\n#| 130386.1 130386        1    110     72"
+  },
+  {
+    "objectID": "session_6/session_6.html#reshape-3",
+    "href": "session_6/session_6.html#reshape-3",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\nnhanes_wide: the wide data"
+  },
+  {
+    "objectID": "session_6/session_6.html#reshape-4",
+    "href": "session_6/session_6.html#reshape-4",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\ndirection: the direction to reshape to (wide or long)"
+  },
+  {
+    "objectID": "session_6/session_6.html#reshape-5",
+    "href": "session_6/session_6.html#reshape-5",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\nvarying: a vector of the repeated-measurement variables\nhere, varying is the systolic and diastolic variables\nI’m using grep() to search for them"
+  },
+  {
+    "objectID": "session_6/session_6.html#reshape-6",
+    "href": "session_6/session_6.html#reshape-6",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\nI could have alternatively just typed out all 6 variables:\n\n\nvarying = c('bpxosy1', 'bpxosy2', 'bpxosy3',\n            'bpxodi1', 'bpxodi2', 'bpxodi3')"
+  },
+  {
+    "objectID": "session_6/session_6.html#reshape-7",
+    "href": "session_6/session_6.html#reshape-7",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\nsep: the character string that separates the name stubs from the numeric ending\nfor example, if the variable names were systolic_1, diastolic_1, and so forth, then sep would be '_'"
+  },
+  {
+    "objectID": "session_6/session_6.html#reshape-8",
+    "href": "session_6/session_6.html#reshape-8",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\ntimevar: the desired name for the time variable in the resulting tall data\nthis is optional and defaults to time"
+  },
+  {
+    "objectID": "session_6/session_6.html#reshape-9",
+    "href": "session_6/session_6.html#reshape-9",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\nidvar: the identifying variable or variables in the wide data\nthis is optional\nif idvar is not specified, reshape() will add an id variable"
+  },
+  {
+    "objectID": "session_6/session_6.html#reshape-10",
+    "href": "session_6/session_6.html#reshape-10",
+    "title": "Session 5: Reshaping data",
+    "section": "reshape()",
+    "text": "reshape()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#|            seqn sequence bpxosy bpxodi\n#| 130378.1 130378        1    135     98\n#| 130379.1 130379        1    121     84\n#| 130380.1 130380        1    111     79\n#| 130384.1 130384        1     NA     NA\n#| 130385.1 130385        1     NA     NA\n#| 130386.1 130386        1    110     72"
+  },
+  {
+    "objectID": "session_6/session_6.html#exercise-1-1",
+    "href": "session_6/session_6.html#exercise-1-1",
+    "title": "Session 5: Reshaping data",
+    "section": "Exercise 1",
+    "text": "Exercise 1\n\nDownload the vaccination data from the the series website, and load it into RStudio by selecting File &gt; Open or by selecting the open icon. Copy and paste the code to the top of a new script.\nExamine the data using View() or head() or names().\n\n\n\nThe data are from California Health and Human Services. Other versions of the data are available here. The version on the series website is a modified version of the 2019—2023 data."
+  },
+  {
+    "objectID": "session_6/session_6.html#exercise-1-2",
+    "href": "session_6/session_6.html#exercise-1-2",
+    "title": "Session 5: Reshaping data",
+    "section": "Exercise 1",
+    "text": "Exercise 1\n\nUse reshape() to reshape the data to tall (long) format. Use the following arguments: direction, varying, sep, timevar (optional), and idvar (optional).\nExamine the reshaped data using View() or head() or names()."
+  },
+  {
+    "objectID": "session_6/session_6.html#tidyr",
+    "href": "session_6/session_6.html#tidyr",
+    "title": "Session 5: Reshaping data",
+    "section": "tidyr",
+    "text": "tidyr\n\ntidyr is a core package in the tidyverse\nit includes functions for reshaping data and dealing with missing values"
+  },
+  {
+    "objectID": "session_6/session_6.html#reshaping-using-tidyr",
+    "href": "session_6/session_6.html#reshaping-using-tidyr",
+    "title": "Session 5: Reshaping data",
+    "section": "Reshaping using tidyr",
+    "text": "Reshaping using tidyr\n\ntidyr has two functions for reshaping data:\n\npivot_longer(): to reshape from wide to tall\npivot_wide(): to reshape from tall to wide"
+  },
+  {
+    "objectID": "session_6/session_6.html#reshaping-using-tidyr-1",
+    "href": "session_6/session_6.html#reshaping-using-tidyr-1",
+    "title": "Session 5: Reshaping data",
+    "section": "Reshaping using tidyr",
+    "text": "Reshaping using tidyr\n\nacknowledging that reshape() can be confusing… I actually find the tidyr functions to be even more confusing 🤦\nyou might feel differently!\nas I stressed in Session 2, I want to show you options"
+  },
+  {
+    "objectID": "session_6/session_6.html#nhanes_wide-1",
+    "href": "session_6/session_6.html#nhanes_wide-1",
+    "title": "Session 5: Reshaping data",
+    "section": "nhanes_wide",
+    "text": "nhanes_wide\n\na reminder of what nhanes_wide looks like:\n\n\nnhanes_wide |&gt; head()\n#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3\n#| 1 130378     135      98     131      96     132      94\n#| 2 130379     121      84     117      76     113      76\n#| 3 130380     111      79     112      80     104      76\n#| 7 130384      NA      NA      NA      NA      NA      NA\n#| 8 130385      NA      NA      NA      NA      NA      NA\n#| 9 130386     110      72     120      74     115      75"
+  },
+  {
+    "objectID": "session_6/session_6.html#pivot_longer",
+    "href": "session_6/session_6.html#pivot_longer",
+    "title": "Session 5: Reshaping data",
+    "section": "pivot_longer()",
+    "text": "pivot_longer()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  pivot_longer(\n    cols = starts_with('bpxo'),\n    names_sep = -1,\n    names_to = c('.value', 'sequence')\n  )"
+  },
+  {
+    "objectID": "session_6/session_6.html#pivot_longer-1",
+    "href": "session_6/session_6.html#pivot_longer-1",
+    "title": "Session 5: Reshaping data",
+    "section": "pivot_longer()",
+    "text": "pivot_longer()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#| # A tibble: 6 × 4\n#|     seqn sequence bpxosy bpxodi\n#|    &lt;dbl&gt; &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;\n#| 1 130378 1           135     98\n#| 2 130378 2           131     96\n#| 3 130378 3           132     94\n#| 4 130379 1           121     84\n#| 5 130379 2           117     76\n#| 6 130379 3           113     76"
+  },
+  {
+    "objectID": "session_6/session_6.html#pivot_longer-2",
+    "href": "session_6/session_6.html#pivot_longer-2",
+    "title": "Session 5: Reshaping data",
+    "section": "pivot_longer()",
+    "text": "pivot_longer()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  pivot_longer(\n    cols = starts_with('bpxo'),\n    names_sep = -1,\n    names_to = c('.value', 'sequence')\n  )\n\n\ncols: a vector of the repeated-measurement variables\nhere, cols is the systolic and diastolic variables\nI’m using starts_with() to search for them\nI could have alternatively just typed them all out"
+  },
+  {
+    "objectID": "session_6/session_6.html#pivot_longer-3",
+    "href": "session_6/session_6.html#pivot_longer-3",
+    "title": "Session 5: Reshaping data",
+    "section": "pivot_longer()",
+    "text": "pivot_longer()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  pivot_longer(\n    cols = starts_with('bpxo'),\n    names_sep = -1,\n    names_to = c('.value', 'sequence')\n  )\n\n\nnames_sep: the character string that separates the variable-name beginnings with the numeric ending\nwhy -1? 🤦\npivot_longer() doesn’t support names_sep = ''\nnames_sep = -1 is a way around that"
+  },
+  {
+    "objectID": "session_6/session_6.html#pivot_longer-4",
+    "href": "session_6/session_6.html#pivot_longer-4",
+    "title": "Session 5: Reshaping data",
+    "section": "pivot_longer()",
+    "text": "pivot_longer()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  pivot_longer(\n    cols = starts_with('bpxo'),\n    names_sep = -1,\n    names_to = c('.value', 'sequence')\n  )\n\n\nnames_to: spells out the components of the variables in the wide data, like:\n\nbpxosy1, which you can think of as bpxosy + 1\nbpxodi3, which you can think of as bpxodi + 3"
+  },
+  {
+    "objectID": "session_6/session_6.html#pivot_longer-5",
+    "href": "session_6/session_6.html#pivot_longer-5",
+    "title": "Session 5: Reshaping data",
+    "section": "pivot_longer()",
+    "text": "pivot_longer()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  pivot_longer(\n    cols = starts_with('bpxo'),\n    names_sep = -1,\n    names_to = c('.value', 'sequence')\n  )\n\n\nnames_to:\n\n'.value': all the bpxosy and bpxodi values\n'sequence': the 1 in bpxosy1, …, and the 3 in bpxodi3"
+  },
+  {
+    "objectID": "session_6/session_6.html#pivot_longer-6",
+    "href": "session_6/session_6.html#pivot_longer-6",
+    "title": "Session 5: Reshaping data",
+    "section": "pivot_longer()",
+    "text": "pivot_longer()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#| # A tibble: 6 × 4\n#|     seqn sequence bpxosy bpxodi\n#|    &lt;dbl&gt; &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;\n#| 1 130378 1           135     98\n#| 2 130378 2           131     96\n#| 3 130378 3           132     94\n#| 4 130379 1           121     84\n#| 5 130379 2           117     76\n#| 6 130379 3           113     76"
+  },
+  {
+    "objectID": "session_6/session_6.html#exercise-2-1",
+    "href": "session_6/session_6.html#exercise-2-1",
+    "title": "Session 5: Reshaping data",
+    "section": "Exercise 2",
+    "text": "Exercise 2\n\nUse pivot_longer() to reshape the vaccination data to tall (long) format.\nExamine the reshaped data using View() or head() or names()."
   },
   {
     "objectID": "session_2/session_2.html#what-is-dplyr",
@@ -1110,7 +1257,7 @@
     "href": "session_1/session_1.html#defining-missing-values-1",
     "title": "Session 1: Piping",
     "section": "Defining missing values",
-    "text": "Defining missing values\n\nanother option, mentioned in Homework 6 from A Slower Introduction to R, is to use is.na() and object assignment\nthat strategy can be combined with within() and piping:\n\n\nnhanes &lt;- nhanes |&gt; within({\n  ltpa_vigorous &lt;- pad820\n  is.na(ltpa_vigorous) &lt;- pad820 == 7777 | pad820 == 9999\n})"
+    "text": "Defining missing values\n\nanother option, mentioned in Homework 6 from A Slower Introduction to R, is to use is.na() and object assignment\nthat strategy can be combined with within() and piping:\n\n\nnhanes &lt;- nhanes |&gt;\n  within({\n    ltpa_vigorous &lt;- pad820\n    is.na(ltpa_vigorous) &lt;- pad820 == 7777 | pad820 == 9999\n  })"
   },
   {
     "objectID": "session_1/session_1.html#defining-missing-values-2",
@@ -1176,339 +1323,388 @@
     "text": "🙋 Should I always use piping?\n\nit’s up to you!\npiping can be fun and satisfying\nas we’ll discuss next week, tidyverse purists tend to try to pipe everything\nI am, in general, supportive of having options…"
   },
   {
-    "objectID": "session_3/session_3.html#vigorous-physical-activity",
-    "href": "session_3/session_3.html#vigorous-physical-activity",
-    "title": "Session 3: Replacing values",
-    "section": "Vigorous physical activity",
-    "text": "Vigorous physical activity\n\nthe pad820 variable records answers to the question:\n\n\nAbout how long {do you/does SP} do these vigorous leisure-time physical activities each time?\n\n\n\nThe pad820 variable is documented here."
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Data Wrangling in R",
+    "section": "",
+    "text": "This is a 5-session workshop series on data wrangling in R. This series assumes prior experience with R, such as via the A Slower Introduction to R.\n\n\n\nAfter attending this workshop series, participants should be able to:\ncoming\n\n\n\nThe instructor has more than 10 years of experience teaching R at UCSF in various settings, including:\n\nas an instructor for Biostat 213\nas a co-instructor for GHS 207\n\nSince 2024, he has been a member of UCSF Library’s Data Science and Open Scholarship team (DSOS). Other workshops offered by DSOS are listed here.\n\n\n\nLive online sessions of this workshop series occur every Winter quarter. Registration links for Winter 2026 will be provided below, within each section."
   },
   {
-    "objectID": "session_3/session_3.html#vigorous-physical-activity-1",
-    "href": "session_3/session_3.html#vigorous-physical-activity-1",
-    "title": "Session 3: Replacing values",
-    "section": "Vigorous physical activity",
-    "text": "Vigorous physical activity\n\npad820 looks like this:\n\n\ntable(nhanes$pad820, useNA='always')\n#| \n#|    1    2    3    4    5    6    7    8   10   12   15   20   25   30   32   35 \n#|   12    3    6    2   36    2    1    2  108    5  190  212   30  909    1   12 \n#|   40   45   46   50   55   60   70   75   90  100  105  120  150  180  240  300 \n#|   70  262    1   19    3 1064    5   13  145    2    3  364    4   93   49   21 \n#|  360  420  480  540  600  660  900 7777 9999 &lt;NA&gt; \n#|   10    1    8    1    1    1    2    1   13 4466"
+    "objectID": "index.html#overview",
+    "href": "index.html#overview",
+    "title": "Data Wrangling in R",
+    "section": "",
+    "text": "This is a 5-session workshop series on data wrangling in R. This series assumes prior experience with R, such as via the A Slower Introduction to R.\n\n\n\nAfter attending this workshop series, participants should be able to:\ncoming\n\n\n\nThe instructor has more than 10 years of experience teaching R at UCSF in various settings, including:\n\nas an instructor for Biostat 213\nas a co-instructor for GHS 207\n\nSince 2024, he has been a member of UCSF Library’s Data Science and Open Scholarship team (DSOS). Other workshops offered by DSOS are listed here.\n\n\n\nLive online sessions of this workshop series occur every Winter quarter. Registration links for Winter 2026 will be provided below, within each section."
   },
   {
-    "objectID": "session_3/session_3.html#vigorous-physical-activity-2",
-    "href": "session_3/session_3.html#vigorous-physical-activity-2",
-    "title": "Session 3: Replacing values",
-    "section": "Vigorous physical activity",
-    "text": "Vigorous physical activity\n\nor, equivalently, using baseverse:\n\n\nnhanes |&gt; dollar(pad820) |&gt; table(useNA='always')\n#| \n#|    1    2    3    4    5    6    7    8   10   12   15   20   25   30   32   35 \n#|   12    3    6    2   36    2    1    2  108    5  190  212   30  909    1   12 \n#|   40   45   46   50   55   60   70   75   90  100  105  120  150  180  240  300 \n#|   70  262    1   19    3 1064    5   13  145    2    3  364    4   93   49   21 \n#|  360  420  480  540  600  660  900 7777 9999 &lt;NA&gt; \n#|   10    1    8    1    1    1    2    1   13 4466"
+    "objectID": "index.html#session-1-piping",
+    "href": "index.html#session-1-piping",
+    "title": "Data Wrangling in R",
+    "section": "Session 1: Piping",
+    "text": "Session 1: Piping\n\nslides (opens in a new tab)\nNHANES data (right-click to save)"
   },
   {
-    "objectID": "session_3/session_3.html#vigorous-physical-activity-3",
-    "href": "session_3/session_3.html#vigorous-physical-activity-3",
-    "title": "Session 3: Replacing values",
-    "section": "Vigorous physical activity",
-    "text": "Vigorous physical activity\n\nfrom the NHANES codebook:\n\n\n\n\nCode or Value\nValue Description\nCount\nCumulative\n\n\n\n\n1 to 900\nRange of Values\n3673\n3673\n\n\n7777\nRefused\n1\n3674\n\n\n9999\nDon’t know\n13\n3687\n\n\n.\nMissing\n4466\n8153"
+    "objectID": "index.html#session-2-dplyr",
+    "href": "index.html#session-2-dplyr",
+    "title": "Data Wrangling in R",
+    "section": "Session 2: dplyr",
+    "text": "Session 2: dplyr\n\nslides (opens in a new tab)"
   },
   {
-    "objectID": "session_3/session_3.html#vigorous-physical-activity-4",
-    "href": "session_3/session_3.html#vigorous-physical-activity-4",
-    "title": "Session 3: Replacing values",
-    "section": "Vigorous physical activity",
-    "text": "Vigorous physical activity\n\n7777 and 9999 are not actual minutes of vigorous physical activity\nso, we should recode 7777 and 9999 to be NA"
+    "objectID": "index.html#session-3-dates-and-strings",
+    "href": "index.html#session-3-dates-and-strings",
+    "title": "Data Wrangling in R",
+    "section": "Session 3: Dates and strings",
+    "text": "Session 3: Dates and strings\ncoming"
   },
   {
-    "objectID": "session_3/session_3.html#vigorous-physical-activity-5",
-    "href": "session_3/session_3.html#vigorous-physical-activity-5",
-    "title": "Session 3: Replacing values",
-    "section": "Vigorous physical activity",
-    "text": "Vigorous physical activity\n\nusing the replace() function:\n\n\nnhanes &lt;- nhanes |&gt;\n  transform(\n    ltpa_vigorous = replace(pad820, pad820 == 7777 | pad820 == 9999, NA)\n  )\n\n\nthe first argument: the original variable\nthe second argument: a rule defining values to replace\nthe third argument: the replacement value\n\n\n\nAs I mentioned in A Slower Introduction to R, there are other ways to define missing values in R."
+    "objectID": "index.html#session-4-replacing-values",
+    "href": "index.html#session-4-replacing-values",
+    "title": "Data Wrangling in R",
+    "section": "Session 4: Replacing values",
+    "text": "Session 4: Replacing values\n\nslides (opens in a new tab)"
   },
   {
-    "objectID": "session_3/session_3.html#vigorous-physical-activity-6",
-    "href": "session_3/session_3.html#vigorous-physical-activity-6",
-    "title": "Session 3: Replacing values",
-    "section": "Vigorous physical activity",
-    "text": "Vigorous physical activity\n\nnhanes &lt;- nhanes |&gt;\n  transform(\n    ltpa_vigorous = replace(pad820, pad820 == 7777 | pad820 == 9999, NA)\n  )\n\n\nif you want to use dplyr, you could use mutate() in place of transform()"
+    "objectID": "index.html#session-5-merging-data",
+    "href": "index.html#session-5-merging-data",
+    "title": "Data Wrangling in R",
+    "section": "Session 5: Merging data",
+    "text": "Session 5: Merging data\n\nslides (opens in a new tab)\nNHANES demographics data (right-click to save)\nNHANES measurement data (right-click to save)"
   },
   {
-    "objectID": "session_3/session_3.html#best-practices",
-    "href": "session_3/session_3.html#best-practices",
-    "title": "Session 3: Replacing values",
-    "section": "Best practices",
-    "text": "Best practices\n\n\n\n\n\n\nWarning\n\n\nDo not arbitrarily define missing values."
+    "objectID": "index.html#session-6-reshaping-data",
+    "href": "index.html#session-6-reshaping-data",
+    "title": "Data Wrangling in R",
+    "section": "Session 6: Reshaping data",
+    "text": "Session 6: Reshaping data\n\nslides (opens in a new tab)\nvaccination data (right-click to save)"
   },
   {
-    "objectID": "session_3/session_3.html#data-collection-for-categorical-variables",
-    "href": "session_3/session_3.html#data-collection-for-categorical-variables",
-    "title": "Session 3: Replacing values",
-    "section": "Data collection for categorical variables",
-    "text": "Data collection for categorical variables\n\n\n\n\n\n\nTip\n\n\nWhen collecting data on categorical variables, you should restrict the allowable values.\n\n\n\n\nunfortunately, sometimes this doesn’t happen 🤦"
+    "objectID": "index.html#session-7-ai-and-data-wrangling",
+    "href": "index.html#session-7-ai-and-data-wrangling",
+    "title": "Data Wrangling in R",
+    "section": "Session 7: AI and data wrangling",
+    "text": "Session 7: AI and data wrangling\ncoming"
   },
   {
-    "objectID": "session_3/session_3.html#state-of-residence",
-    "href": "session_3/session_3.html#state-of-residence",
-    "title": "Session 3: Replacing values",
-    "section": "State of residence",
-    "text": "State of residence\n\nfake_data &lt;- data.frame(\n  id = 501:510,\n  state = c('California', 'Califonia', 'Calif', 'Cali', 'CA',\n            'Califonia', 'Calif', 'California', \n            'Califonia', 'CA')\n)"
+    "objectID": "session_5/session_5.html#setup-for-examples-1",
+    "href": "session_5/session_5.html#setup-for-examples-1",
+    "title": "Session 4: Merging data",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\n\n\n\n\n\nTip\n\n\nPlease focus on observing rather than doing for now.\n\n\n\n\nleft &lt;- data.frame(id=1:6, smoking = c(1, 0), in_left = TRUE)\nright &lt;- data.frame(id=3:8, cancer = c(1, 0), in_right = TRUE)"
   },
   {
-    "objectID": "session_3/session_3.html#state-of-residence-1",
-    "href": "session_3/session_3.html#state-of-residence-1",
-    "title": "Session 3: Replacing values",
-    "section": "State of residence",
-    "text": "State of residence\n\nfake_data looks like this:\n\n\nfake_data\n#|     id      state\n#| 1  501 California\n#| 2  502  Califonia\n#| 3  503      Calif\n#| 4  504       Cali\n#| 5  505         CA\n#| 6  506  Califonia\n#| 7  507      Calif\n#| 8  508 California\n#| 9  509  Califonia\n#| 10 510         CA"
+    "objectID": "session_5/session_5.html#setup-for-examples-2",
+    "href": "session_5/session_5.html#setup-for-examples-2",
+    "title": "Session 4: Merging data",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nleft looks like this:\n\n\nleft\n#|   id smoking in_left\n#| 1  1       1    TRUE\n#| 2  2       0    TRUE\n#| 3  3       1    TRUE\n#| 4  4       0    TRUE\n#| 5  5       1    TRUE\n#| 6  6       0    TRUE"
   },
   {
-    "objectID": "session_3/session_3.html#two-approaches",
-    "href": "session_3/session_3.html#two-approaches",
-    "title": "Session 3: Replacing values",
-    "section": "Two approaches",
-    "text": "Two approaches\n\n\n\n\n\nflowchart TD\n  classDef start color:black;\n  classDef option fill:lightblue,color:black;\n  data(Messy data):::start\n  approach_1(&lt;strong&gt;Approach 1&lt;/strong&gt;&lt;br/&gt;Replace specific errors.):::option\n  approach_2(&lt;strong&gt;Approach 2&lt;/strong&gt;&lt;br/&gt;Replace using patterns.):::option\n  data--&gt;approach_1\n  data--&gt;approach_2\n\n\n\n\n\n\n\nApproach 1 is tedious 😴\nApproach 2 is tricky because we don’t want to cast too wide or narrow of a net 🪍"
+    "objectID": "session_5/session_5.html#setup-for-examples-3",
+    "href": "session_5/session_5.html#setup-for-examples-3",
+    "title": "Session 4: Merging data",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nright looks like this:\n\n\nright\n#|   id cancer in_right\n#| 1  3      1     TRUE\n#| 2  4      0     TRUE\n#| 3  5      1     TRUE\n#| 4  6      0     TRUE\n#| 5  7      1     TRUE\n#| 6  8      0     TRUE"
   },
   {
-    "objectID": "session_3/session_3.html#examine-the-typos",
-    "href": "session_3/session_3.html#examine-the-typos",
-    "title": "Session 3: Replacing values",
-    "section": "Examine the typos",
-    "text": "Examine the typos\n\nregardless of which approach you use, it’s useful to begin by understanding the errors:\n\n\nunique(fake_data$state) \n#| [1] \"California\" \"Califonia\"  \"Calif\"      \"Cali\"       \"CA\"\n\n\nor, using baseverse:\n\n\nfake_data |&gt; dollar(state) |&gt; unique()\n#| [1] \"California\" \"Califonia\"  \"Calif\"      \"Cali\"       \"CA\"\n\n\neverything except California is a typo 😢"
+    "objectID": "session_5/session_5.html#setup-for-examples-4",
+    "href": "session_5/session_5.html#setup-for-examples-4",
+    "title": "Session 4: Merging data",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nnote that the data do not perfect overlap:\n\n\nleft$id\n#| [1] 1 2 3 4 5 6\nright$id\n#| [1] 3 4 5 6 7 8"
   },
   {
-    "objectID": "session_3/session_3.html#approach-1-with",
-    "href": "session_3/session_3.html#approach-1-with",
-    "title": "Session 3: Replacing values",
-    "section": "Approach 1, with ==",
-    "text": "Approach 1, with ==\n\nusing replace():\n\n\nfake_data &lt;- fake_data |&gt; transform(\n  state = replace(state, state == 'Califonia' | state == 'Calif' | \n                    state == 'Cali' | state == 'CA', 'California')\n)\n\n\nchecking our work:\n\n\nunique(fake_data$state) \n#| [1] \"California\""
+    "objectID": "session_5/session_5.html#setup-for-examples-5",
+    "href": "session_5/session_5.html#setup-for-examples-5",
+    "title": "Session 4: Merging data",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nthird &lt;- data.frame(id = 1:8, drinking = c(1, 0), in_third = TRUE)"
   },
   {
-    "objectID": "session_3/session_3.html#approach-1-with-is.element",
-    "href": "session_3/session_3.html#approach-1-with-is.element",
-    "title": "Session 3: Replacing values",
-    "section": "Approach 1, with is.element()",
-    "text": "Approach 1, with is.element()\n\nwe can alternatively use is.element()\nwe might first define the typos:\n\n\ncalifornia_typos &lt;- c('Califonia', 'Calif', 'Cali', 'CA')\n\n\nis.element() checks whether each value in the first argument is in the second argument:\n\n\nis.element(fake_data$state, california_typos)\n#|  [1] FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE\n\n\n\nIt’s not strictly necessary to first define the typos."
+    "objectID": "session_5/session_5.html#setup-for-examples-6",
+    "href": "session_5/session_5.html#setup-for-examples-6",
+    "title": "Session 4: Merging data",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nthird looks like this:\n\n\nthird\n#|   id drinking in_third\n#| 1  1        1     TRUE\n#| 2  2        0     TRUE\n#| 3  3        1     TRUE\n#| 4  4        0     TRUE\n#| 5  5        1     TRUE\n#| 6  6        0     TRUE\n#| 7  7        1     TRUE\n#| 8  8        0     TRUE"
   },
   {
-    "objectID": "session_3/session_3.html#approach-1-with-is.element-1",
-    "href": "session_3/session_3.html#approach-1-with-is.element-1",
-    "title": "Session 3: Replacing values",
-    "section": "Approach 1 with is.element()",
-    "text": "Approach 1 with is.element()\n\nnow, using replace() and is.element():\n\n\nfake_data &lt;- fake_data |&gt; transform(\n  state = replace(state, is.element(state, california_typos), 'California')\n)\n\n\nchecking our work:\n\n\nunique(fake_data$state) \n#| [1] \"California\""
+    "objectID": "session_5/session_5.html#merge",
+    "href": "session_5/session_5.html#merge",
+    "title": "Session 4: Merging data",
+    "section": "merge()",
+    "text": "merge()\n\nthe merge function in base R, merge(), has three arguments that control which rows should be included in the merge:\n\nall\nall.x\nall.y\n\nthe default value for each of these is FALSE"
   },
   {
-    "objectID": "session_3/session_3.html#approach-1-with-in",
-    "href": "session_3/session_3.html#approach-1-with-in",
-    "title": "Session 3: Replacing values",
-    "section": "Approach 1: with %in%",
-    "text": "Approach 1: with %in%\n\n%in% is a shortcut to is.element():\n\n\nfake_data$state %in% california_typos\n#|  [1] FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE"
+    "objectID": "session_5/session_5.html#merge-with-all-false",
+    "href": "session_5/session_5.html#merge-with-all-false",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all = FALSE",
+    "text": "merge() with all = FALSE\n\nmerged_data &lt;- merge(left, right, by = 'id', all = FALSE)\n\n\nfirst argument: the left data\nsecond argument: the right data\nby: the linking variable or variables\nall = FALSE: keeps people who are in both data sets"
   },
   {
-    "objectID": "session_3/session_3.html#approach-1-with-in-1",
-    "href": "session_3/session_3.html#approach-1-with-in-1",
-    "title": "Session 3: Replacing values",
-    "section": "Approach 1: with %in%",
-    "text": "Approach 1: with %in%\n\nusing replace() and %in%:\n\n\nfake_data &lt;- fake_data |&gt; transform(\n  state = replace(state, state %in% california_typos, 'California')\n)\n\n\nchecking our work:\n\n\nunique(fake_data$state) \n#| [1] \"California\""
+    "objectID": "session_5/session_5.html#merge-with-all-false-1",
+    "href": "session_5/session_5.html#merge-with-all-false-1",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all = FALSE",
+    "text": "merge() with all = FALSE\n\nmerged_data &lt;- merge(left, right, by = 'id', all = FALSE)\n\n\nall = FALSE is the default, so the following is equivalent:\n\n\nmerged_data &lt;- merge(left, right, by = 'id')"
   },
   {
-    "objectID": "session_5/session_5.html#wide-data",
-    "href": "session_5/session_5.html#wide-data",
-    "title": "Session 5: Reshaping data",
-    "section": "Wide data",
-    "text": "Wide data\n\nnhanes_wide |&gt; head()\n#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3\n#| 1 130378     135      98     131      96     132      94\n#| 2 130379     121      84     117      76     113      76\n#| 3 130380     111      79     112      80     104      76\n#| 7 130384      NA      NA      NA      NA      NA      NA\n#| 8 130385      NA      NA      NA      NA      NA      NA\n#| 9 130386     110      72     120      74     115      75\n\n\nthese data are in a wide format, meaning that:\n\neach row = one person\nrepeated measurements are recorded in additional columns, making the data wide"
+    "objectID": "session_5/session_5.html#merge-with-all-false-2",
+    "href": "session_5/session_5.html#merge-with-all-false-2",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all = FALSE",
+    "text": "merge() with all = FALSE\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  3       1    TRUE      1     TRUE\n#| 2  4       0    TRUE      0     TRUE\n#| 3  5       1    TRUE      1     TRUE\n#| 4  6       0    TRUE      0     TRUE"
   },
   {
-    "objectID": "session_5/session_5.html#tall-data",
-    "href": "session_5/session_5.html#tall-data",
-    "title": "Session 5: Reshaping data",
-    "section": "Tall data",
-    "text": "Tall data\n\nnhanes_tall |&gt; head()\n#|     seqn sequence bpxosy bpxodi\n#| 1 130378        1    135     98\n#| 2 130378        2    131     96\n#| 3 130378        3    132     94\n#| 4 130379        1    121     84\n#| 5 130379        2    117     76\n#| 6 130379        3    113     76\n\n\nthese data are in a tall format, meaning that:\n\neach row = one person-time\nrepeated measurements are recorded in additional rows, making the data tall"
+    "objectID": "session_5/session_5.html#merge-with-all-false-3",
+    "href": "session_5/session_5.html#merge-with-all-false-3",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all = FALSE",
+    "text": "merge() with all = FALSE\n\nVenn diagram:"
   },
   {
-    "objectID": "session_5/session_5.html#tall-data-1",
-    "href": "session_5/session_5.html#tall-data-1",
-    "title": "Session 5: Reshaping data",
-    "section": "Tall data",
-    "text": "Tall data\n\n\n\n\n\n\nNote\n\n\nEverybody else uses the term long format."
+    "objectID": "session_5/session_5.html#merge-with-all-true",
+    "href": "session_5/session_5.html#merge-with-all-true",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all = TRUE",
+    "text": "merge() with all = TRUE\n\nmerged_data &lt;- merge(left, right, by = 'id', all = TRUE)\n\n\nall = TRUE: keeps all people regardless of intersect"
   },
   {
-    "objectID": "session_5/session_5.html#which-will-i-encounter-which-should-i-use",
-    "href": "session_5/session_5.html#which-will-i-encounter-which-should-i-use",
-    "title": "Session 5: Reshaping data",
-    "section": "🙋 Which will I encounter? Which should I use?",
-    "text": "🙋 Which will I encounter? Which should I use?\n\nraw data are typically in wide format\nmany functions for analyzing longitudinal data expect a tall format\nfor these reasons, I’ll focus today on reshaping data from wide to tall"
+    "objectID": "session_5/session_5.html#merge-with-all-true-1",
+    "href": "session_5/session_5.html#merge-with-all-true-1",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all = TRUE",
+    "text": "merge() with all = TRUE\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  1       1    TRUE     NA       NA\n#| 2  2       0    TRUE     NA       NA\n#| 3  3       1    TRUE      1     TRUE\n#| 4  4       0    TRUE      0     TRUE\n#| 5  5       1    TRUE      1     TRUE\n#| 6  6       0    TRUE      0     TRUE\n#| 7  7      NA      NA      1     TRUE\n#| 8  8      NA      NA      0     TRUE"
   },
   {
-    "objectID": "session_5/session_5.html#reshape",
-    "href": "session_5/session_5.html#reshape",
-    "title": "Session 5: Reshaping data",
-    "section": "reshape()",
-    "text": "reshape()\n\nreshape() supports:\n\nreshaping from wide to tall\nreshaping from tall to wide"
+    "objectID": "session_5/session_5.html#merge-with-all-true-2",
+    "href": "session_5/session_5.html#merge-with-all-true-2",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all = TRUE",
+    "text": "merge() with all = TRUE\n\nVenn diagram:"
   },
   {
-    "objectID": "session_5/session_5.html#nhanes_wide",
-    "href": "session_5/session_5.html#nhanes_wide",
-    "title": "Session 5: Reshaping data",
-    "section": "nhanes_wide",
-    "text": "nhanes_wide\n\na reminder of what nhanes_wide looks like:\n\n\nnhanes_wide |&gt; head()\n#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3\n#| 1 130378     135      98     131      96     132      94\n#| 2 130379     121      84     117      76     113      76\n#| 3 130380     111      79     112      80     104      76\n#| 7 130384      NA      NA      NA      NA      NA      NA\n#| 8 130385      NA      NA      NA      NA      NA      NA\n#| 9 130386     110      72     120      74     115      75"
+    "objectID": "session_5/session_5.html#merge-with-all.x-true",
+    "href": "session_5/session_5.html#merge-with-all.x-true",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all.x = TRUE",
+    "text": "merge() with all.x = TRUE\n\nmerged_data &lt;- merge(left, right, by = 'id', all.x = TRUE)\n\n\nall.x = TRUE: keeps people who are in the left data, regardless of whether they are in the right data\n\n\n\n\n\n\n\nWarning\n\n\nDo not include the all argument when using all.x."
   },
   {
-    "objectID": "session_5/session_5.html#reshape-1",
-    "href": "session_5/session_5.html#reshape-1",
-    "title": "Session 5: Reshaping data",
-    "section": "reshape()",
-    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )"
+    "objectID": "session_5/session_5.html#merge-with-all.x-true-1",
+    "href": "session_5/session_5.html#merge-with-all.x-true-1",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all.x = TRUE",
+    "text": "merge() with all.x = TRUE\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  1       1    TRUE     NA       NA\n#| 2  2       0    TRUE     NA       NA\n#| 3  3       1    TRUE      1     TRUE\n#| 4  4       0    TRUE      0     TRUE\n#| 5  5       1    TRUE      1     TRUE\n#| 6  6       0    TRUE      0     TRUE"
   },
   {
-    "objectID": "session_5/session_5.html#reshape-2",
-    "href": "session_5/session_5.html#reshape-2",
-    "title": "Session 5: Reshaping data",
-    "section": "reshape()",
-    "text": "reshape()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#|            seqn sequence bpxosy bpxodi\n#| 130378.1 130378        1    135     98\n#| 130379.1 130379        1    121     84\n#| 130380.1 130380        1    111     79\n#| 130384.1 130384        1     NA     NA\n#| 130385.1 130385        1     NA     NA\n#| 130386.1 130386        1    110     72"
+    "objectID": "session_5/session_5.html#merge-with-all.x-true-2",
+    "href": "session_5/session_5.html#merge-with-all.x-true-2",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all.x = TRUE",
+    "text": "merge() with all.x = TRUE"
   },
   {
-    "objectID": "session_5/session_5.html#reshape-3",
-    "href": "session_5/session_5.html#reshape-3",
-    "title": "Session 5: Reshaping data",
-    "section": "reshape()",
-    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\nnhanes_wide: the wide data"
+    "objectID": "session_5/session_5.html#merge-with-all.y-true",
+    "href": "session_5/session_5.html#merge-with-all.y-true",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all.y = TRUE",
+    "text": "merge() with all.y = TRUE\n\nmerged_data looks like this:\n\n\nmerged_data &lt;- merge(left, right, by = 'id', all.y = TRUE)\n\n\nall.y = TRUE: keeps people who are in the right data, regardless of whether they are in the left data\n\n\n\n\n\n\n\nWarning\n\n\nDo not include the all argument when using all.y."
   },
   {
-    "objectID": "session_5/session_5.html#reshape-4",
-    "href": "session_5/session_5.html#reshape-4",
-    "title": "Session 5: Reshaping data",
-    "section": "reshape()",
-    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\ndirection: the direction to reshape to (wide or long)"
+    "objectID": "session_5/session_5.html#merge-with-all.y-true-1",
+    "href": "session_5/session_5.html#merge-with-all.y-true-1",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all.y = TRUE",
+    "text": "merge() with all.y = TRUE\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  3       1    TRUE      1     TRUE\n#| 2  4       0    TRUE      0     TRUE\n#| 3  5       1    TRUE      1     TRUE\n#| 4  6       0    TRUE      0     TRUE\n#| 5  7      NA      NA      1     TRUE\n#| 6  8      NA      NA      0     TRUE"
   },
   {
-    "objectID": "session_5/session_5.html#reshape-5",
-    "href": "session_5/session_5.html#reshape-5",
-    "title": "Session 5: Reshaping data",
-    "section": "reshape()",
-    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\nvarying: a vector of the repeated-measurement variables\nhere, varying is the systolic and diastolic variables\nI’m using grep() to search for them"
+    "objectID": "session_5/session_5.html#merge-with-all.ytrue",
+    "href": "session_5/session_5.html#merge-with-all.ytrue",
+    "title": "Session 4: Merging data",
+    "section": "merge() with all.y=TRUE",
+    "text": "merge() with all.y=TRUE\n\nVenn diagram:"
   },
   {
-    "objectID": "session_5/session_5.html#reshape-6",
-    "href": "session_5/session_5.html#reshape-6",
-    "title": "Session 5: Reshaping data",
-    "section": "reshape()",
-    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\nI could have alternatively just typed out all 6 variables:\n\n\nvarying = c('bpxosy1', 'bpxosy2', 'bpxosy3',\n            'bpxodi1', 'bpxodi2', 'bpxodi3')"
+    "objectID": "session_5/session_5.html#which-argument-should-i-use",
+    "href": "session_5/session_5.html#which-argument-should-i-use",
+    "title": "Session 4: Merging data",
+    "section": "🙋 Which argument should I use?",
+    "text": "🙋 Which argument should I use?\n\nit really depends on your use case\nbut, it is often the case that there is a data set that we might think of as being the primary data set\nit is conventional to put that data set on the left\nfor that reason, I often use all.x = TRUE"
   },
   {
-    "objectID": "session_5/session_5.html#reshape-7",
-    "href": "session_5/session_5.html#reshape-7",
-    "title": "Session 5: Reshaping data",
-    "section": "reshape()",
-    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\nsep: the character string that separates the name stubs from the numeric ending\nfor example, if the variable names were systolic_1, diastolic_1, and so forth, then sep would be '_'"
+    "objectID": "session_5/session_5.html#merge-with-piping",
+    "href": "session_5/session_5.html#merge-with-piping",
+    "title": "Session 4: Merging data",
+    "section": "merge() with piping",
+    "text": "merge() with piping\n\nmerged_data &lt;- merge(left, right, by = 'id', all.x = TRUE)\n\n\nequivalently, with piping:\n\n\nmerged_data &lt;- left |&gt; \n  merge(right, by = 'id', all.x = TRUE)\n\n\n\nThis is just an example. You could use different types of merges, such as all = TRUE."
   },
   {
-    "objectID": "session_5/session_5.html#reshape-8",
-    "href": "session_5/session_5.html#reshape-8",
-    "title": "Session 5: Reshaping data",
-    "section": "reshape()",
-    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\ntimevar: the desired name for the time variable in the resulting tall data\nthis is optional and defaults to time"
+    "objectID": "session_5/session_5.html#more-than-two-data-sets",
+    "href": "session_5/session_5.html#more-than-two-data-sets",
+    "title": "Session 4: Merging data",
+    "section": "More than two data sets",
+    "text": "More than two data sets\n\nto merge all three data sets:\n\n\nmerged_data &lt;- merge(left, right, by = 'id', all.x = TRUE)\nmerged_data &lt;- merge(merged_data, third, by = 'id', all.x = TRUE)\n\n\nnotice that merged_data is the left data in the second merge()\n\n\n\nThis is just an example. You could use different types of merges, such as all = TRUE."
   },
   {
-    "objectID": "session_5/session_5.html#reshape-9",
-    "href": "session_5/session_5.html#reshape-9",
-    "title": "Session 5: Reshaping data",
-    "section": "reshape()",
-    "text": "reshape()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  reshape(\n    direction = 'long',\n    varying = grep('^bpx', names(nhanes_wide), value = TRUE),\n    sep = '',\n    timevar = 'sequence',\n    idvar = 'seqn'\n  )\n\n\nidvar: the identifying variable or variables in the wide data\nthis is optional\nif idvar is not specified, reshape() will add an id variable"
+    "objectID": "session_5/session_5.html#more-than-two-data-sets-with-piping",
+    "href": "session_5/session_5.html#more-than-two-data-sets-with-piping",
+    "title": "Session 4: Merging data",
+    "section": "More than two data sets, with piping",
+    "text": "More than two data sets, with piping\n\npiping to merge all three data sets:\n\n\nmerged_data &lt;- left |&gt; \n  merge(right, by = 'id', all.x = TRUE) |&gt;\n  merge(third, by = 'id', all.x = TRUE) \n\n\nI think this is a good example of the power of piping 😊\n\n\n\nThis is just an example. You could use different types of merges, such as all = TRUE."
   },
   {
-    "objectID": "session_5/session_5.html#reshape-10",
-    "href": "session_5/session_5.html#reshape-10",
-    "title": "Session 5: Reshaping data",
-    "section": "reshape()",
-    "text": "reshape()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#|            seqn sequence bpxosy bpxodi\n#| 130378.1 130378        1    135     98\n#| 130379.1 130379        1    121     84\n#| 130380.1 130380        1    111     79\n#| 130384.1 130384        1     NA     NA\n#| 130385.1 130385        1     NA     NA\n#| 130386.1 130386        1    110     72"
+    "objectID": "session_5/session_5.html#more-than-two-data-sets-with-piping-1",
+    "href": "session_5/session_5.html#more-than-two-data-sets-with-piping-1",
+    "title": "Session 4: Merging data",
+    "section": "More than two data sets, with piping",
+    "text": "More than two data sets, with piping\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right drinking in_third\n#| 1  1       1    TRUE     NA       NA        1     TRUE\n#| 2  2       0    TRUE     NA       NA        0     TRUE\n#| 3  3       1    TRUE      1     TRUE        1     TRUE\n#| 4  4       0    TRUE      0     TRUE        0     TRUE\n#| 5  5       1    TRUE      1     TRUE        1     TRUE\n#| 6  6       0    TRUE      0     TRUE        0     TRUE"
   },
   {
     "objectID": "session_5/session_5.html#exercise-1-1",
     "href": "session_5/session_5.html#exercise-1-1",
-    "title": "Session 5: Reshaping data",
+    "title": "Session 4: Merging data",
     "section": "Exercise 1",
-    "text": "Exercise 1\n\nDownload the vaccination data from the the series website, and load it into RStudio by selecting File &gt; Open or by selecting the open icon. Copy and paste the code to the top of a new script.\nExamine the data using View() or head() or names().\n\n\n\nThe data are from California Health and Human Services. Other versions of the data are available here. The version on the series website is a modified version of the 2019—2023 data."
+    "text": "Exercise 1\n\nDownload the demographic and measurement data files from the series website. Load each file into RStudio by selecting File &gt; Open or by selecting the open icon. Copy and paste the code to the top of a new script."
   },
   {
     "objectID": "session_5/session_5.html#exercise-1-2",
     "href": "session_5/session_5.html#exercise-1-2",
-    "title": "Session 5: Reshaping data",
+    "title": "Session 4: Merging data",
     "section": "Exercise 1",
-    "text": "Exercise 1\n\nUse reshape() to reshape the data to tall (long) format. Use the following arguments: direction, varying, sep, timevar (optional), and idvar (optional).\nExamine the reshaped data using View() or head() or names()."
+    "text": "Exercise 1\n\nUse merge() to merge the demographic and measurement data by the seqn variable, treating the demographic data as the left data, and only keeping individuals in the left data. You can name the merged data anything you want. Use nrow() to check the number of rows of the new data and the number of rows of the demo data."
   },
   {
-    "objectID": "session_5/session_5.html#tidyr",
-    "href": "session_5/session_5.html#tidyr",
-    "title": "Session 5: Reshaping data",
-    "section": "tidyr",
-    "text": "tidyr\n\ntidyr is a core package in the tidyverse\nit includes functions for reshaping data and dealing with missing values"
+    "objectID": "session_5/session_5.html#merging-in-dplyr",
+    "href": "session_5/session_5.html#merging-in-dplyr",
+    "title": "Session 4: Merging data",
+    "section": "Merging in dplyr",
+    "text": "Merging in dplyr\n\nas mentioned last week, dplyr has four merge functions:\n\ninner_join()\nfull_join()\nleft_join()\nright_join()"
   },
   {
-    "objectID": "session_5/session_5.html#reshaping-using-tidyr",
-    "href": "session_5/session_5.html#reshaping-using-tidyr",
-    "title": "Session 5: Reshaping data",
-    "section": "Reshaping using tidyr",
-    "text": "Reshaping using tidyr\n\ntidyr has two functions for reshaping data:\n\npivot_longer(): to reshape from wide to tall\npivot_wide(): to reshape from tall to wide"
+    "objectID": "session_5/session_5.html#inner_join",
+    "href": "session_5/session_5.html#inner_join",
+    "title": "Session 4: Merging data",
+    "section": "inner_join()",
+    "text": "inner_join()\n\nmerged_data &lt;- inner_join(left, right, by = 'id')\n\n\nthis is equivalent to all = FALSE in merge()"
   },
   {
-    "objectID": "session_5/session_5.html#reshaping-using-tidyr-1",
-    "href": "session_5/session_5.html#reshaping-using-tidyr-1",
-    "title": "Session 5: Reshaping data",
-    "section": "Reshaping using tidyr",
-    "text": "Reshaping using tidyr\n\nacknowledging that reshape() can be confusing… I actually find the tidyr functions to be even more confusing 🤦\nyou might feel differently!\nas I stressed in Session 2, I want to show you options"
+    "objectID": "session_5/session_5.html#inner_join-1",
+    "href": "session_5/session_5.html#inner_join-1",
+    "title": "Session 4: Merging data",
+    "section": "inner_join()",
+    "text": "inner_join()\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  3       1    TRUE      1     TRUE\n#| 2  4       0    TRUE      0     TRUE\n#| 3  5       1    TRUE      1     TRUE\n#| 4  6       0    TRUE      0     TRUE"
   },
   {
-    "objectID": "session_5/session_5.html#nhanes_wide-1",
-    "href": "session_5/session_5.html#nhanes_wide-1",
-    "title": "Session 5: Reshaping data",
-    "section": "nhanes_wide",
-    "text": "nhanes_wide\n\na reminder of what nhanes_wide looks like:\n\n\nnhanes_wide |&gt; head()\n#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3\n#| 1 130378     135      98     131      96     132      94\n#| 2 130379     121      84     117      76     113      76\n#| 3 130380     111      79     112      80     104      76\n#| 7 130384      NA      NA      NA      NA      NA      NA\n#| 8 130385      NA      NA      NA      NA      NA      NA\n#| 9 130386     110      72     120      74     115      75"
+    "objectID": "session_5/session_5.html#inner_join-2",
+    "href": "session_5/session_5.html#inner_join-2",
+    "title": "Session 4: Merging data",
+    "section": "inner_join()",
+    "text": "inner_join()\n\nVenn diagram:"
   },
   {
-    "objectID": "session_5/session_5.html#pivot_longer",
-    "href": "session_5/session_5.html#pivot_longer",
-    "title": "Session 5: Reshaping data",
-    "section": "pivot_longer()",
-    "text": "pivot_longer()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  pivot_longer(\n    cols = starts_with('bpxo'),\n    names_sep = -1,\n    names_to = c('.value', 'sequence')\n  )"
+    "objectID": "session_5/session_5.html#full_join",
+    "href": "session_5/session_5.html#full_join",
+    "title": "Session 4: Merging data",
+    "section": "full_join()",
+    "text": "full_join()\n\nmerged_data &lt;- full_join(left, right, by = 'id')\n\n\nthis is equivalent to all = TRUE in merge()"
   },
   {
-    "objectID": "session_5/session_5.html#pivot_longer-1",
-    "href": "session_5/session_5.html#pivot_longer-1",
-    "title": "Session 5: Reshaping data",
-    "section": "pivot_longer()",
-    "text": "pivot_longer()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#| # A tibble: 6 × 4\n#|     seqn sequence bpxosy bpxodi\n#|    &lt;dbl&gt; &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;\n#| 1 130378 1           135     98\n#| 2 130378 2           131     96\n#| 3 130378 3           132     94\n#| 4 130379 1           121     84\n#| 5 130379 2           117     76\n#| 6 130379 3           113     76"
+    "objectID": "session_5/session_5.html#full_join-1",
+    "href": "session_5/session_5.html#full_join-1",
+    "title": "Session 4: Merging data",
+    "section": "full_join()",
+    "text": "full_join()\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  1       1    TRUE     NA       NA\n#| 2  2       0    TRUE     NA       NA\n#| 3  3       1    TRUE      1     TRUE\n#| 4  4       0    TRUE      0     TRUE\n#| 5  5       1    TRUE      1     TRUE\n#| 6  6       0    TRUE      0     TRUE\n#| 7  7      NA      NA      1     TRUE\n#| 8  8      NA      NA      0     TRUE"
   },
   {
-    "objectID": "session_5/session_5.html#pivot_longer-2",
-    "href": "session_5/session_5.html#pivot_longer-2",
-    "title": "Session 5: Reshaping data",
-    "section": "pivot_longer()",
-    "text": "pivot_longer()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  pivot_longer(\n    cols = starts_with('bpxo'),\n    names_sep = -1,\n    names_to = c('.value', 'sequence')\n  )\n\n\ncols: a vector of the repeated-measurement variables\nhere, cols is the systolic and diastolic variables\nI’m using starts_with() to search for them\nI could have alternatively just typed them all out"
+    "objectID": "session_5/session_5.html#full_join-2",
+    "href": "session_5/session_5.html#full_join-2",
+    "title": "Session 4: Merging data",
+    "section": "full_join()",
+    "text": "full_join()\n\nVenn diagram:"
   },
   {
-    "objectID": "session_5/session_5.html#pivot_longer-3",
-    "href": "session_5/session_5.html#pivot_longer-3",
-    "title": "Session 5: Reshaping data",
-    "section": "pivot_longer()",
-    "text": "pivot_longer()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  pivot_longer(\n    cols = starts_with('bpxo'),\n    names_sep = -1,\n    names_to = c('.value', 'sequence')\n  )\n\n\nnames_sep: the character string that separates the variable-name beginnings with the numeric ending\nwhy -1? 🤦\npivot_longer() doesn’t support names_sep = ''\nnames_sep = -1 is a way around that"
+    "objectID": "session_5/session_5.html#left_join",
+    "href": "session_5/session_5.html#left_join",
+    "title": "Session 4: Merging data",
+    "section": "left_join()",
+    "text": "left_join()\n\nmerged_data &lt;- left_join(left, right, by = 'id')\n\n\nthis is equivalent to all.x = TRUE in merge()"
   },
   {
-    "objectID": "session_5/session_5.html#pivot_longer-4",
-    "href": "session_5/session_5.html#pivot_longer-4",
-    "title": "Session 5: Reshaping data",
-    "section": "pivot_longer()",
-    "text": "pivot_longer()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  pivot_longer(\n    cols = starts_with('bpxo'),\n    names_sep = -1,\n    names_to = c('.value', 'sequence')\n  )\n\n\nnames_to: spells out the components of the variables in the wide data, like:\n\nbpxosy1, which you can think of as bpxosy + 1\nbpxodi3, which you can think of as bpxodi + 3"
+    "objectID": "session_5/session_5.html#left_join-1",
+    "href": "session_5/session_5.html#left_join-1",
+    "title": "Session 4: Merging data",
+    "section": "left_join()",
+    "text": "left_join()\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  1       1    TRUE     NA       NA\n#| 2  2       0    TRUE     NA       NA\n#| 3  3       1    TRUE      1     TRUE\n#| 4  4       0    TRUE      0     TRUE\n#| 5  5       1    TRUE      1     TRUE\n#| 6  6       0    TRUE      0     TRUE"
   },
   {
-    "objectID": "session_5/session_5.html#pivot_longer-5",
-    "href": "session_5/session_5.html#pivot_longer-5",
-    "title": "Session 5: Reshaping data",
-    "section": "pivot_longer()",
-    "text": "pivot_longer()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  pivot_longer(\n    cols = starts_with('bpxo'),\n    names_sep = -1,\n    names_to = c('.value', 'sequence')\n  )\n\n\nnames_to:\n\n'.value': all the bpxosy and bpxodi values\n'sequence': the 1 in bpxosy1, …, and the 3 in bpxodi3"
+    "objectID": "session_5/session_5.html#left_join-2",
+    "href": "session_5/session_5.html#left_join-2",
+    "title": "Session 4: Merging data",
+    "section": "left_join()",
+    "text": "left_join()\n\nVenn diagram:"
   },
   {
-    "objectID": "session_5/session_5.html#pivot_longer-6",
-    "href": "session_5/session_5.html#pivot_longer-6",
-    "title": "Session 5: Reshaping data",
-    "section": "pivot_longer()",
-    "text": "pivot_longer()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#| # A tibble: 6 × 4\n#|     seqn sequence bpxosy bpxodi\n#|    &lt;dbl&gt; &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;\n#| 1 130378 1           135     98\n#| 2 130378 2           131     96\n#| 3 130378 3           132     94\n#| 4 130379 1           121     84\n#| 5 130379 2           117     76\n#| 6 130379 3           113     76"
+    "objectID": "session_5/session_5.html#right_join",
+    "href": "session_5/session_5.html#right_join",
+    "title": "Session 4: Merging data",
+    "section": "right_join()",
+    "text": "right_join()\n\nmerged_data &lt;- right_join(left, right, by = 'id')\n\n\nthis is equivalent to all.y = TRUE in merge()"
+  },
+  {
+    "objectID": "session_5/session_5.html#right_join-1",
+    "href": "session_5/session_5.html#right_join-1",
+    "title": "Session 4: Merging data",
+    "section": "right_join()",
+    "text": "right_join()\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right\n#| 1  3       1    TRUE      1     TRUE\n#| 2  4       0    TRUE      0     TRUE\n#| 3  5       1    TRUE      1     TRUE\n#| 4  6       0    TRUE      0     TRUE\n#| 5  7      NA      NA      1     TRUE\n#| 6  8      NA      NA      0     TRUE"
+  },
+  {
+    "objectID": "session_5/session_5.html#right_join-2",
+    "href": "session_5/session_5.html#right_join-2",
+    "title": "Session 4: Merging data",
+    "section": "right_join()",
+    "text": "right_join()\n\nVenn diagram:"
+  },
+  {
+    "objectID": "session_5/session_5.html#with-piping",
+    "href": "session_5/session_5.html#with-piping",
+    "title": "Session 4: Merging data",
+    "section": "With piping",
+    "text": "With piping\n\nmerged_data &lt;- left_join(left, right, by = 'id')\n\n\nequivalently, with piping:\n\n\nmerged_data &lt;- left |&gt; \n  left_join(right, by = 'id')\n\n\n\nThis is just an example. You could use a different type of merge."
+  },
+  {
+    "objectID": "session_5/session_5.html#more-than-two-data-sets-1",
+    "href": "session_5/session_5.html#more-than-two-data-sets-1",
+    "title": "Session 4: Merging data",
+    "section": "More than two data sets",
+    "text": "More than two data sets\n\nto merge all three data sets:\n\n\nmerged_data &lt;- left_join(left, right, by = 'id')\nmerged_data &lt;- left_join(merged_data, third, by = 'id')\n\n\nnotice that merged_data is the left data in the second left_join()\n\n\n\nThis is just an example. You could use a different type of merge."
+  },
+  {
+    "objectID": "session_5/session_5.html#more-than-two-data-sets-with-piping-2",
+    "href": "session_5/session_5.html#more-than-two-data-sets-with-piping-2",
+    "title": "Session 4: Merging data",
+    "section": "More than two data sets, with piping",
+    "text": "More than two data sets, with piping\n\npiping to merge all three data sets:\n\n\nmerged_data &lt;- left |&gt; \n  left_join(right, by = 'id') |&gt;\n  left_join(third, by = 'id') \n\n\n\nThis is just an example. You could use a different type of merge."
+  },
+  {
+    "objectID": "session_5/session_5.html#more-than-two-data-sets-with-piping-3",
+    "href": "session_5/session_5.html#more-than-two-data-sets-with-piping-3",
+    "title": "Session 4: Merging data",
+    "section": "More than two data sets, with piping",
+    "text": "More than two data sets, with piping\n\nmerged_data looks like this:\n\n\nmerged_data\n#|   id smoking in_left cancer in_right drinking in_third\n#| 1  1       1    TRUE     NA       NA        1     TRUE\n#| 2  2       0    TRUE     NA       NA        0     TRUE\n#| 3  3       1    TRUE      1     TRUE        1     TRUE\n#| 4  4       0    TRUE      0     TRUE        0     TRUE\n#| 5  5       1    TRUE      1     TRUE        1     TRUE\n#| 6  6       0    TRUE      0     TRUE        0     TRUE"
   },
   {
     "objectID": "session_5/session_5.html#exercise-2-1",
     "href": "session_5/session_5.html#exercise-2-1",
-    "title": "Session 5: Reshaping data",
+    "title": "Session 4: Merging data",
     "section": "Exercise 2",
-    "text": "Exercise 2\n\nUse pivot_longer() to reshape the vaccination data to tall (long) format.\nExamine the reshaped data using View() or head() or names()."
+    "text": "Exercise 2\n\nUse left_join() to merge the demographic and measurement data by the seqn variable, treating the demographic data as the left data, and only keeping individuals in the left data. You can name the merged data anything you want. Use nrow() to check the number of rows of the new data and the number of rows of the demo data."
+  },
+  {
+    "objectID": "session_5/session_5.html#summary-table-1",
+    "href": "session_5/session_5.html#summary-table-1",
+    "title": "Session 4: Merging data",
+    "section": "Summary table",
+    "text": "Summary table\n\na summary table of merging in R:\n\n\n\n\ninclude\nbase R\ndplyr\n\n\n\n\nintersect\nall = FALSE\ninner_join()\n\n\nunion\nall = TRUE\nfull_join()\n\n\nleft\nall.x = TRUE\nleft_join()\n\n\nright\nall.y = TRUE\nright_join()"
   }
 ]

@@ -1047,10 +1047,11 @@ Yea-Hung Chen, PhD, MS
 <li>that strategy can be combined with <strong><code>within()</code></strong> and piping:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-hidden="true" tabindex="-1"></a>nhanes <span class="ot">&lt;-</span> nhanes <span class="sc">|&gt;</span> <span class="fu">within</span>({</span>
-<span id="cb50-2"><a aria-hidden="true" tabindex="-1"></a>  ltpa_vigorous <span class="ot">&lt;-</span> pad820</span>
-<span id="cb50-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">is.na</span>(ltpa_vigorous) <span class="ot">&lt;-</span> pad820 <span class="sc">==</span> <span class="dv">7777</span> <span class="sc">|</span> pad820 <span class="sc">==</span> <span class="dv">9999</span></span>
-<span id="cb50-4"><a aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-hidden="true" tabindex="-1"></a>nhanes <span class="ot">&lt;-</span> nhanes <span class="sc">|&gt;</span></span>
+<span id="cb50-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">within</span>({</span>
+<span id="cb50-3"><a aria-hidden="true" tabindex="-1"></a>    ltpa_vigorous <span class="ot">&lt;-</span> pad820</span>
+<span id="cb50-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="fu">is.na</span>(ltpa_vigorous) <span class="ot">&lt;-</span> pad820 <span class="sc">==</span> <span class="dv">7777</span> <span class="sc">|</span> pad820 <span class="sc">==</span> <span class="dv">9999</span></span>
+<span id="cb50-5"><a aria-hidden="true" tabindex="-1"></a>  })</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="defining-missing-values-2" class="slide level2">

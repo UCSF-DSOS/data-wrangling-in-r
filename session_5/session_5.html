@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.10.19">
 
   <meta name="author" content="Yea-Hung Chen, PhD, MS">
-  <title>Data Wrangling in R – Session 5: Reshaping data</title>
+  <title>Data Wrangling in R – Session 4: Merging data</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -201,7 +201,7 @@
     <div class="slides">
 
 <section id="title-slide" data-state="hide-menubar" class="quarto-title-block center">
-  <h1 class="title">Session 5: Reshaping data</h1>
+  <h1 class="title">Session 4: Merging data</h1>
   <p class="subtitle">Data Wrangling in R</p>
 
 <div class="quarto-title-authors">
@@ -215,273 +215,372 @@ Yea-Hung Chen, PhD, MS
     </div>
 </div>
 
-  <p class="date">Friday, March 5, 2027</p>
+  <p class="date">Friday, February 26, 2027</p>
 </section>
 <section>
-<section id="wide-versus-tall" class="title-slide slide level1 center" data-stack-name="Wide versus tall">
-<h1>Wide versus tall</h1>
+<section id="setup-for-examples" class="title-slide slide level1 center" data-stack-name="Setup for examples">
+<h1>Setup for examples</h1>
 
 </section>
-<section id="wide-data" class="slide level2">
-<h2>Wide data</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_wide <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
-<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3</span></span>
-<span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1 130378     135      98     131      96     132      94</span></span>
-<span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2 130379     121      84     117      76     113      76</span></span>
-<span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3 130380     111      79     112      80     104      76</span></span>
-<span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7 130384      NA      NA      NA      NA      NA      NA</span></span>
-<span id="cb1-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8 130385      NA      NA      NA      NA      NA      NA</span></span>
-<span id="cb1-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9 130386     110      72     120      74     115      75</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ul>
-<li>these data are in a <strong>wide</strong> format, meaning that:
-<ul>
-<li><strong>each row = one person</strong></li>
-<li>repeated measurements are recorded in additional columns, making the data wide</li>
-</ul></li>
-</ul>
-</section>
-<section id="tall-data" class="slide level2">
-<h2>Tall data</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
-<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|     seqn sequence bpxosy bpxodi</span></span>
-<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1 130378        1    135     98</span></span>
-<span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2 130378        2    131     96</span></span>
-<span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3 130378        3    132     94</span></span>
-<span id="cb2-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4 130379        1    121     84</span></span>
-<span id="cb2-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5 130379        2    117     76</span></span>
-<span id="cb2-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6 130379        3    113     76</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ul>
-<li>these data are in a <strong>tall</strong> format, meaning that:
-<ul>
-<li><strong>each row = one person-time</strong></li>
-<li>repeated measurements are recorded in additional rows, making the data tall</li>
-</ul></li>
-</ul>
-</section>
-<section id="tall-data-1" class="slide level2">
-<h2>Tall data</h2>
-<div class="callout callout-note callout-titled callout-style-default">
+<section id="setup-for-examples-1" class="slide level2">
+<h2>Setup for examples</h2>
+<div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Note</strong></p>
+<p><strong>Tip</strong></p>
 </div>
 <div class="callout-content">
-<p>Everybody else uses the term <strong>long</strong> format.</p>
+<p>Please focus on observing rather than doing for now.</p>
 </div>
 </div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>left <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id=</span><span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">smoking =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">in_left =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>right <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id=</span><span class="dv">3</span><span class="sc">:</span><span class="dv">8</span>, <span class="at">cancer =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">in_right =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="which-will-i-encounter-which-should-i-use" class="slide level2">
-<h2>🙋 Which will I encounter? Which should I use?</h2>
+<section id="setup-for-examples-2" class="slide level2">
+<h2>Setup for examples</h2>
 <ul>
-<li>raw data are <strong>typically in wide format</strong></li>
-<li>many <strong>functions for analyzing longitudinal data expect a tall format</strong></li>
-<li>for these reasons, I’ll focus today on reshaping data from wide to tall</li>
+<li><code>left</code> looks like this:</li>
 </ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>left</span>
+<span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   id smoking in_left</span></span>
+<span id="cb2-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1  1       1    TRUE</span></span>
+<span id="cb2-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2  2       0    TRUE</span></span>
+<span id="cb2-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3  3       1    TRUE</span></span>
+<span id="cb2-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4  4       0    TRUE</span></span>
+<span id="cb2-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5  5       1    TRUE</span></span>
+<span id="cb2-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6  6       0    TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="setup-for-examples-3" class="slide level2">
+<h2>Setup for examples</h2>
+<ul>
+<li><code>right</code> looks like this:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>right</span>
+<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   id cancer in_right</span></span>
+<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1  3      1     TRUE</span></span>
+<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2  4      0     TRUE</span></span>
+<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3  5      1     TRUE</span></span>
+<span id="cb3-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4  6      0     TRUE</span></span>
+<span id="cb3-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5  7      1     TRUE</span></span>
+<span id="cb3-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6  8      0     TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="setup-for-examples-4" class="slide level2">
+<h2>Setup for examples</h2>
+<ul>
+<li>note that <strong>the data do not perfect overlap</strong>:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>left<span class="sc">$</span>id</span>
+<span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| [1] 1 2 3 4 5 6</span></span>
+<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a>right<span class="sc">$</span>id</span>
+<span id="cb4-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| [1] 3 4 5 6 7 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="setup-for-examples-5" class="slide level2">
+<h2>Setup for examples</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>third <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>, <span class="at">drinking =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">in_third =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="setup-for-examples-6" class="slide level2">
+<h2>Setup for examples</h2>
+<ul>
+<li><code>third</code> looks like this:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>third</span>
+<span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   id drinking in_third</span></span>
+<span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1  1        1     TRUE</span></span>
+<span id="cb6-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2  2        0     TRUE</span></span>
+<span id="cb6-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3  3        1     TRUE</span></span>
+<span id="cb6-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4  4        0     TRUE</span></span>
+<span id="cb6-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5  5        1     TRUE</span></span>
+<span id="cb6-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6  6        0     TRUE</span></span>
+<span id="cb6-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7  7        1     TRUE</span></span>
+<span id="cb6-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8  8        0     TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section></section>
 <section>
 <section id="using-base-r" class="title-slide slide level1 center" data-stack-name="Using base R">
 <h1>Using base R</h1>
 
 </section>
-<section id="reshape" class="slide level2">
-<h2><code>reshape()</code></h2>
+<section id="merge" class="slide level2">
+<h2><code>merge()</code></h2>
 <ul>
-<li><code>reshape()</code> supports:
+<li>the merge function in base R, <code>merge()</code>, has three arguments that control which rows should be included in the merge:
 <ul>
-<li>reshaping from wide to tall</li>
-<li>reshaping from tall to wide</li>
+<li><code>all</code></li>
+<li><code>all.x</code></li>
+<li><code>all.y</code></li>
 </ul></li>
+<li>the default value for each of these is <code>FALSE</code></li>
 </ul>
 </section>
-<section id="nhanes_wide" class="slide level2">
-<h2><code>nhanes_wide</code></h2>
-<ul>
-<li>a reminder of what <code>nhanes_wide</code> looks like:</li>
-</ul>
+<section id="merge-with-all-false" class="slide level2">
+<h2><code>merge()</code> with <code>all = FALSE</code></h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_wide <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
-<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3</span></span>
-<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1 130378     135      98     131      96     132      94</span></span>
-<span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2 130379     121      84     117      76     113      76</span></span>
-<span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3 130380     111      79     112      80     104      76</span></span>
-<span id="cb3-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7 130384      NA      NA      NA      NA      NA      NA</span></span>
-<span id="cb3-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8 130385      NA      NA      NA      NA      NA      NA</span></span>
-<span id="cb3-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9 130386     110      72     120      74     115      75</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="reshape-1" class="slide level2">
-<h2><code>reshape()</code></h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="ot">&lt;-</span> nhanes_wide <span class="sc">|&gt;</span></span>
-<span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">reshape</span>(</span>
-<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">direction =</span> <span class="st">'long'</span>,</span>
-<span id="cb4-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">varying =</span> <span class="fu">grep</span>(<span class="st">'^bpx'</span>, <span class="fu">names</span>(nhanes_wide), <span class="at">value =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb4-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">sep =</span> <span class="st">''</span>,</span>
-<span id="cb4-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">timevar =</span> <span class="st">'sequence'</span>,</span>
-<span id="cb4-7"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">idvar =</span> <span class="st">'seqn'</span></span>
-<span id="cb4-8"><a aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="reshape-2" class="slide level2">
-<h2><code>reshape()</code></h2>
-<ul>
-<li><code>nhanes_tall</code> looks like this:</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
-<span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|            seqn sequence bpxosy bpxodi</span></span>
-<span id="cb5-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 130378.1 130378        1    135     98</span></span>
-<span id="cb5-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 130379.1 130379        1    121     84</span></span>
-<span id="cb5-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 130380.1 130380        1    111     79</span></span>
-<span id="cb5-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 130384.1 130384        1     NA     NA</span></span>
-<span id="cb5-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 130385.1 130385        1     NA     NA</span></span>
-<span id="cb5-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 130386.1 130386        1    110     72</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="reshape-3" class="slide level2">
-<h2><code>reshape()</code></h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="ot">&lt;-</span> nhanes_wide <span class="sc">|&gt;</span></span>
-<span id="cb6-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">reshape</span>(</span>
-<span id="cb6-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">direction =</span> <span class="st">'long'</span>,</span>
-<span id="cb6-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">varying =</span> <span class="fu">grep</span>(<span class="st">'^bpx'</span>, <span class="fu">names</span>(nhanes_wide), <span class="at">value =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb6-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">sep =</span> <span class="st">''</span>,</span>
-<span id="cb6-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">timevar =</span> <span class="st">'sequence'</span>,</span>
-<span id="cb6-7"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">idvar =</span> <span class="st">'seqn'</span></span>
-<span id="cb6-8"><a aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">merge</span>(left, right, <span class="at">by =</span> <span class="st">'id'</span>, <span class="at">all =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><code>nhanes_wide</code>: the wide data</li>
+<li>first argument: the left data</li>
+<li>second argument: the right data</li>
+<li><code>by</code>: the linking variable or variables</li>
+<li><code>all = FALSE</code>: keeps <strong>people who are in both data sets</strong></li>
 </ul>
 </section>
-<section id="reshape-4" class="slide level2">
-<h2><code>reshape()</code></h2>
+<section id="merge-with-all-false-1" class="slide level2">
+<h2><code>merge()</code> with <code>all = FALSE</code></h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="ot">&lt;-</span> nhanes_wide <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">reshape</span>(</span>
-<span id="cb7-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">direction =</span> <span class="st">'long'</span>,</span>
-<span id="cb7-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">varying =</span> <span class="fu">grep</span>(<span class="st">'^bpx'</span>, <span class="fu">names</span>(nhanes_wide), <span class="at">value =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb7-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">sep =</span> <span class="st">''</span>,</span>
-<span id="cb7-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">timevar =</span> <span class="st">'sequence'</span>,</span>
-<span id="cb7-7"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">idvar =</span> <span class="st">'seqn'</span></span>
-<span id="cb7-8"><a aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">merge</span>(left, right, <span class="at">by =</span> <span class="st">'id'</span>, <span class="at">all =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><strong><code>direction</code></strong>: the direction to reshape to (<code>wide</code> or <code>long</code>)</li>
-</ul>
-</section>
-<section id="reshape-5" class="slide level2">
-<h2><code>reshape()</code></h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="ot">&lt;-</span> nhanes_wide <span class="sc">|&gt;</span></span>
-<span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">reshape</span>(</span>
-<span id="cb8-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">direction =</span> <span class="st">'long'</span>,</span>
-<span id="cb8-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">varying =</span> <span class="fu">grep</span>(<span class="st">'^bpx'</span>, <span class="fu">names</span>(nhanes_wide), <span class="at">value =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb8-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">sep =</span> <span class="st">''</span>,</span>
-<span id="cb8-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">timevar =</span> <span class="st">'sequence'</span>,</span>
-<span id="cb8-7"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">idvar =</span> <span class="st">'seqn'</span></span>
-<span id="cb8-8"><a aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ul>
-<li><strong><code>varying</code></strong>: a vector of the repeated-measurement variables</li>
-<li>here, <code>varying</code> is the systolic and diastolic variables</li>
-<li>I’m using <code>grep()</code> to search for them</li>
-</ul>
-</section>
-<section id="reshape-6" class="slide level2">
-<h2><code>reshape()</code></h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="ot">&lt;-</span> nhanes_wide <span class="sc">|&gt;</span></span>
-<span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">reshape</span>(</span>
-<span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">direction =</span> <span class="st">'long'</span>,</span>
-<span id="cb9-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">varying =</span> <span class="fu">grep</span>(<span class="st">'^bpx'</span>, <span class="fu">names</span>(nhanes_wide), <span class="at">value =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb9-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">sep =</span> <span class="st">''</span>,</span>
-<span id="cb9-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">timevar =</span> <span class="st">'sequence'</span>,</span>
-<span id="cb9-7"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">idvar =</span> <span class="st">'seqn'</span></span>
-<span id="cb9-8"><a aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ul>
-<li>I could have alternatively just typed out all 6 variables:</li>
+<li><strong><code>all = FALSE</code> is the default</strong>, so the following is equivalent:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>varying <span class="ot">=</span> <span class="fu">c</span>(<span class="st">'bpxosy1'</span>, <span class="st">'bpxosy2'</span>, <span class="st">'bpxosy3'</span>,</span>
-<span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a>            <span class="st">'bpxodi1'</span>, <span class="st">'bpxodi2'</span>, <span class="st">'bpxodi3'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">merge</span>(left, right, <span class="at">by =</span> <span class="st">'id'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="reshape-7" class="slide level2">
-<h2><code>reshape()</code></h2>
+<section id="merge-with-all-false-2" class="slide level2">
+<h2><code>merge()</code> with <code>all = FALSE</code></h2>
+<ul>
+<li><code>merged_data</code> looks like this:</li>
+</ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="ot">&lt;-</span> nhanes_wide <span class="sc">|&gt;</span></span>
-<span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">reshape</span>(</span>
-<span id="cb11-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">direction =</span> <span class="st">'long'</span>,</span>
-<span id="cb11-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">varying =</span> <span class="fu">grep</span>(<span class="st">'^bpx'</span>, <span class="fu">names</span>(nhanes_wide), <span class="at">value =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb11-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">sep =</span> <span class="st">''</span>,</span>
-<span id="cb11-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">timevar =</span> <span class="st">'sequence'</span>,</span>
-<span id="cb11-7"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">idvar =</span> <span class="st">'seqn'</span></span>
-<span id="cb11-8"><a aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>merged_data</span>
+<span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   id smoking in_left cancer in_right</span></span>
+<span id="cb10-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1  3       1    TRUE      1     TRUE</span></span>
+<span id="cb10-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2  4       0    TRUE      0     TRUE</span></span>
+<span id="cb10-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3  5       1    TRUE      1     TRUE</span></span>
+<span id="cb10-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4  6       0    TRUE      0     TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="merge-with-all-false-3" class="slide level2">
+<h2><code>merge()</code> with <code>all = FALSE</code></h2>
+<ul>
+<li>Venn diagram:</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="diagram_intersect.svg" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+</section>
+<section id="merge-with-all-true" class="slide level2">
+<h2><code>merge()</code> with <code>all = TRUE</code></h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">merge</span>(left, right, <span class="at">by =</span> <span class="st">'id'</span>, <span class="at">all =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><strong><code>sep</code></strong>: the character string that <strong>separates</strong> the name stubs from the numeric ending</li>
-<li>for example, if the variable names were <code>systolic_1</code>, <code>diastolic_1</code>, and so forth, then <code>sep</code> would be <code>'_'</code></li>
+<li><code>all = TRUE</code>: keeps <strong>all people</strong> regardless of intersect</li>
 </ul>
 </section>
-<section id="reshape-8" class="slide level2">
-<h2><code>reshape()</code></h2>
+<section id="merge-with-all-true-1" class="slide level2">
+<h2><code>merge()</code> with <code>all = TRUE</code></h2>
+<ul>
+<li><code>merged_data</code> looks like this:</li>
+</ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="ot">&lt;-</span> nhanes_wide <span class="sc">|&gt;</span></span>
-<span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">reshape</span>(</span>
-<span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">direction =</span> <span class="st">'long'</span>,</span>
-<span id="cb12-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">varying =</span> <span class="fu">grep</span>(<span class="st">'^bpx'</span>, <span class="fu">names</span>(nhanes_wide), <span class="at">value =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb12-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">sep =</span> <span class="st">''</span>,</span>
-<span id="cb12-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">timevar =</span> <span class="st">'sequence'</span>,</span>
-<span id="cb12-7"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">idvar =</span> <span class="st">'seqn'</span></span>
-<span id="cb12-8"><a aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>merged_data</span>
+<span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   id smoking in_left cancer in_right</span></span>
+<span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1  1       1    TRUE     NA       NA</span></span>
+<span id="cb12-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2  2       0    TRUE     NA       NA</span></span>
+<span id="cb12-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3  3       1    TRUE      1     TRUE</span></span>
+<span id="cb12-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4  4       0    TRUE      0     TRUE</span></span>
+<span id="cb12-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5  5       1    TRUE      1     TRUE</span></span>
+<span id="cb12-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6  6       0    TRUE      0     TRUE</span></span>
+<span id="cb12-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7  7      NA      NA      1     TRUE</span></span>
+<span id="cb12-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8  8      NA      NA      0     TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="merge-with-all-true-2" class="slide level2">
+<h2><code>merge()</code> with <code>all = TRUE</code></h2>
+<ul>
+<li>Venn diagram:</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="diagram_union.svg" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+</section>
+<section id="merge-with-all.x-true" class="slide level2">
+<h2><code>merge()</code> with <code>all.x = TRUE</code></h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">merge</span>(left, right, <span class="at">by =</span> <span class="st">'id'</span>, <span class="at">all.x =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><strong><code>timevar</code></strong>: the desired name for the time variable in the resulting tall data</li>
-<li>this is <strong>optional</strong> and defaults to <code>time</code></li>
+<li><code>all.x = TRUE</code>: keeps <strong>people who are in the left data</strong>, regardless of whether they are in the right data</li>
 </ul>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Warning</strong></p>
+</div>
+<div class="callout-content">
+<p>Do not include the <code>all</code> argument when using <code>all.x</code>.</p>
+</div>
+</div>
+</div>
 </section>
-<section id="reshape-9" class="slide level2">
-<h2><code>reshape()</code></h2>
+<section id="merge-with-all.x-true-1" class="slide level2">
+<h2><code>merge()</code> with <code>all.x = TRUE</code></h2>
+<ul>
+<li><code>merged_data</code> looks like this:</li>
+</ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="ot">&lt;-</span> nhanes_wide <span class="sc">|&gt;</span></span>
-<span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">reshape</span>(</span>
-<span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">direction =</span> <span class="st">'long'</span>,</span>
-<span id="cb13-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">varying =</span> <span class="fu">grep</span>(<span class="st">'^bpx'</span>, <span class="fu">names</span>(nhanes_wide), <span class="at">value =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb13-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">sep =</span> <span class="st">''</span>,</span>
-<span id="cb13-6"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">timevar =</span> <span class="st">'sequence'</span>,</span>
-<span id="cb13-7"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">idvar =</span> <span class="st">'seqn'</span></span>
-<span id="cb13-8"><a aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>merged_data</span>
+<span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   id smoking in_left cancer in_right</span></span>
+<span id="cb14-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1  1       1    TRUE     NA       NA</span></span>
+<span id="cb14-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2  2       0    TRUE     NA       NA</span></span>
+<span id="cb14-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3  3       1    TRUE      1     TRUE</span></span>
+<span id="cb14-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4  4       0    TRUE      0     TRUE</span></span>
+<span id="cb14-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5  5       1    TRUE      1     TRUE</span></span>
+<span id="cb14-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6  6       0    TRUE      0     TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="merge-with-all.x-true-2" class="slide level2">
+<h2><code>merge()</code> with <code>all.x = TRUE</code></h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="diagram_left.svg" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+</section>
+<section id="merge-with-all.y-true" class="slide level2">
+<h2><code>merge()</code> with <code>all.y = TRUE</code></h2>
+<ul>
+<li><code>merged_data</code> looks like this:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">merge</span>(left, right, <span class="at">by =</span> <span class="st">'id'</span>, <span class="at">all.y =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><strong><code>idvar</code></strong>: the identifying variable or variables in the wide data</li>
-<li>this is <strong>optional</strong></li>
-<li>if <code>idvar</code> is not specified, <code>reshape()</code> will add an <code>id</code> variable</li>
+<li><code>all.y = TRUE</code>: keeps <strong>people who are in the right data</strong>, regardless of whether they are in the left data</li>
+</ul>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Warning</strong></p>
+</div>
+<div class="callout-content">
+<p>Do not include the <code>all</code> argument when using <code>all.y</code>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="merge-with-all.y-true-1" class="slide level2">
+<h2><code>merge()</code> with <code>all.y = TRUE</code></h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a>merged_data</span>
+<span id="cb16-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   id smoking in_left cancer in_right</span></span>
+<span id="cb16-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1  3       1    TRUE      1     TRUE</span></span>
+<span id="cb16-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2  4       0    TRUE      0     TRUE</span></span>
+<span id="cb16-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3  5       1    TRUE      1     TRUE</span></span>
+<span id="cb16-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4  6       0    TRUE      0     TRUE</span></span>
+<span id="cb16-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5  7      NA      NA      1     TRUE</span></span>
+<span id="cb16-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6  8      NA      NA      0     TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="merge-with-all.ytrue" class="slide level2">
+<h2><code>merge()</code> with <code>all.y=TRUE</code></h2>
+<ul>
+<li>Venn diagram:</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="diagram_right.svg" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+</section>
+<section id="which-argument-should-i-use" class="slide level2">
+<h2>🙋 Which argument should I use?</h2>
+<ul>
+<li>it really <strong>depends on your use case</strong></li>
+<li>but, it is often the case that there is a data set that we might think of as being the primary data set</li>
+<li>it is conventional to put that data set on the left</li>
+<li>for that reason, <strong>I often use <code>all.x = TRUE</code></strong></li>
 </ul>
 </section>
-<section id="reshape-10" class="slide level2">
-<h2><code>reshape()</code></h2>
+<section id="merge-with-piping" class="slide level2">
+<h2><code>merge()</code> with piping</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">merge</span>(left, right, <span class="at">by =</span> <span class="st">'id'</span>, <span class="at">all.x =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
-<li><code>nhanes_tall</code> looks like this:</li>
+<li>equivalently, with piping:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
-<span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|            seqn sequence bpxosy bpxodi</span></span>
-<span id="cb14-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 130378.1 130378        1    135     98</span></span>
-<span id="cb14-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 130379.1 130379        1    121     84</span></span>
-<span id="cb14-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 130380.1 130380        1    111     79</span></span>
-<span id="cb14-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 130384.1 130384        1     NA     NA</span></span>
-<span id="cb14-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 130385.1 130385        1     NA     NA</span></span>
-<span id="cb14-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 130386.1 130386        1    110     72</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> left <span class="sc">|&gt;</span> </span>
+<span id="cb18-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">merge</span>(right, <span class="at">by =</span> <span class="st">'id'</span>, <span class="at">all.x =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+
+<aside><div>
+<p>This is just an example. You could use different types of merges, such as <code>all = TRUE</code>.</p>
+</div></aside></section>
+<section id="more-than-two-data-sets" class="slide level2">
+<h2>More than two data sets</h2>
+<ul>
+<li>to merge <strong>all three</strong> data sets:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">merge</span>(left, right, <span class="at">by =</span> <span class="st">'id'</span>, <span class="at">all.x =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">merge</span>(merged_data, third, <span class="at">by =</span> <span class="st">'id'</span>, <span class="at">all.x =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>notice that <code>merged_data</code> is the left data in the second <code>merge()</code></li>
+</ul>
+
+<aside><div>
+<p>This is just an example. You could use different types of merges, such as <code>all = TRUE</code>.</p>
+</div></aside></section>
+<section id="more-than-two-data-sets-with-piping" class="slide level2">
+<h2>More than two data sets, with piping</h2>
+<ul>
+<li>piping to merge all three data sets:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> left <span class="sc">|&gt;</span> </span>
+<span id="cb20-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">merge</span>(right, <span class="at">by =</span> <span class="st">'id'</span>, <span class="at">all.x =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb20-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">merge</span>(third, <span class="at">by =</span> <span class="st">'id'</span>, <span class="at">all.x =</span> <span class="cn">TRUE</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>I think this is a good example of the power of piping 😊</li>
+</ul>
+
+<aside><div>
+<p>This is just an example. You could use different types of merges, such as <code>all = TRUE</code>.</p>
+</div></aside></section>
+<section id="more-than-two-data-sets-with-piping-1" class="slide level2">
+<h2>More than two data sets, with piping</h2>
+<ul>
+<li><code>merged_data</code> looks like this:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a>merged_data</span>
+<span id="cb21-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   id smoking in_left cancer in_right drinking in_third</span></span>
+<span id="cb21-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1  1       1    TRUE     NA       NA        1     TRUE</span></span>
+<span id="cb21-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2  2       0    TRUE     NA       NA        0     TRUE</span></span>
+<span id="cb21-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3  3       1    TRUE      1     TRUE        1     TRUE</span></span>
+<span id="cb21-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4  4       0    TRUE      0     TRUE        0     TRUE</span></span>
+<span id="cb21-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5  5       1    TRUE      1     TRUE        1     TRUE</span></span>
+<span id="cb21-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6  6       0    TRUE      0     TRUE        0     TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section>
 <section>
@@ -492,181 +591,236 @@ Yea-Hung Chen, PhD, MS
 <section id="exercise-1-1" class="slide level2">
 <h2>Exercise 1</h2>
 <ol type="1">
-<li><p>Download the vaccination data from the the <a href="https://ucsf-dsos.github.io/data-wrangling-in-r">series website</a>, and load it into RStudio by selecting File &gt; Open or by selecting the open icon. Copy and paste the code to the top of a new script.</p></li>
-<li><p>Examine the data using <code>View()</code> or <code>head()</code> or <code>names()</code>.</p></li>
+<li>Download the demographic and measurement data files from the <a href="https://ucsf-dsos.github.io/data-wrangling-in-r">series website</a>. Load each file into RStudio by selecting File &gt; Open or by selecting the open icon. Copy and paste the code to the top of a new script.</li>
 </ol>
-
-<aside><div>
-<p>The data are from California Health and Human Services. Other versions of the data are available <a href="https://data.chhs.ca.gov/dataset/school-immunizations-in-kindergarten-by-academic-year">here</a>. The version on the series website is a modified version of the 2019—2023 data.</p>
-</div></aside></section>
+</section>
 <section id="exercise-1-2" class="slide level2">
 <h2>Exercise 1</h2>
-<ol start="3" type="1">
-<li><p>Use <code>reshape()</code> to reshape the data to tall (long) format. Use the following arguments: <code>direction</code>, <code>varying</code>, <code>sep</code>, <code>timevar</code> (optional), and <code>idvar</code> (optional).</p></li>
-<li><p>Examine the reshaped data using <code>View()</code> or <code>head()</code> or <code>names()</code>.</p></li>
+<ol start="2" type="1">
+<li>Use <code>merge()</code> to merge the demographic and measurement data by the <code>seqn</code> variable, treating the demographic data as the left data, and only keeping individuals in the left data. You can name the merged data anything you want. Use <code>nrow()</code> to check the number of rows of the new data and the number of rows of the demo data.</li>
 </ol>
 </section></section>
 <section>
-<section id="using-tidyr" class="title-slide slide level1 center" data-stack-name="Using tidyr">
-<h1>Using <code>tidyr</code></h1>
+<section id="using-dplyr" class="title-slide slide level1 center" data-stack-name="Using dplyr">
+<h1>Using <code>dplyr</code></h1>
 
 </section>
-<section id="tidyr" class="slide level2">
-<h2><code>tidyr</code></h2>
+<section id="merging-in-dplyr" class="slide level2">
+<h2>Merging in <code>dplyr</code></h2>
 <ul>
-<li><code>tidyr</code> is a core package in the tidyverse</li>
-<li>it includes functions for reshaping data and dealing with missing values</li>
-</ul>
-</section>
-<section id="reshaping-using-tidyr" class="slide level2">
-<h2>Reshaping using <code>tidyr</code></h2>
+<li>as mentioned last week, <code>dplyr</code> has four merge functions:
 <ul>
-<li><code>tidyr</code> has <strong>two functions for reshaping data</strong>:
-<ul>
-<li><code>pivot_longer()</code>: to reshape from wide to tall</li>
-<li><code>pivot_wide()</code>: to reshape from tall to wide</li>
+<li><code>inner_join()</code></li>
+<li><code>full_join()</code></li>
+<li><code>left_join()</code></li>
+<li><code>right_join()</code></li>
 </ul></li>
 </ul>
 </section>
-<section id="reshaping-using-tidyr-1" class="slide level2">
-<h2>Reshaping using <code>tidyr</code></h2>
-<ul>
-<li>acknowledging that <code>reshape()</code> can be confusing… I actually find the <code>tidyr</code> functions to be even more confusing 🤦</li>
-<li>you might feel differently!</li>
-<li>as I stressed in Session 2, I want to show you <strong>options</strong></li>
-</ul>
-</section>
-<section id="nhanes_wide-1" class="slide level2">
-<h2><code>nhanes_wide</code></h2>
-<ul>
-<li>a reminder of what <code>nhanes_wide</code> looks like:</li>
-</ul>
+<section id="inner_join" class="slide level2">
+<h2><code>inner_join()</code></h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_wide <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
-<span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|     seqn bpxosy1 bpxodi1 bpxosy2 bpxodi2 bpxosy3 bpxodi3</span></span>
-<span id="cb15-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1 130378     135      98     131      96     132      94</span></span>
-<span id="cb15-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2 130379     121      84     117      76     113      76</span></span>
-<span id="cb15-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3 130380     111      79     112      80     104      76</span></span>
-<span id="cb15-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7 130384      NA      NA      NA      NA      NA      NA</span></span>
-<span id="cb15-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8 130385      NA      NA      NA      NA      NA      NA</span></span>
-<span id="cb15-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 9 130386     110      72     120      74     115      75</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="pivot_longer" class="slide level2">
-<h2><code>pivot_longer()</code></h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="ot">&lt;-</span> nhanes_wide <span class="sc">|&gt;</span></span>
-<span id="cb16-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
-<span id="cb16-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">starts_with</span>(<span class="st">'bpxo'</span>),</span>
-<span id="cb16-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">names_sep =</span> <span class="sc">-</span><span class="dv">1</span>,</span>
-<span id="cb16-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="fu">c</span>(<span class="st">'.value'</span>, <span class="st">'sequence'</span>)</span>
-<span id="cb16-6"><a aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="pivot_longer-1" class="slide level2">
-<h2><code>pivot_longer()</code></h2>
-<ul>
-<li><code>nhanes_tall</code> looks like this:</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
-<span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| # A tibble: 6 × 4</span></span>
-<span id="cb17-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|     seqn sequence bpxosy bpxodi</span></span>
-<span id="cb17-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|    &lt;dbl&gt; &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;</span></span>
-<span id="cb17-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1 130378 1           135     98</span></span>
-<span id="cb17-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2 130378 2           131     96</span></span>
-<span id="cb17-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3 130378 3           132     94</span></span>
-<span id="cb17-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4 130379 1           121     84</span></span>
-<span id="cb17-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5 130379 2           117     76</span></span>
-<span id="cb17-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6 130379 3           113     76</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="pivot_longer-2" class="slide level2">
-<h2><code>pivot_longer()</code></h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="ot">&lt;-</span> nhanes_wide <span class="sc">|&gt;</span></span>
-<span id="cb18-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
-<span id="cb18-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">starts_with</span>(<span class="st">'bpxo'</span>),</span>
-<span id="cb18-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">names_sep =</span> <span class="sc">-</span><span class="dv">1</span>,</span>
-<span id="cb18-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="fu">c</span>(<span class="st">'.value'</span>, <span class="st">'sequence'</span>)</span>
-<span id="cb18-6"><a aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">inner_join</span>(left, right, <span class="at">by =</span> <span class="st">'id'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><strong><code>cols</code></strong>: a vector of the repeated-measurement variables</li>
-<li>here, <code>cols</code> is the systolic and diastolic variables</li>
-<li>I’m using <code>starts_with()</code> to search for them</li>
-<li>I could have alternatively just typed them all out</li>
+<li>this is equivalent to <code>all = FALSE</code> in <code>merge()</code></li>
 </ul>
 </section>
-<section id="pivot_longer-3" class="slide level2">
-<h2><code>pivot_longer()</code></h2>
+<section id="inner_join-1" class="slide level2">
+<h2><code>inner_join()</code></h2>
+<ul>
+<li><code>merged_data</code> looks like this:</li>
+</ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="ot">&lt;-</span> nhanes_wide <span class="sc">|&gt;</span></span>
-<span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
-<span id="cb19-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">starts_with</span>(<span class="st">'bpxo'</span>),</span>
-<span id="cb19-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">names_sep =</span> <span class="sc">-</span><span class="dv">1</span>,</span>
-<span id="cb19-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="fu">c</span>(<span class="st">'.value'</span>, <span class="st">'sequence'</span>)</span>
-<span id="cb19-6"><a aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a>merged_data</span>
+<span id="cb23-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   id smoking in_left cancer in_right</span></span>
+<span id="cb23-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1  3       1    TRUE      1     TRUE</span></span>
+<span id="cb23-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2  4       0    TRUE      0     TRUE</span></span>
+<span id="cb23-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3  5       1    TRUE      1     TRUE</span></span>
+<span id="cb23-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4  6       0    TRUE      0     TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="inner_join-2" class="slide level2">
+<h2><code>inner_join()</code></h2>
+<ul>
+<li>Venn diagram:</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="diagram_intersect.svg" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+</section>
+<section id="full_join" class="slide level2">
+<h2><code>full_join()</code></h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">full_join</span>(left, right, <span class="at">by =</span> <span class="st">'id'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><strong><code>names_sep</code></strong>: the character string that <strong>separates</strong> the variable-name beginnings with the numeric ending</li>
-<li>why <code>-1</code>? 🤦</li>
-<li><code>pivot_longer()</code> doesn’t support <code>names_sep = ''</code></li>
-<li><code>names_sep = -1</code> is a way around that</li>
+<li>this is equivalent to <code>all = TRUE</code> in <code>merge()</code></li>
 </ul>
 </section>
-<section id="pivot_longer-4" class="slide level2">
-<h2><code>pivot_longer()</code></h2>
+<section id="full_join-1" class="slide level2">
+<h2><code>full_join()</code></h2>
+<ul>
+<li><code>merged_data</code> looks like this:</li>
+</ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="ot">&lt;-</span> nhanes_wide <span class="sc">|&gt;</span></span>
-<span id="cb20-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
-<span id="cb20-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">starts_with</span>(<span class="st">'bpxo'</span>),</span>
-<span id="cb20-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">names_sep =</span> <span class="sc">-</span><span class="dv">1</span>,</span>
-<span id="cb20-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="fu">c</span>(<span class="st">'.value'</span>, <span class="st">'sequence'</span>)</span>
-<span id="cb20-6"><a aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-hidden="true" tabindex="-1"></a>merged_data</span>
+<span id="cb25-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   id smoking in_left cancer in_right</span></span>
+<span id="cb25-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1  1       1    TRUE     NA       NA</span></span>
+<span id="cb25-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2  2       0    TRUE     NA       NA</span></span>
+<span id="cb25-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3  3       1    TRUE      1     TRUE</span></span>
+<span id="cb25-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4  4       0    TRUE      0     TRUE</span></span>
+<span id="cb25-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5  5       1    TRUE      1     TRUE</span></span>
+<span id="cb25-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6  6       0    TRUE      0     TRUE</span></span>
+<span id="cb25-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 7  7      NA      NA      1     TRUE</span></span>
+<span id="cb25-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 8  8      NA      NA      0     TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="full_join-2" class="slide level2">
+<h2><code>full_join()</code></h2>
+<ul>
+<li>Venn diagram:</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="diagram_union.svg" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+</section>
+<section id="left_join" class="slide level2">
+<h2><code>left_join()</code></h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">left_join</span>(left, right, <span class="at">by =</span> <span class="st">'id'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><strong><code>names_to</code></strong>: spells out the components of the variables in the wide data, like:
-<ul>
-<li><code>bpxosy1</code>, which you can think of as <code>bpxosy + 1</code></li>
-<li><code>bpxodi3</code>, which you can think of as <code>bpxodi + 3</code></li>
-</ul></li>
+<li>this is equivalent to <code>all.x = TRUE</code> in <code>merge()</code></li>
 </ul>
 </section>
-<section id="pivot_longer-5" class="slide level2">
-<h2><code>pivot_longer()</code></h2>
+<section id="left_join-1" class="slide level2">
+<h2><code>left_join()</code></h2>
+<ul>
+<li><code>merged_data</code> looks like this:</li>
+</ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="ot">&lt;-</span> nhanes_wide <span class="sc">|&gt;</span></span>
-<span id="cb21-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
-<span id="cb21-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">starts_with</span>(<span class="st">'bpxo'</span>),</span>
-<span id="cb21-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">names_sep =</span> <span class="sc">-</span><span class="dv">1</span>,</span>
-<span id="cb21-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="fu">c</span>(<span class="st">'.value'</span>, <span class="st">'sequence'</span>)</span>
-<span id="cb21-6"><a aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a>merged_data</span>
+<span id="cb27-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   id smoking in_left cancer in_right</span></span>
+<span id="cb27-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1  1       1    TRUE     NA       NA</span></span>
+<span id="cb27-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2  2       0    TRUE     NA       NA</span></span>
+<span id="cb27-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3  3       1    TRUE      1     TRUE</span></span>
+<span id="cb27-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4  4       0    TRUE      0     TRUE</span></span>
+<span id="cb27-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5  5       1    TRUE      1     TRUE</span></span>
+<span id="cb27-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6  6       0    TRUE      0     TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="left_join-2" class="slide level2">
+<h2><code>left_join()</code></h2>
+<ul>
+<li>Venn diagram:</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="diagram_left.svg" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+</section>
+<section id="right_join" class="slide level2">
+<h2><code>right_join()</code></h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">right_join</span>(left, right, <span class="at">by =</span> <span class="st">'id'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><strong><code>names_to</code></strong>:
-<ul>
-<li><code>'.value'</code>: all the <code>bpxosy</code> and <code>bpxodi</code> values</li>
-<li><code>'sequence'</code>: the <code>1</code> in <code>bpxosy1</code>, …, and the <code>3</code> in <code>bpxodi3</code></li>
-</ul></li>
+<li>this is equivalent to <code>all.y = TRUE</code> in <code>merge()</code></li>
 </ul>
 </section>
-<section id="pivot_longer-6" class="slide level2">
-<h2><code>pivot_longer()</code></h2>
+<section id="right_join-1" class="slide level2">
+<h2><code>right_join()</code></h2>
 <ul>
-<li><code>nhanes_tall</code> looks like this:</li>
+<li><code>merged_data</code> looks like this:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
-<span id="cb22-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| # A tibble: 6 × 4</span></span>
-<span id="cb22-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|     seqn sequence bpxosy bpxodi</span></span>
-<span id="cb22-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|    &lt;dbl&gt; &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;</span></span>
-<span id="cb22-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1 130378 1           135     98</span></span>
-<span id="cb22-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2 130378 2           131     96</span></span>
-<span id="cb22-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3 130378 3           132     94</span></span>
-<span id="cb22-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4 130379 1           121     84</span></span>
-<span id="cb22-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5 130379 2           117     76</span></span>
-<span id="cb22-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6 130379 3           113     76</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-hidden="true" tabindex="-1"></a>merged_data</span>
+<span id="cb29-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   id smoking in_left cancer in_right</span></span>
+<span id="cb29-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1  3       1    TRUE      1     TRUE</span></span>
+<span id="cb29-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2  4       0    TRUE      0     TRUE</span></span>
+<span id="cb29-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3  5       1    TRUE      1     TRUE</span></span>
+<span id="cb29-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4  6       0    TRUE      0     TRUE</span></span>
+<span id="cb29-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5  7      NA      NA      1     TRUE</span></span>
+<span id="cb29-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6  8      NA      NA      0     TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="right_join-2" class="slide level2">
+<h2><code>right_join()</code></h2>
+<ul>
+<li>Venn diagram:</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="diagram_right.svg" class="quarto-figure quarto-figure-center" height="400"></p>
+</figure>
+</div>
+</section>
+<section id="with-piping" class="slide level2">
+<h2>With piping</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">left_join</span>(left, right, <span class="at">by =</span> <span class="st">'id'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>equivalently, with piping:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> left <span class="sc">|&gt;</span> </span>
+<span id="cb31-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(right, <span class="at">by =</span> <span class="st">'id'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+
+<aside><div>
+<p>This is just an example. You could use a different type of merge.</p>
+</div></aside></section>
+<section id="more-than-two-data-sets-1" class="slide level2">
+<h2>More than two data sets</h2>
+<ul>
+<li>to merge <strong>all three</strong> data sets:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">left_join</span>(left, right, <span class="at">by =</span> <span class="st">'id'</span>)</span>
+<span id="cb32-2"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">left_join</span>(merged_data, third, <span class="at">by =</span> <span class="st">'id'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>notice that <code>merged_data</code> is the left data in the second <code>left_join()</code></li>
+</ul>
+
+<aside><div>
+<p>This is just an example. You could use a different type of merge.</p>
+</div></aside></section>
+<section id="more-than-two-data-sets-with-piping-2" class="slide level2">
+<h2>More than two data sets, with piping</h2>
+<ul>
+<li>piping to merge all three data sets:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> left <span class="sc">|&gt;</span> </span>
+<span id="cb33-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(right, <span class="at">by =</span> <span class="st">'id'</span>) <span class="sc">|&gt;</span></span>
+<span id="cb33-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(third, <span class="at">by =</span> <span class="st">'id'</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+
+<aside><div>
+<p>This is just an example. You could use a different type of merge.</p>
+</div></aside></section>
+<section id="more-than-two-data-sets-with-piping-3" class="slide level2">
+<h2>More than two data sets, with piping</h2>
+<ul>
+<li><code>merged_data</code> looks like this:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-hidden="true" tabindex="-1"></a>merged_data</span>
+<span id="cb34-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|   id smoking in_left cancer in_right drinking in_third</span></span>
+<span id="cb34-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1  1       1    TRUE     NA       NA        1     TRUE</span></span>
+<span id="cb34-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2  2       0    TRUE     NA       NA        0     TRUE</span></span>
+<span id="cb34-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3  3       1    TRUE      1     TRUE        1     TRUE</span></span>
+<span id="cb34-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4  4       0    TRUE      0     TRUE        0     TRUE</span></span>
+<span id="cb34-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5  5       1    TRUE      1     TRUE        1     TRUE</span></span>
+<span id="cb34-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6  6       0    TRUE      0     TRUE        0     TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section>
 <section>
@@ -677,9 +831,50 @@ Yea-Hung Chen, PhD, MS
 <section id="exercise-2-1" class="slide level2">
 <h2>Exercise 2</h2>
 <ol type="1">
-<li><p>Use <code>pivot_longer()</code> to reshape the vaccination data to tall (long) format.</p></li>
-<li><p>Examine the reshaped data using <code>View()</code> or <code>head()</code> or <code>names()</code>.</p></li>
+<li>Use <code>left_join()</code> to merge the demographic and measurement data by the <code>seqn</code> variable, treating the demographic data as the left data, and only keeping individuals in the left data. You can name the merged data anything you want. Use <code>nrow()</code> to check the number of rows of the new data and the number of rows of the demo data.</li>
 </ol>
+</section></section>
+<section>
+<section id="summary-table" class="title-slide slide level1 center" data-stack-name="Summary table">
+<h1>Summary table</h1>
+
+</section>
+<section id="summary-table-1" class="slide level2">
+<h2>Summary table</h2>
+<ul>
+<li>a summary table of merging in R:</li>
+</ul>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">include</th>
+<th style="text-align: center;">base R</th>
+<th style="text-align: center;"><code>dplyr</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">intersect</td>
+<td style="text-align: center;"><code>all = FALSE</code></td>
+<td style="text-align: center;"><code>inner_join()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">union</td>
+<td style="text-align: center;"><code>all = TRUE</code></td>
+<td style="text-align: center;"><code>full_join()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">left</td>
+<td style="text-align: center;"><code>all.x = TRUE</code></td>
+<td style="text-align: center;"><code>left_join()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">right</td>
+<td style="text-align: center;"><code>all.y = TRUE</code></td>
+<td style="text-align: center;"><code>right_join()</code></td>
+</tr>
+</tbody>
+</table>
 
 
 </section></section>
