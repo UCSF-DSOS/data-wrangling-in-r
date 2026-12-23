@@ -1201,7 +1201,7 @@
     "href": "session_1/session_1.html#keep-2",
     "title": "Session 1: Piping",
     "section": "keep()",
-    "text": "keep()\n\nmini_data &lt;- mini_data |&gt; subset(select = -c(ridageyr, smoking))\n\n\nyou can avoid typing the argument name by using keep(), from my baseverse package:\n\n\nmini_data &lt;- mini_data |&gt; keep(c(ridageyr, smoking))"
+    "text": "keep()\n\nmini_data &lt;- mini_data |&gt; subset(select = -c(ridageyr, smoking))\n\n\nyou can avoid typing the argument name by using keep(), from my baseverse package:\n\n\nmini_data &lt;- mini_data |&gt; keep(-c(ridageyr, smoking))"
   },
   {
     "objectID": "session_1/session_1.html#exercise-3-1",
@@ -1215,7 +1215,7 @@
     "href": "session_1/session_1.html#object-assignment",
     "title": "Session 1: Piping",
     "section": "Object assignment",
-    "text": "Object assignment\n\nto define a new variable:\n\n\nnhanes$new_variable&lt;-1"
+    "text": "Object assignment\n\nto define a new variable:\n\n\nnhanes$new_variable &lt;- 1"
   },
   {
     "objectID": "session_1/session_1.html#transform",
@@ -1320,7 +1320,7 @@
     "href": "session_1/session_1.html#should-i-always-use-piping",
     "title": "Session 1: Piping",
     "section": "🙋 Should I always use piping?",
-    "text": "🙋 Should I always use piping?\n\nit’s up to you!\npiping can be fun and satisfying\nas we’ll discuss next week, tidyverse purists tend to try to pipe everything\nI am, in general, supportive of having options…"
+    "text": "🙋 Should I always use piping?\n\nit’s up to you!\npiping can be fun and satisfying\nas we’ll discuss next week, tidyverse purists tend to try to pipe everything\nI want to give you options…"
   },
   {
     "objectID": "index.html",

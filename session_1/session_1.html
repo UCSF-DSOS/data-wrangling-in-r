@@ -917,7 +917,7 @@ Yea-Hung Chen, PhD, MS
 <li>you can avoid typing the argument name by using <strong><code>keep()</code></strong>, from my <code>baseverse</code> package:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="ot">&lt;-</span> mini_data <span class="sc">|&gt;</span> <span class="fu">keep</span>(<span class="fu">c</span>(ridageyr, smoking))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-hidden="true" tabindex="-1"></a>mini_data <span class="ot">&lt;-</span> mini_data <span class="sc">|&gt;</span> <span class="fu">keep</span>(<span class="sc">-</span><span class="fu">c</span>(ridageyr, smoking))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section>
 <section>
@@ -944,7 +944,7 @@ Yea-Hung Chen, PhD, MS
 <li>to define a new variable:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-hidden="true" tabindex="-1"></a>nhanes<span class="sc">$</span>new_variable<span class="ot">&lt;-</span><span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-hidden="true" tabindex="-1"></a>nhanes<span class="sc">$</span>new_variable <span class="ot">&lt;-</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="transform" class="slide level2">
@@ -1191,7 +1191,7 @@ Yea-Hung Chen, PhD, MS
 <li><strong>it’s up to you!</strong></li>
 <li>piping can be fun and satisfying</li>
 <li>as we’ll discuss next week, tidyverse purists tend to try to pipe everything</li>
-<li>I am, in general, supportive of having <strong>options</strong>…</li>
+<li>I want to give you <strong>options</strong>…</li>
 </ul>
 
 
