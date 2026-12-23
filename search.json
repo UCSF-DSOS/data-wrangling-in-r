@@ -522,7 +522,7 @@
     "href": "session_6/session_6.html#exercise-2-1",
     "title": "Session 5: Reshaping data",
     "section": "Exercise 2",
-    "text": "Exercise 2\n\nUse pivot_longer() to reshape the vaccination data to tall (long) format.\nExamine the reshaped data using View() or head() or names()."
+    "text": "Exercise 2\n\nUse pivot_longer() to reshape the vaccination data to tall (long) format.\nExamine the reshaped data using View() or head() slice_head() or names()."
   },
   {
     "objectID": "session_2/session_2.html#what-is-dplyr",
