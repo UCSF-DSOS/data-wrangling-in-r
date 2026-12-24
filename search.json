@@ -1719,7 +1719,7 @@
     "href": "session_4/session_4.html#examples-using-nhanes-variable-names-3",
     "title": "Session 3: Replacing incorrect values",
     "section": "Examples using NHANES variable names",
-    "text": "Examples using NHANES variable names\n\nto list all variables starting with mcq:\n\n\ngrep('^mcq', names(nhanes), value = TRUE)\n#|  [1] \"mcq010\"  \"mcq035\"  \"mcq040\"  \"mcq050\"  \"mcq053\"  \"mcq149\"  \"mcq160a\"\n#|  [8] \"mcq195\"  \"mcq160b\" \"mcq160c\" \"mcq160d\" \"mcq160e\" \"mcq160f\" \"mcq160m\"\n#| [15] \"mcq170m\" \"mcq160p\" \"mcq160l\" \"mcq170l\" \"mcq500\"  \"mcq510a\" \"mcq510b\"\n#| [22] \"mcq510c\" \"mcq510d\" \"mcq510e\" \"mcq510f\" \"mcq550\"  \"mcq560\"  \"mcq220\" \n#| [29] \"mcq230a\" \"mcq230b\" \"mcq230c\" \"mcq230d\""
+    "text": "Examples using NHANES variable names\n\nto list all variables that start with mcq:\n\n\ngrep('^mcq', names(nhanes), value = TRUE)\n#|  [1] \"mcq010\"  \"mcq035\"  \"mcq040\"  \"mcq050\"  \"mcq053\"  \"mcq149\"  \"mcq160a\"\n#|  [8] \"mcq195\"  \"mcq160b\" \"mcq160c\" \"mcq160d\" \"mcq160e\" \"mcq160f\" \"mcq160m\"\n#| [15] \"mcq170m\" \"mcq160p\" \"mcq160l\" \"mcq170l\" \"mcq500\"  \"mcq510a\" \"mcq510b\"\n#| [22] \"mcq510c\" \"mcq510d\" \"mcq510e\" \"mcq510f\" \"mcq550\"  \"mcq560\"  \"mcq220\" \n#| [29] \"mcq230a\" \"mcq230b\" \"mcq230c\" \"mcq230d\""
   },
   {
     "objectID": "session_4/session_4.html#examples-using-nhanes-variable-names-4",
@@ -1733,7 +1733,7 @@
     "href": "session_4/session_4.html#examples-using-nhanes-variable-names-5",
     "title": "Session 3: Replacing incorrect values",
     "section": "Examples using NHANES variable names",
-    "text": "Examples using NHANES variable names\n\nto list all variables that begin with rid or dmd:\n\n\ngrep('^rid|^dmd', names(nhanes), value = TRUE)\n#|  [1] \"ridstatr\" \"ridageyr\" \"ridagemn\" \"ridreth1\" \"ridreth3\" \"ridexmon\"\n#|  [7] \"ridexagm\" \"dmdborn4\" \"dmdyrusr\" \"dmdeduc2\" \"dmdmartz\" \"ridexprg\"\n#| [13] \"dmdhhsiz\" \"dmdhrgnd\" \"dmdhragz\" \"dmdhredz\" \"dmdhrmaz\" \"dmdhsedz\""
+    "text": "Examples using NHANES variable names\n\nto list all variables that start with rid or dmd:\n\n\ngrep('^rid|^dmd', names(nhanes), value = TRUE)\n#|  [1] \"ridstatr\" \"ridageyr\" \"ridagemn\" \"ridreth1\" \"ridreth3\" \"ridexmon\"\n#|  [7] \"ridexagm\" \"dmdborn4\" \"dmdyrusr\" \"dmdeduc2\" \"dmdmartz\" \"ridexprg\"\n#| [13] \"dmdhhsiz\" \"dmdhrgnd\" \"dmdhragz\" \"dmdhredz\" \"dmdhrmaz\" \"dmdhsedz\""
   },
   {
     "objectID": "session_4/session_4.html#gsub",
