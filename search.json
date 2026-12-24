@@ -1775,7 +1775,7 @@
     "href": "session_4/session_4.html#gsub-6",
     "title": "Session 3: Replacing incorrect values",
     "section": "gsub()",
-    "text": "gsub()\n\nfixing all of the California errors:\n\n\nfake_data &lt;- fake_data |&gt;\n  transform(state = gsub('^Cal[[:lower:]]+|^CA$', 'California', state))\n\n\n^Cali.+: values beginning with Cali\n\n^: starts with…\n[[:lower:]]+: matches any letter one or more times in sequence\n\n^CA$: matches CA"
+    "text": "gsub()\n\nfixing all of the California errors:\n\n\nfake_data &lt;- fake_data |&gt;\n  transform(state = gsub('^Cal[[:lower:]]+$|^CA$', 'California', state))\n\n\n^Cali[[:lower:]]+$: values beginning with Cali\n\n^: starts with…\n[[:lower:]]+: matches any letter one or more times in sequence\n$: end of the string\n\n^CA$: matches CA"
   },
   {
     "objectID": "session_4/session_4.html#gsub-7",
