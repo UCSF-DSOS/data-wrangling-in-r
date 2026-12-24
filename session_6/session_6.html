@@ -660,20 +660,34 @@ Yea-Hung Chen, PhD, MS
 </section>
 <section id="pivot_longer-6" class="slide level2">
 <h2><code>pivot_longer()</code></h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="ot">&lt;-</span> nhanes_wide <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb22-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">starts_with</span>(<span class="st">'bpxo'</span>),</span>
+<span id="cb22-4"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">names_sep =</span> <span class="sc">-</span><span class="dv">1</span>,</span>
+<span id="cb22-5"><a aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="fu">c</span>(<span class="st">'.value'</span>, <span class="st">'sequence'</span>)</span>
+<span id="cb22-6"><a aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>the use of <code>'.value'</code> here is particularly strange because special values are typically not placed in quotes in R 🤦</li>
+</ul>
+</section>
+<section id="pivot_longer-7" class="slide level2">
+<h2><code>pivot_longer()</code></h2>
 <ul>
 <li><code>nhanes_tall</code> looks like this:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
-<span id="cb22-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| # A tibble: 6 × 4</span></span>
-<span id="cb22-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|     seqn sequence bpxosy bpxodi</span></span>
-<span id="cb22-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|    &lt;dbl&gt; &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;</span></span>
-<span id="cb22-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1 130378 1           135     98</span></span>
-<span id="cb22-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2 130378 2           131     96</span></span>
-<span id="cb22-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3 130378 3           132     94</span></span>
-<span id="cb22-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4 130379 1           121     84</span></span>
-<span id="cb22-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5 130379 2           117     76</span></span>
-<span id="cb22-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6 130379 3           113     76</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a>nhanes_tall <span class="sc">|&gt;</span> <span class="fu">head</span>()</span>
+<span id="cb23-2"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| # A tibble: 6 × 4</span></span>
+<span id="cb23-3"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|     seqn sequence bpxosy bpxodi</span></span>
+<span id="cb23-4"><a aria-hidden="true" tabindex="-1"></a><span class="co">#|    &lt;dbl&gt; &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;</span></span>
+<span id="cb23-5"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 1 130378 1           135     98</span></span>
+<span id="cb23-6"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 2 130378 2           131     96</span></span>
+<span id="cb23-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 3 130378 3           132     94</span></span>
+<span id="cb23-8"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 4 130379 1           121     84</span></span>
+<span id="cb23-9"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 5 130379 2           117     76</span></span>
+<span id="cb23-10"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| 6 130379 3           113     76</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section>
 <section>

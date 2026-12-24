@@ -1474,6 +1474,13 @@
     "href": "session_6/session_6.html#pivot_longer-6",
     "title": "Session 5: Reshaping data",
     "section": "pivot_longer()",
+    "text": "pivot_longer()\n\nnhanes_tall &lt;- nhanes_wide |&gt;\n  pivot_longer(\n    cols = starts_with('bpxo'),\n    names_sep = -1,\n    names_to = c('.value', 'sequence')\n  )\n\n\nthe use of '.value' here is particularly strange because special values are typically not placed in quotes in R 🤦"
+  },
+  {
+    "objectID": "session_6/session_6.html#pivot_longer-7",
+    "href": "session_6/session_6.html#pivot_longer-7",
+    "title": "Session 5: Reshaping data",
+    "section": "pivot_longer()",
     "text": "pivot_longer()\n\nnhanes_tall looks like this:\n\n\nnhanes_tall |&gt; head()\n#| # A tibble: 6 × 4\n#|     seqn sequence bpxosy bpxodi\n#|    &lt;dbl&gt; &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;\n#| 1 130378 1           135     98\n#| 2 130378 2           131     96\n#| 3 130378 3           132     94\n#| 4 130379 1           121     84\n#| 5 130379 2           117     76\n#| 6 130379 3           113     76"
   },
   {
@@ -1775,7 +1782,7 @@
     "href": "session_4/session_4.html#gsub-6",
     "title": "Session 3: Replacing incorrect values",
     "section": "gsub()",
-    "text": "gsub()\n\nfixing all of the California errors:\n\n\nfake_data &lt;- fake_data |&gt;\n  transform(state = gsub('^Cal[[:lower:]]+$|^CA$', 'California', state))\n\n\n^Cali[[:lower:]]+$: values beginning with Cali\n\n^: starts with…\n[[:lower:]]+: matches any letter one or more times in sequence\n$: end of the string\n\n^CA$: matches CA"
+    "text": "gsub()\n\nfixing all of the California errors:\n\n\nfake_data &lt;- fake_data |&gt;\n  transform(state = gsub('^Cal[[:lower:]]+$|^CA$', 'California', state))\n\n\n^Cal[[:lower:]]+$: values beginning with Cali\n\n^: starts with…\n[[:lower:]]+: matches any letter one or more times in sequence\n$: end of the string\n\n^CA$: matches CA"
   },
   {
     "objectID": "session_4/session_4.html#gsub-7",
