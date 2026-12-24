@@ -843,7 +843,7 @@ Yea-Hung Chen, PhD, MS
 <section id="gsub-4" class="slide level2">
 <h2><code>gsub()</code></h2>
 <ul>
-<li>let’s return to the original <code>fake_data</code>:</li>
+<li>let’s return to the original <code>fake_data</code>, again:</li>
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-hidden="true" tabindex="-1"></a>fake_data</span>
@@ -875,7 +875,7 @@ Yea-Hung Chen, PhD, MS
 <span id="cb34-7"><a aria-hidden="true" tabindex="-1"></a><span class="co">#| [1] "CA"        "Cali"      "Calif"     "Califonia"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>all of the errors <strong>begin with <code>Cal</code> or are <code>CA</code></strong></li>
+<li>all of the errors <strong>start with <code>Cal</code> or are <code>CA</code></strong></li>
 </ul>
 </section>
 <section id="gsub-6" class="slide level2">
@@ -888,7 +888,7 @@ Yea-Hung Chen, PhD, MS
 <span id="cb35-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="fu">transform</span>(<span class="at">state =</span> <span class="fu">gsub</span>(<span class="st">'^Cal[[:lower:]]+$|^CA$'</span>, <span class="st">'California'</span>, state))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><code>^Cal[[:lower:]]+$</code>: values beginning with <code>Cali</code>
+<li><code>^Cal[[:lower:]]+$</code>: values that start with <code>Cal</code>
 <ul>
 <li><code>^</code>: starts with…</li>
 <li><code>[[:lower:]]+</code>: matches any letter one or more times in sequence</li>

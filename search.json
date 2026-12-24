@@ -1768,21 +1768,21 @@
     "href": "session_4/session_4.html#gsub-4",
     "title": "Session 3: Replacing incorrect values",
     "section": "gsub()",
-    "text": "gsub()\n\nlet’s return to the original fake_data:\n\n\nfake_data\n#|     id      state\n#| 1  501 California\n#| 2  502     Oregon\n#| 3  503      Calif\n#| 4  504       Cali\n#| 5  505         CA\n#| 6  506  Califonia\n#| 7  507      Calif\n#| 8  508     Oregon\n#| 9  509  Califonia\n#| 10 510         CA"
+    "text": "gsub()\n\nlet’s return to the original fake_data, again:\n\n\nfake_data\n#|     id      state\n#| 1  501 California\n#| 2  502     Oregon\n#| 3  503      Calif\n#| 4  504       Cali\n#| 5  505         CA\n#| 6  506  Califonia\n#| 7  507      Calif\n#| 8  508     Oregon\n#| 9  509  Califonia\n#| 10 510         CA"
   },
   {
     "objectID": "session_4/session_4.html#gsub-5",
     "href": "session_4/session_4.html#gsub-5",
     "title": "Session 3: Replacing incorrect values",
     "section": "gsub()",
-    "text": "gsub()\n\nthe errors are:\n\n\nfake_data |&gt; \n  subset(state != 'California') |&gt;\n  subset(state != 'Oregon') |&gt;\n  subset(select = state, drop = TRUE) |&gt;\n  unique() |&gt;\n  sort()\n#| [1] \"CA\"        \"Cali\"      \"Calif\"     \"Califonia\"\n\n\nall of the errors begin with Cal or are CA"
+    "text": "gsub()\n\nthe errors are:\n\n\nfake_data |&gt; \n  subset(state != 'California') |&gt;\n  subset(state != 'Oregon') |&gt;\n  subset(select = state, drop = TRUE) |&gt;\n  unique() |&gt;\n  sort()\n#| [1] \"CA\"        \"Cali\"      \"Calif\"     \"Califonia\"\n\n\nall of the errors start with Cal or are CA"
   },
   {
     "objectID": "session_4/session_4.html#gsub-6",
     "href": "session_4/session_4.html#gsub-6",
     "title": "Session 3: Replacing incorrect values",
     "section": "gsub()",
-    "text": "gsub()\n\nfixing all of the California errors:\n\n\nfake_data &lt;- fake_data |&gt;\n  transform(state = gsub('^Cal[[:lower:]]+$|^CA$', 'California', state))\n\n\n^Cal[[:lower:]]+$: values beginning with Cali\n\n^: starts with…\n[[:lower:]]+: matches any letter one or more times in sequence\n$: end of the string\n\n^CA$: matches CA"
+    "text": "gsub()\n\nfixing all of the California errors:\n\n\nfake_data &lt;- fake_data |&gt;\n  transform(state = gsub('^Cal[[:lower:]]+$|^CA$', 'California', state))\n\n\n^Cal[[:lower:]]+$: values that start with Cal\n\n^: starts with…\n[[:lower:]]+: matches any letter one or more times in sequence\n$: end of the string\n\n^CA$: matches CA"
   },
   {
     "objectID": "session_4/session_4.html#gsub-7",
