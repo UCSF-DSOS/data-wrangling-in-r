@@ -1,35 +1,56 @@
 [
   {
+    "objectID": "session_3/session_3.html#setup-for-examples",
+    "href": "session_3/session_3.html#setup-for-examples",
+    "title": "Session 3: Dates and strings",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\n\n\n\n\n\nTip\n\n\nPlease focus on observing rather than doing for now.\n\n\n\n\nload ggplot2, to make plots:\n\n\nlibrary(ggplot2)\n\n\noptionally load baseverse, for dollar():\n\n\nlibrary(baseverse)"
+  },
+  {
+    "objectID": "session_3/session_3.html#setup-for-examples-1",
+    "href": "session_3/session_3.html#setup-for-examples-1",
+    "title": "Session 3: Dates and strings",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\nimport the Mpox data:\n\n\nmpox &lt;- read.csv('mpox.csv')\n\n\n\nThe data are from the California Department of Public Health, and are described here."
+  },
+  {
     "objectID": "session_3/session_3.html#mpox-data",
     "href": "session_3/session_3.html#mpox-data",
     "title": "Session 3: Dates and strings",
     "section": "Mpox data",
-    "text": "Mpox data\n\nmpox looks like this:\n\n\nmpox |&gt; head(n = 3)\n#|   DISEASE_NAME       DATE             DATE_TYPE LOCATION_LEVEL LOCATION\n#| 1         mpox 12/14/2026 MAX_DATE (CUMULATIVE)            LHJ  Alameda\n#| 2         mpox 12/14/2026 MAX_DATE (CUMULATIVE)            LHJ Berkeley\n#| 3         mpox 12/14/2026 MAX_DATE (CUMULATIVE)            LHJ    Butte\n#|                 METRIC_NAME METRIC_VALUE DATA_ANNOTATION STRAT_ID STRAT_VALUE\n#| 1 provider_doses_cumulative        12084              NA                     \n#| 2 provider_doses_cumulative         3012              NA                     \n#| 3 provider_doses_cumulative          413              NA\n\n\n\nThe data are from the California Department of Public Health, and available here."
+    "text": "Mpox data\n\nmpox looks like this:\n\n\nmpox |&gt; head(n = 3)\n#|   DISEASE_NAME       DATE             DATE_TYPE LOCATION_LEVEL LOCATION\n#| 1         mpox 12/14/2026 MAX_DATE (CUMULATIVE)            LHJ  Alameda\n#| 2         mpox 12/14/2026 MAX_DATE (CUMULATIVE)            LHJ Berkeley\n#| 3         mpox 12/14/2026 MAX_DATE (CUMULATIVE)            LHJ    Butte\n#|                 METRIC_NAME METRIC_VALUE DATA_ANNOTATION STRAT_ID STRAT_VALUE\n#| 1 provider_doses_cumulative        12084              NA                     \n#| 2 provider_doses_cumulative         3012              NA                     \n#| 3 provider_doses_cumulative          413              NA"
   },
   {
-    "objectID": "session_3/session_3.html#mpox-data-1",
-    "href": "session_3/session_3.html#mpox-data-1",
+    "objectID": "session_3/session_3.html#goal",
+    "href": "session_3/session_3.html#goal",
     "title": "Session 3: Dates and strings",
-    "section": "Mpox data",
-    "text": "Mpox data\n\nclass(mpox$DATE)\n#| [1] \"character\"\n\n\nthe DATE variable is a character object\nthis means that we cannot plot it or do math with it 🤦"
+    "section": "Goal",
+    "text": "Goal\n\nour goal is to: plot cases over time 📈"
+  },
+  {
+    "objectID": "session_3/session_3.html#date",
+    "href": "session_3/session_3.html#date",
+    "title": "Session 3: Dates and strings",
+    "section": "DATE",
+    "text": "DATE\n\nthe DATE variable is a character object:\n\n\nclass(mpox$DATE)\n#| [1] \"character\"\n\n\nor, using dollar() from baseverse:\n\n\nmpox |&gt; dollar(DATE) |&gt; class()\n#| [1] \"character\"\n\n\nwe cannot make plots with the DATE variable\nwe must first convert the object type"
+  },
+  {
+    "objectID": "session_3/session_3.html#date-functions-in-r",
+    "href": "session_3/session_3.html#date-functions-in-r",
+    "title": "Session 3: Dates and strings",
+    "section": "Date functions in R",
+    "text": "Date functions in R\n\nthere are several date functions in R\nwe’ll focus today on as.Date()"
+  },
+  {
+    "objectID": "session_3/session_3.html#examining-the-date-variable",
+    "href": "session_3/session_3.html#examining-the-date-variable",
+    "title": "Session 3: Dates and strings",
+    "section": "Examining the date variable",
+    "text": "Examining the date variable\n\nlet’s first understand what the variable looks like:\n\n\nhead(mpox$DATE)\n#| [1] \"12/14/2026\" \"12/14/2026\" \"12/14/2026\" \"12/14/2026\" \"12/14/2026\"\n#| [6] \"12/14/2026\"\n\n\nor, using dollar() from baseverse:\n\n\nmpox |&gt; dollar(DATE) |&gt; head()\n#| [1] \"12/14/2026\" \"12/14/2026\" \"12/14/2026\" \"12/14/2026\" \"12/14/2026\"\n#| [6] \"12/14/2026\"\n\n\nthe variable is in a month/day/year format"
   },
   {
     "objectID": "session_3/session_3.html#as.date",
     "href": "session_3/session_3.html#as.date",
-    "title": "Session 3: Dates and strings",
-    "section": "as.Date()",
-    "text": "as.Date()\n\nthere are a lot of options for getting dates properly recognized in R\none option is as.Date()\nregardless of which option we use, it’s useful to first understand what the variable looks like:\n\n\nhead(mpox$DATE)\n#| [1] \"12/14/2026\" \"12/14/2026\" \"12/14/2026\" \"12/14/2026\" \"12/14/2026\"\n#| [6] \"12/14/2026\""
-  },
-  {
-    "objectID": "session_3/session_3.html#as.date-1",
-    "href": "session_3/session_3.html#as.date-1",
-    "title": "Session 3: Dates and strings",
-    "section": "as.Date()",
-    "text": "as.Date()\n\nor, using dollar() from baseverse:\n\n\nmpox |&gt; dollar(DATE) |&gt; head()\n#| [1] \"12/14/2026\" \"12/14/2026\" \"12/14/2026\" \"12/14/2026\" \"12/14/2026\"\n#| [6] \"12/14/2026\""
-  },
-  {
-    "objectID": "session_3/session_3.html#as.date-2",
-    "href": "session_3/session_3.html#as.date-2",
     "title": "Session 3: Dates and strings",
     "section": "as.Date()",
     "text": "as.Date()\n\nconverting DATE using as.Date():\n\n\nmpox &lt;- mpox |&gt;\n  transform(date = as.Date(DATE, '%m/%d/%Y'))\n\n\n%m: month as a number\n/: the separator\n%d: day of the month\n/: the separator\n%Y: 4-digit year"
@@ -42,11 +63,11 @@
     "text": "Date codes in R\n\n%Y: 4-digit year\n%y: 2-digit year with a current assumption of the 1900s\n%m: month as a number\n%B: month spelled out\n%b: month abbreviated\n%d: day of the month\nfor a longer list, see the help page for strptime()"
   },
   {
-    "objectID": "session_3/session_3.html#as.date-3",
-    "href": "session_3/session_3.html#as.date-3",
+    "objectID": "session_3/session_3.html#date-1",
+    "href": "session_3/session_3.html#date-1",
     "title": "Session 3: Dates and strings",
-    "section": "as.Date()",
-    "text": "as.Date()\n\ndate looks like this:\n\n\nmpox |&gt; dollar(date) |&gt; head()\n#| [1] \"2026-12-14\" \"2026-12-14\" \"2026-12-14\" \"2026-12-14\" \"2026-12-14\"\n#| [6] \"2026-12-14\"\nmpox |&gt; dollar(date) |&gt; class()\n#| [1] \"Date\""
+    "section": "date",
+    "text": "date\n\ndate looks like this:\n\n\nhead(mpox$date)\n#| [1] \"2026-12-14\" \"2026-12-14\" \"2026-12-14\" \"2026-12-14\" \"2026-12-14\"\n#| [6] \"2026-12-14\"\nclass(mpox$date)\n#| [1] \"Date\"\n\n\nor, using dollar() from baseverse:\n\n\nmpox |&gt; dollar(date) |&gt; head()\n#| [1] \"2026-12-14\" \"2026-12-14\" \"2026-12-14\" \"2026-12-14\" \"2026-12-14\"\n#| [6] \"2026-12-14\"\nmpox |&gt; dollar(date) |&gt; class()\n#| [1] \"Date\""
   },
   {
     "objectID": "session_3/session_3.html#date-objects",
@@ -63,11 +84,193 @@
     "text": "Other date object classes in R\n\nDate: days since 1970-01-01\nPOSIXct: seconds since 1970-01-01\nPOSIXlt: a list of date-time components\n\n\n\nA list is a special R object type, which we have not discussed."
   },
   {
+    "objectID": "session_3/session_3.html#cases-over-time",
+    "href": "session_3/session_3.html#cases-over-time",
+    "title": "Session 3: Dates and strings",
+    "section": "Cases over time",
+    "text": "Cases over time\n\nwe can now make plots with the new date variable:\n\n\nmpox |&gt;\n  subset(LOCATION == 'CA') |&gt;\n  subset(METRIC_NAME == 'n_mpx_conf_prob_cases_ep_dt_7d_avg') |&gt;\n  ggplot(aes(x = date, y = METRIC_VALUE)) +\n  geom_line() +\n  labs(x = 'Date', y = 'Cases (7-day rolling average)')"
+  },
+  {
+    "objectID": "session_3/session_3.html#cases-over-time-1",
+    "href": "session_3/session_3.html#cases-over-time-1",
+    "title": "Session 3: Dates and strings",
+    "section": "Cases over time",
+    "text": "Cases over time"
+  },
+  {
     "objectID": "session_3/session_3.html#exercise-1-1",
     "href": "session_3/session_3.html#exercise-1-1",
     "title": "Session 3: Dates and strings",
     "section": "Exercise 1",
-    "text": "Exercise 1\n\nCreate a script for today’s session.\nDownload the Mpox data from the series website.\nImport the data into RStudio by selecting File &gt; Import Dataset &gt; From Text (base). You might consult my guide from A Slower Introduction to R here. Copy and paste the code to the top of your script."
+    "text": "Exercise 1\n\nCreate a script for today’s session.\nOptionally, add code to the top of your script for loading baseverse or dplyr. I do not recommend loading both."
+  },
+  {
+    "objectID": "session_3/session_3.html#exercise-1-2",
+    "href": "session_3/session_3.html#exercise-1-2",
+    "title": "Session 3: Dates and strings",
+    "section": "Exercise 1",
+    "text": "Exercise 1\n\nDownload the measles data from the series website.\nImport the data into RStudio by selecting File &gt; Import Dataset &gt; From Text (base). You might consult my guide from A Slower Introduction to R here. Copy and paste the code to the top of your script.\n\n\n\nThe data are from the California Department of Public Health, and are described here."
+  },
+  {
+    "objectID": "session_3/session_3.html#exercise-1-3",
+    "href": "session_3/session_3.html#exercise-1-3",
+    "title": "Session 3: Dates and strings",
+    "section": "Exercise 1",
+    "text": "Exercise 1\n\nExamine the DATE variable. What format does it appear to be in? What character separates the values?\nUse as.Date() to create a new date variable.\nUse class() to check the class of the new variable."
+  },
+  {
+    "objectID": "session_3/session_3.html#what-are-strings",
+    "href": "session_3/session_3.html#what-are-strings",
+    "title": "Session 3: Dates and strings",
+    "section": "🙋 What are strings?",
+    "text": "🙋 What are strings?\n\nin short, in R: strings = character objects"
+  },
+  {
+    "objectID": "session_3/session_3.html#what-is-string-manipulation",
+    "href": "session_3/session_3.html#what-is-string-manipulation",
+    "title": "Session 3: Dates and strings",
+    "section": "🙋 What is string manipulation?",
+    "text": "🙋 What is string manipulation?\n\nstring manipulation = modification of character objects"
+  },
+  {
+    "objectID": "session_3/session_3.html#setup-for-examples-2",
+    "href": "session_3/session_3.html#setup-for-examples-2",
+    "title": "Session 3: Dates and strings",
+    "section": "Setup for examples",
+    "text": "Setup for examples\n\n\n\n\n\n\nTip\n\n\nPlease focus on observing rather than doing for now.\n\n\n\n\noptionally load baseverse, for dollar() and keep():\n\n\nlibrary(baseverse)\n\n\nimport the markets data:\n\n\nmarkets &lt;- read.csv('ca-farmersmarket.csv')\n\n\n\nThe data are from the California Department of Public Health, and are described here."
+  },
+  {
+    "objectID": "session_3/session_3.html#markets-data",
+    "href": "session_3/session_3.html#markets-data",
+    "title": "Session 3: Dates and strings",
+    "section": "Markets data",
+    "text": "Markets data\n\nmarkets looks like this:\n\n\nmarkets |&gt; head(n = 3)\n#|    COUNTY                     MARKET_NAME             LOCATION_OF_MARKET\n#| 1 Alameda Alameda Tuesday and Saturday FM                 710 HAIGHT AVE\n#| 2 Alameda Alameda Tuesday and Saturday FM                 710 HAIGHT AVE\n#| 3 Alameda                     Bayfair CFM 0 EAST 14TH ST AND FAIRMONT DR\n#|          CITY      DAY                HOUR     SEASON\n#| 1     Alameda Saturday 09:00 AM - 01:00 PM Year Round\n#| 2     Alameda  Tuesday 09:00 AM - 01:00 PM Year Round\n#| 3 San Leandro Saturday 09:00 AM - 01:00 PM Year Round"
+  },
+  {
+    "objectID": "session_3/session_3.html#markets-data-1",
+    "href": "session_3/session_3.html#markets-data-1",
+    "title": "Session 3: Dates and strings",
+    "section": "Markets data",
+    "text": "Markets data\n\nthe last few rows are:\n\n\nmarkets |&gt; tail(n = 3)\n#|     COUNTY                       MARKET_NAME LOCATION_OF_MARKET       CITY\n#| 404   Yuba Healthy Heath and Human Services   5730 PACKARD AVE  Marysville\n#| 405   Yuba Healthy Heath and Human Services   5730 PACKARD AVE  Marysville\n#| 406   Yuba Healthy Heath and Human Services   5730 PACKARD AVE  Marysville\n#|           DAY                HOUR      SEASON\n#| 404  Thursday 07:00 AM - 07:00 PM Year Round \n#| 405   Tuesday 07:00 AM - 07:00 PM Year Round \n#| 406 Wednesday 07:00 AM - 07:00 PM Year Round\n\n\nsome of the values look shifted to the left 🤔"
+  },
+  {
+    "objectID": "session_3/session_3.html#trailing-spaces",
+    "href": "session_3/session_3.html#trailing-spaces",
+    "title": "Session 3: Dates and strings",
+    "section": "Trailing spaces",
+    "text": "Trailing spaces\n\nthe values look shifted to the left because there are trailing spaces\nfor example:\n\n\nmarkets$MARKET_NAME |&gt; tail(n = 4)\n#| [1] \"Healthy Heath and Human Services \" \"Healthy Heath and Human Services \"\n#| [3] \"Healthy Heath and Human Services \" \"Healthy Heath and Human Services \"\n\n\nor, using dollar() from baseverse:\n\n\nmarkets |&gt; dollar(MARKET_NAME) |&gt; tail(n = 4)\n#| [1] \"Healthy Heath and Human Services \" \"Healthy Heath and Human Services \"\n#| [3] \"Healthy Heath and Human Services \" \"Healthy Heath and Human Services \""
+  },
+  {
+    "objectID": "session_3/session_3.html#trimws",
+    "href": "session_3/session_3.html#trimws",
+    "title": "Session 3: Dates and strings",
+    "section": "trimws()",
+    "text": "trimws()\n\nremoving leading or trailing white space, using trimws():\n\n\nmarkets &lt;- markets |&gt;\n  transform(market_name = trimws(MARKET_NAME)) |&gt;\n  transform(location_of_market = trimws(LOCATION_OF_MARKET))\n\n\n\nYou could use mutate() from dplyr in place of transform()."
+  },
+  {
+    "objectID": "session_3/session_3.html#trailing-spaces-1",
+    "href": "session_3/session_3.html#trailing-spaces-1",
+    "title": "Session 3: Dates and strings",
+    "section": "Trailing spaces",
+    "text": "Trailing spaces\n\nthe last few rows are now:\n\n\nmarkets |&gt; tail(n = 3)\n#|     COUNTY                       MARKET_NAME LOCATION_OF_MARKET       CITY\n#| 404   Yuba Healthy Heath and Human Services   5730 PACKARD AVE  Marysville\n#| 405   Yuba Healthy Heath and Human Services   5730 PACKARD AVE  Marysville\n#| 406   Yuba Healthy Heath and Human Services   5730 PACKARD AVE  Marysville\n#|           DAY                HOUR      SEASON                      market_name\n#| 404  Thursday 07:00 AM - 07:00 PM Year Round  Healthy Heath and Human Services\n#| 405   Tuesday 07:00 AM - 07:00 PM Year Round  Healthy Heath and Human Services\n#| 406 Wednesday 07:00 AM - 07:00 PM Year Round  Healthy Heath and Human Services\n#|     location_of_market\n#| 404   5730 PACKARD AVE\n#| 405   5730 PACKARD AVE\n#| 406   5730 PACKARD AVE\n\n\n🥳"
+  },
+  {
+    "objectID": "session_3/session_3.html#goal-1",
+    "href": "session_3/session_3.html#goal-1",
+    "title": "Session 3: Dates and strings",
+    "section": "Goal",
+    "text": "Goal\n\nour goal is to: find all the markets that start at 7 am 🌅"
+  },
+  {
+    "objectID": "session_3/session_3.html#hour",
+    "href": "session_3/session_3.html#hour",
+    "title": "Session 3: Dates and strings",
+    "section": "HOUR",
+    "text": "HOUR\n\nunfortunately, there is no variable for start time 😢\nfortunately, the HOUR variable is fairly consistently coded:\n\n\nmarkets$HOUR |&gt; head()\n#| [1] \"09:00 AM - 01:00 PM\" \"09:00 AM - 01:00 PM\" \"09:00 AM - 01:00 PM\"\n#| [4] \"09:00 AM - 01:00 PM\" \"10:00 AM - 02:30 PM\" \"03:00 PM - 07:00 PM\"\n\n\nor, using dollar() from baseverse:\n\n\nmarkets |&gt; dollar(HOUR) |&gt; head()\n#| [1] \"09:00 AM - 01:00 PM\" \"09:00 AM - 01:00 PM\" \"09:00 AM - 01:00 PM\"\n#| [4] \"09:00 AM - 01:00 PM\" \"10:00 AM - 02:30 PM\" \"03:00 PM - 07:00 PM\""
+  },
+  {
+    "objectID": "session_3/session_3.html#nchar",
+    "href": "session_3/session_3.html#nchar",
+    "title": "Session 3: Dates and strings",
+    "section": "nchar()",
+    "text": "nchar()\n\nchecking the number of characters, using nchar():\n\n\nmarkets$HOUR |&gt; nchar() |&gt; table()\n#| \n#|   3  19 \n#|   8 398\n\n\nor, using dollar() from baseverse:\n\n\nmarkets |&gt; dollar(HOUR) |&gt; nchar() |&gt; table()\n#| \n#|   3  19 \n#|   8 398"
+  },
+  {
+    "objectID": "session_3/session_3.html#nchar-1",
+    "href": "session_3/session_3.html#nchar-1",
+    "title": "Session 3: Dates and strings",
+    "section": "nchar()",
+    "text": "nchar()\n\nlisting the markets with invalid HOUR values:\n\n\nmarkets |&gt;\n  subset(nchar(HOUR) == 3) |&gt;\n  subset(select = c(MARKET_NAME, CITY, HOUR))\n#|                          MARKET_NAME          CITY HOUR\n#| 23                 South Berkeley FM      Berkeley   - \n#| 169            Los Banos Downtown FM     Los Banos   - \n#| 170            Los Banos Downtown FM     Los Banos   - \n#| 171            Los Banos Downtown FM     Los Banos   - \n#| 240                       Barstow FM       Barstow   - \n#| 253 ASCENDKemet CFM of City Heights      San Diego   - \n#| 277      Heart of the City Sunday FM San Francisco   - \n#| 329                     Los Gatos FM     Los Gatos   -"
+  },
+  {
+    "objectID": "session_3/session_3.html#nchar-2",
+    "href": "session_3/session_3.html#nchar-2",
+    "title": "Session 3: Dates and strings",
+    "section": "nchar()",
+    "text": "nchar()\n\nor, using keep() from baseverse:\n\n\nmarkets |&gt;\n  subset(nchar(HOUR) == 3) |&gt;\n  keep(c(MARKET_NAME, CITY, HOUR))\n#|                          MARKET_NAME          CITY HOUR\n#| 23                 South Berkeley FM      Berkeley   - \n#| 169            Los Banos Downtown FM     Los Banos   - \n#| 170            Los Banos Downtown FM     Los Banos   - \n#| 171            Los Banos Downtown FM     Los Banos   - \n#| 240                       Barstow FM       Barstow   - \n#| 253 ASCENDKemet CFM of City Heights      San Diego   - \n#| 277      Heart of the City Sunday FM San Francisco   - \n#| 329                     Los Gatos FM     Los Gatos   -"
+  },
+  {
+    "objectID": "session_3/session_3.html#substr",
+    "href": "session_3/session_3.html#substr",
+    "title": "Session 3: Dates and strings",
+    "section": "substr()",
+    "text": "substr()\n\ndefining the start time, using substr():\n\n\nmarkets &lt;- markets |&gt;\n  transform(start_time = substr(HOUR, 1, 8))\n\n\nthis extracts the 1st through 8th characters of HOUR\n\n\n\nYou could use mutate() from dplyr in place of transform()."
+  },
+  {
+    "objectID": "session_3/session_3.html#start_time",
+    "href": "session_3/session_3.html#start_time",
+    "title": "Session 3: Dates and strings",
+    "section": "start_time",
+    "text": "start_time\n\nstart_time looks like this:\n\n\nmarkets$start_time |&gt; head()\n#| [1] \"09:00 AM\" \"09:00 AM\" \"09:00 AM\" \"09:00 AM\" \"10:00 AM\" \"03:00 PM\"\n\n\nor, using dollar() from baseverse:\n\n\nmarkets |&gt; dollar(start_time) |&gt; head()\n#| [1] \"09:00 AM\" \"09:00 AM\" \"09:00 AM\" \"09:00 AM\" \"10:00 AM\" \"03:00 PM\""
+  },
+  {
+    "objectID": "session_3/session_3.html#start_time-1",
+    "href": "session_3/session_3.html#start_time-1",
+    "title": "Session 3: Dates and strings",
+    "section": "start_time",
+    "text": "start_time\n\nlisting all the markets that start at 7 am:\n\n\nmarkets |&gt;\n  subset(start_time == '07:00 AM') |&gt;\n  subset(select = c(COUNTY, CITY, market_name))\n#|            COUNTY          CITY                      market_name\n#| 43   Contra Costa      Richmond                     Richmond CFM\n#| 278 San Francisco San Francisco      Heart of the City Sunday FM\n#| 402          Yuba    Marysville Healthy Heath and Human Services\n#| 403          Yuba    Marysville Healthy Heath and Human Services\n#| 404          Yuba    Marysville Healthy Heath and Human Services\n#| 405          Yuba    Marysville Healthy Heath and Human Services\n#| 406          Yuba    Marysville Healthy Heath and Human Services"
+  },
+  {
+    "objectID": "session_3/session_3.html#start_time-2",
+    "href": "session_3/session_3.html#start_time-2",
+    "title": "Session 3: Dates and strings",
+    "section": "start_time",
+    "text": "start_time\n\nlisting the unique markets:\n\n\nmarkets |&gt;\n  subset(start_time == '07:00 AM') |&gt;\n  subset(select = c(COUNTY, CITY, market_name)) |&gt;\n  unique()\n#|            COUNTY          CITY                      market_name\n#| 43   Contra Costa      Richmond                     Richmond CFM\n#| 278 San Francisco San Francisco      Heart of the City Sunday FM\n#| 402          Yuba    Marysville Healthy Heath and Human Services\n\n\n🥳"
+  },
+  {
+    "objectID": "session_3/session_3.html#start_time-3",
+    "href": "session_3/session_3.html#start_time-3",
+    "title": "Session 3: Dates and strings",
+    "section": "start_time",
+    "text": "start_time\n\nequivalently, using keep() from baseverse:\n\n\nmarkets |&gt;\n  subset(start_time == '07:00 AM') |&gt;\n  keep(c(COUNTY, CITY, market_name)) |&gt;\n  unique()\n#|            COUNTY          CITY                      market_name\n#| 43   Contra Costa      Richmond                     Richmond CFM\n#| 278 San Francisco San Francisco      Heart of the City Sunday FM\n#| 402          Yuba    Marysville Healthy Heath and Human Services\n\n\n🥳"
+  },
+  {
+    "objectID": "session_3/session_3.html#summary",
+    "href": "session_3/session_3.html#summary",
+    "title": "Session 3: Dates and strings",
+    "section": "Summary",
+    "text": "Summary\n\ntrimws(): removes leading or trailing white space\nnchar(): reports the number of characters\nsubstr(): extracts portions of strings by position"
+  },
+  {
+    "objectID": "session_3/session_3.html#next-week",
+    "href": "session_3/session_3.html#next-week",
+    "title": "Session 3: Dates and strings",
+    "section": "Next week",
+    "text": "Next week\n\nnext week, we’ll discuss more powerful tools for string manipulation 🤯"
+  },
+  {
+    "objectID": "session_3/session_3.html#exercise-2-1",
+    "href": "session_3/session_3.html#exercise-2-1",
+    "title": "Session 3: Dates and strings",
+    "section": "Exercise 2",
+    "text": "Exercise 2\n\nDownload the markets data from the series website.\nImport the data into RStudio by selecting File &gt; Import Dataset &gt; From Text (base). You might consult my guide from A Slower Introduction to R here. Copy and paste the code to the top of your script."
+  },
+  {
+    "objectID": "session_3/session_3.html#exercise-2-2",
+    "href": "session_3/session_3.html#exercise-2-2",
+    "title": "Session 3: Dates and strings",
+    "section": "Exercise 2",
+    "text": "Exercise 2\n\nUse trimws() to create new versions of MARKET_NAME and LOCATION_OF_MARKET, as shown in the demo.\nUse substr() to define the end time of the markets’ hours. Hint: you want the 12th through 19th positions.\nList all unique markets that end at 9 pm. Hint: you want to match for 09:00 PM."
   },
   {
     "objectID": "session_5/session_5.html#setup-for-examples-1",
@@ -424,7 +627,7 @@
     "href": "index.html#session-3-dates-and-strings",
     "title": "Data Wrangling in R",
     "section": "Session 3: Dates and strings",
-    "text": "Session 3: Dates and strings\ncoming"
+    "text": "Session 3: Dates and strings\n\nslides (opens in a new tab)"
   },
   {
     "objectID": "index.html#session-4-replacing-values",
