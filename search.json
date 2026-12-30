@@ -11,7 +11,7 @@
     "href": "session_3/session_3.html#setup-for-examples-1",
     "title": "Session 3: Dates and strings",
     "section": "Setup for examples",
-    "text": "Setup for examples\n\nimport the Mpox data:\n\n\nmpox &lt;- read.csv('mpox.csv')\n\n\n\nThe data are from the California Department of Public Health, and are described here."
+    "text": "Setup for examples\n\nimport the mpox data:\n\n\nmpox &lt;- read.csv('mpox.csv')\n\n\n\nThe data are from the California Department of Public Health, and are described here."
   },
   {
     "objectID": "session_3/session_3.html#mpox-data",
@@ -102,7 +102,7 @@
     "href": "session_3/session_3.html#exercise-1-1",
     "title": "Session 3: Dates and strings",
     "section": "Exercise 1",
-    "text": "Exercise 1\n\nCreate a script for today’s session.\nOptionally, add code to the top of your script for loading baseverse or dplyr. I do not recommend loading both."
+    "text": "Exercise 1\n\nCreate a script for today’s session.\nOptionally, add code to the top of your script for loading baseverse or dplyr. I do not recommend loading both: pick your preferred option."
   },
   {
     "objectID": "session_3/session_3.html#exercise-1-2",
@@ -165,7 +165,7 @@
     "href": "session_3/session_3.html#trimws",
     "title": "Session 3: Dates and strings",
     "section": "trimws()",
-    "text": "trimws()\n\nremoving leading or trailing white space, using trimws():\n\n\nmarkets &lt;- markets |&gt;\n  transform(market_name = trimws(MARKET_NAME)) |&gt;\n  transform(location_of_market = trimws(LOCATION_OF_MARKET))\n\n\n\nYou could use mutate() from dplyr in place of transform()."
+    "text": "trimws()\n\nremoving leading or trailing white space, using trimws():\n\n\nmarkets &lt;- markets |&gt;\n  transform(market_name = trimws(MARKET_NAME)) |&gt;\n  transform(location_of_market = trimws(LOCATION_OF_MARKET))\n\n\n\nIf you prefer, you could use mutate() from dplyr instead of transform()."
   },
   {
     "objectID": "session_3/session_3.html#trailing-spaces-1",
@@ -214,7 +214,7 @@
     "href": "session_3/session_3.html#substr",
     "title": "Session 3: Dates and strings",
     "section": "substr()",
-    "text": "substr()\n\ndefining the start time, using substr():\n\n\nmarkets &lt;- markets |&gt;\n  transform(start_time = substr(HOUR, 1, 8))\n\n\nthis extracts the 1st through 8th characters of HOUR\n\n\n\nYou could use mutate() from dplyr in place of transform()."
+    "text": "substr()\n\ndefining the start time, using substr():\n\n\nmarkets &lt;- markets |&gt;\n  transform(start_time = substr(HOUR, 1, 8))\n\n\nthis extracts the 1st through 8th characters of HOUR\n\n\n\nIf you prefer, you could use mutate() from dplyr instead of transform()."
   },
   {
     "objectID": "session_3/session_3.html#start_time",
@@ -627,7 +627,7 @@
     "href": "index.html#session-3-dates-and-strings",
     "title": "Data Wrangling in R",
     "section": "Session 3: Dates and strings",
-    "text": "Session 3: Dates and strings\n\nslides (opens in a new tab)"
+    "text": "Session 3: Dates and strings\n\nslides (opens in a new tab)\nmpox data (right-click to save)\nmeasles data (right-click to save)\nmarkets data (right-click to save)"
   },
   {
     "objectID": "index.html#session-4-replacing-values",
@@ -1719,7 +1719,7 @@
     "href": "session_4/session_4.html#replace",
     "title": "Session 3: Replacing incorrect values",
     "section": "replace()",
-    "text": "replace()\n\nfixing the error using replace():\n\n\nfake_data &lt;- fake_data |&gt;\n  transform(age = replace(age, id == 303, 48))\n\n\nnotice that I’ve used id == 303\nage == 488 would have captured both occurrences of 488\nand, we have not verified the intended value for individual 301\n\n\n\nYou could use mutate() from dplyr in place of transform()."
+    "text": "replace()\n\nfixing the error using replace():\n\n\nfake_data &lt;- fake_data |&gt;\n  transform(age = replace(age, id == 303, 48))\n\n\nnotice that I’ve used id == 303\nage == 488 would have captured both occurrences of 488\nand, we have not verified the intended value for individual 301\n\n\n\nIf you prefer, you could use mutate() from dplyr instead of transform()."
   },
   {
     "objectID": "session_4/session_4.html#replace-1",
@@ -1740,7 +1740,14 @@
     "href": "session_4/session_4.html#exercise-1-1",
     "title": "Session 3: Replacing incorrect values",
     "section": "Exercise 1",
-    "text": "Exercise 1\n\nCreate a script for today’s session.\nCopy and paste the following into your script:\n\nfake_data &lt;- data.frame(\n  id = 551:555,\n  year_of_birth = c(1983, 1962, 1879, 1922, 1864)\n)\n\nSuppose that we are confident that 1879 should be 1979 and that 1864 should be 1964. Use replace() with transform() or mutate() to fix the errors."
+    "text": "Exercise 1\n\nCreate a script for today’s session.\nOptionally, add code to the top of your script for loading baseverse or dplyr. I do not recommend loading both: pick your preferred option."
+  },
+  {
+    "objectID": "session_4/session_4.html#exercise-1-2",
+    "href": "session_4/session_4.html#exercise-1-2",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Exercise 1",
+    "text": "Exercise 1\n\nCopy and paste the following into your script:\n\nfake_data &lt;- data.frame(\n  id = 551:555,\n  year_of_birth = c(1983, 1962, 1879, 1922, 1864)\n)\n\nSuppose that we are confident that 1879 should be 1979 and that 1864 should be 1964. Use replace() with transform() or mutate() to fix the errors."
   },
   {
     "objectID": "session_4/session_4.html#data-collection-for-categorical-variables",
@@ -1803,7 +1810,7 @@
     "href": "session_4/session_4.html#using",
     "title": "Session 3: Replacing incorrect values",
     "section": "Using ==",
-    "text": "Using ==\n\nusing replace():\n\n\nfake_data &lt;- fake_data |&gt;\n  transform(\n    state = replace(\n      state, \n      state == 'Califonia' | state == 'Calif' | state == 'Cali' | state == 'CA',\n      'California'\n    )\n  )\n\n\n\nYou could use mutate() from dplyr in place of transform()."
+    "text": "Using ==\n\nusing replace():\n\n\nfake_data &lt;- fake_data |&gt;\n  transform(\n    state = replace(\n      state, \n      state == 'Califonia' | state == 'Calif' | state == 'Cali' | state == 'CA',\n      'California'\n    )\n  )\n\n\n\nIf you prefer, you could use mutate() from dplyr instead of transform()."
   },
   {
     "objectID": "session_4/session_4.html#using-1",
