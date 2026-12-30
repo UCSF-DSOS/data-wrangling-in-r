@@ -1740,14 +1740,14 @@
     "href": "session_4/session_4.html#exercise-1-1",
     "title": "Session 3: Replacing incorrect values",
     "section": "Exercise 1",
-    "text": "Exercise 1\n\nCreate a script for today’s session.\nOptionally, add code to the top of your script for loading baseverse or dplyr. I do not recommend loading both: pick your preferred option."
+    "text": "Exercise 1\n\nCreate a script for today’s session.\nCopy and paste the following into your script:\n\nfake_data &lt;- data.frame(\n  id = 551:555,\n  year_of_birth = c(1983, 1962, 1879, 1922, 1864)\n)"
   },
   {
     "objectID": "session_4/session_4.html#exercise-1-2",
     "href": "session_4/session_4.html#exercise-1-2",
     "title": "Session 3: Replacing incorrect values",
     "section": "Exercise 1",
-    "text": "Exercise 1\n\nCopy and paste the following into your script:\n\nfake_data &lt;- data.frame(\n  id = 551:555,\n  year_of_birth = c(1983, 1962, 1879, 1922, 1864)\n)\n\nSuppose that we are confident that 1879 should be 1979 and that 1864 should be 1964. Use replace() with transform() or mutate() to fix the errors."
+    "text": "Exercise 1\n\nSuppose that we are confident that 1879 should be 1979 and that 1864 should be 1964. Use replace() with transform() or mutate() to fix the errors."
   },
   {
     "objectID": "session_4/session_4.html#data-collection-for-categorical-variables",
@@ -1761,14 +1761,21 @@
     "href": "session_4/session_4.html#setup-for-examples-1",
     "title": "Session 3: Replacing incorrect values",
     "section": "Setup for examples",
-    "text": "Setup for examples\n\nfake_data &lt;- data.frame(\n  id = 501:510,\n  state = c('California', 'Oregon', 'Calif', 'Cali', 'CA',\n            'Califonia', 'Calif', 'Oregon', \n            'Califonia', 'CA')\n)"
+    "text": "Setup for examples\n\noptionally, load baseverse, for dollar():\n\n\nlibrary(baseverse)"
   },
   {
     "objectID": "session_4/session_4.html#setup-for-examples-2",
     "href": "session_4/session_4.html#setup-for-examples-2",
     "title": "Session 3: Replacing incorrect values",
     "section": "Setup for examples",
-    "text": "Setup for examples\n\nfake_data looks like this:\n\n\nfake_data\n#|     id      state\n#| 1  501 California\n#| 2  502     Oregon\n#| 3  503      Calif\n#| 4  504       Cali\n#| 5  505         CA\n#| 6  506  Califonia\n#| 7  507      Calif\n#| 8  508     Oregon\n#| 9  509  Califonia\n#| 10 510         CA"
+    "text": "Setup for examples\n\ndefine fake_data:\n\n\nfake_data &lt;- data.frame(\n  id = 501:510,\n  state = c('California', 'Oregon', 'Calif', 'Cali', 'CA',\n            'Califonia', 'Calif', 'Oregon', \n            'Califonia', 'CA')\n)"
+  },
+  {
+    "objectID": "session_4/session_4.html#fake-data",
+    "href": "session_4/session_4.html#fake-data",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Fake data",
+    "text": "Fake data\n\nfake_data looks like this:\n\n\nfake_data\n#|     id      state\n#| 1  501 California\n#| 2  502     Oregon\n#| 3  503      Calif\n#| 4  504       Cali\n#| 5  505         CA\n#| 6  506  Califonia\n#| 7  507      Calif\n#| 8  508     Oregon\n#| 9  509  Califonia\n#| 10 510         CA"
   },
   {
     "objectID": "session_4/session_4.html#two-approaches",
@@ -1796,14 +1803,7 @@
     "href": "session_4/session_4.html#examine-the-errors-2",
     "title": "Session 3: Replacing incorrect values",
     "section": "Examine the errors",
-    "text": "Examine the errors\n\nor, using dplyr:\n\n\nfake_data |&gt; \n  filter(state != 'California') |&gt;\n  filter(state != 'Oregon') |&gt;\n  distinct(state) |&gt;\n  arrange(state) |&gt;\n  pull(state)\n#| [1] \"CA\"        \"Cali\"      \"Calif\"     \"Califonia\""
-  },
-  {
-    "objectID": "session_4/session_4.html#baseverse-and-dplyr",
-    "href": "session_4/session_4.html#baseverse-and-dplyr",
-    "title": "Session 3: Replacing incorrect values",
-    "section": "baseverse and dplyr",
-    "text": "baseverse and dplyr\n\n\n\n\n\n\nTip\n\n\nI do not recommend combining baseverse and dplyr, since I intend baseverse to be a lightweight alternative to dplyr."
+    "text": "Examine the errors\n\nor, using dplyr:\n\n\nfake_data |&gt; \n  filter(state != 'California') |&gt;\n  filter(state != 'Oregon') |&gt;\n  distinct(state) |&gt;\n  arrange(state) |&gt;\n  pull(state)\n#| [1] \"CA\"        \"Cali\"      \"Calif\"     \"Califonia\"\n\n\n\nAs I’ve mentioned elsewhere, I do not recommend combining baseverse and dplyr, since I intend baseverse to be a lightweight alternative to dplyr."
   },
   {
     "objectID": "session_4/session_4.html#using",
@@ -1859,11 +1859,18 @@
     "href": "session_4/session_4.html#exercise-2-1",
     "title": "Session 3: Replacing incorrect values",
     "section": "Exercise 2",
-    "text": "Exercise 2\n\nCopy and paste the following into your script:\n\nfake_data &lt;- data.frame(\n  id = 601:610,\n  state = c('Massachusetts', 'Massachusets', 'Masachussets',\n            'Rhode Island', 'Rhoad Island', 'Connecticut',\n            'Conneticut', 'Rhode Island', 'Massachussetts',\n            'Connecticot')\n)\n\nList the unique errors. Note: three states are represented, and the correct spellings are: Massachusetts, Rhode Island, and Connecticut."
+    "text": "Exercise 2\n\nOptionally, add code to the top of your script for loading baseverse or dplyr. I do not recommend loading both: pick your preferred option."
   },
   {
     "objectID": "session_4/session_4.html#exercise-2-2",
     "href": "session_4/session_4.html#exercise-2-2",
+    "title": "Session 3: Replacing incorrect values",
+    "section": "Exercise 2",
+    "text": "Exercise 2\n\nCopy and paste the following into your script:\n\nfake_data &lt;- data.frame(\n  id = 601:610,\n  state = c('Massachusetts', 'Massachusets', 'Masachussets',\n            'Rhode Island', 'Rhoad Island', 'Connecticut',\n            'Conneticut', 'Rhode Island', 'Massachussetts',\n            'Connecticot')\n)\n\nList the unique errors. Note: three states are represented, and the correct spellings are: Massachusetts, Rhode Island, and Connecticut."
+  },
+  {
+    "objectID": "session_4/session_4.html#exercise-2-3",
+    "href": "session_4/session_4.html#exercise-2-3",
     "title": "Session 3: Replacing incorrect values",
     "section": "Exercise 2",
     "text": "Exercise 2\n\nDefine a vector of errors for each state. Use replace() and is.element() to replace the errors for each state.\nVerify that there are no errors remaining."
